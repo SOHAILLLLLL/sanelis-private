@@ -1,0 +1,493 @@
+{% comment %}
+  Sweet Traditions Section - Shopify Liquid
+  Section with 3 columns: Traditional, Purity, Social Responsibility
+  Fully customizable via Theme Editor
+{% endcomment %}
+
+<section class="sweet-traditions" id="sweet-traditions-{{ section.id }}">
+  <div class="sweet-traditions__inner">
+
+    {% if section.settings.show_heading %}
+      <div class="sweet-traditions__header">
+        <h2 class="sweet-traditions__title">{{ section.settings.heading }}</h2>
+      </div>
+    {% endif %}
+
+    <div class="sweet-traditions__grid">
+      {% for block in section.blocks %}
+        {% if block.type == 'tradition_item' %}
+          <div class="tradition-item" {{ block.shopify_attributes }}>
+            <div class="tradition-item__icon">
+              {% if block.settings.icon_image != blank %}
+                <img
+                  src="{{ block.settings.icon_image | img_url: '200x200' }}"
+                  alt="{{ block.settings.title }}"
+                  loading="lazy"
+                  width="120"
+                  height="120"
+                >
+              {% else %}
+                <div class="tradition-item__icon-placeholder">
+                  {%- case block.settings.default_icon -%}
+                    {%- when 'sweets' -%}
+                      <!-- Modak on a plate: 3 modaks arranged on an oval platter -->
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 130" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- Plate / platter -->
+                        <ellipse cx="80" cy="105" rx="65" ry="16"/>
+                        <ellipse cx="80" cy="102" rx="65" ry="16"/>
+                        <!-- Left modak -->
+                        <path d="M42 100 C30 100 26 88 28 76 C30 64 36 56 42 50 C46 46 50 44 54 46 C58 48 62 54 64 64 C67 76 66 90 58 98 C54 101 48 101 42 100Z"/>
+                        <path d="M42 50 C42 44 44 38 46 34 C47 31 50 28 52 30 C54 32 54 36 54 40 C54 44 52 46 50 47"/>
+                        <!-- Modak top knot left -->
+                        <path d="M46 34 C46 30 48 26 50 24 C52 26 54 30 54 34"/>
+                        <ellipse cx="50" cy="24" rx="3" ry="3"/>
+                        <!-- Vertical lines on left modak -->
+                        <path d="M36 72 C38 62 42 56 46 52"/>
+                        <path d="M44 96 C40 86 36 78 36 70"/>
+                        <path d="M56 96 C60 86 64 76 62 66"/>
+                        <!-- Center modak (slightly larger, behind) -->
+                        <path d="M80 98 C68 97 63 84 65 72 C67 60 74 50 80 45 C84 42 88 42 92 45 C98 50 105 62 107 74 C109 88 104 99 94 100 C89 101 84 99 80 98Z"/>
+                        <path d="M80 45 C80 38 82 32 84 28 C85 25 88 22 90 24 C92 26 92 31 92 36 C92 40 90 43 88 44"/>
+                        <ellipse cx="86" cy="24" rx="3.5" ry="3.5"/>
+                        <!-- Vertical lines on center modak -->
+                        <path d="M72 70 C74 60 78 52 82 47"/>
+                        <path d="M80 96 C76 84 72 74 72 66"/>
+                        <path d="M92 96 C96 84 102 72 100 62"/>
+                        <!-- Right modak -->
+                        <path d="M118 100 C106 100 101 88 103 76 C105 64 112 55 118 50 C122 47 126 46 130 48 C134 51 138 58 139 68 C141 82 138 95 130 100 C126 102 122 101 118 100Z"/>
+                        <path d="M118 50 C118 44 120 38 122 34 C123 31 126 28 128 30 C130 32 130 37 130 41 C130 45 128 48 126 49"/>
+                        <ellipse cx="124" cy="27" rx="3" ry="3"/>
+                        <!-- Vertical lines on right modak -->
+                        <path d="M110 74 C112 63 116 56 120 51"/>
+                        <path d="M118 98 C114 88 110 79 110 70"/>
+                        <path d="M130 98 C134 88 138 78 136 68"/>
+                      </svg>
+                    {%- when 'cow' -%}
+                      <!-- Realistic cow with calf standing beside her -->
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 140" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- === MOTHER COW === -->
+                        <!-- Body -->
+                        <ellipse cx="80" cy="72" rx="46" ry="28"/>
+                        <!-- Neck -->
+                        <path d="M110 58 C116 52 120 48 122 44 C122 40 120 36 116 36 C112 36 108 38 106 42"/>
+                        <!-- Head -->
+                        <ellipse cx="124" cy="32" rx="16" ry="12" transform="rotate(-10 124 32)"/>
+                        <!-- Snout -->
+                        <ellipse cx="136" cy="36" rx="8" ry="5" transform="rotate(-10 136 36)"/>
+                        <circle cx="134" cy="35" r="1.5" fill="currentColor"/>
+                        <circle cx="139" cy="36" r="1.5" fill="currentColor"/>
+                        <!-- Eye -->
+                        <circle cx="120" cy="27" r="2.5" fill="currentColor"/>
+                        <!-- Ear -->
+                        <path d="M112 24 C108 18 104 16 102 20 C102 24 106 26 110 26"/>
+                        <!-- Horns -->
+                        <path d="M116 22 C114 14 116 8 120 8"/>
+                        <path d="M122 20 C122 12 126 6 130 8"/>
+                        <!-- Dewlap -->
+                        <path d="M106 42 C102 50 100 60 102 64"/>
+                        <!-- Tail -->
+                        <path d="M34 66 C24 60 16 58 12 64 C10 70 16 76 22 74"/>
+                        <path d="M12 64 C10 72 12 80 14 82"/>
+                        <!-- Legs mother -->
+                        <line x1="54" y1="98" x2="50" y2="126"/>
+                        <line x1="66" y1="100" x2="64" y2="128"/>
+                        <line x1="88" y1="100" x2="88" y2="128"/>
+                        <line x1="102" y1="98" x2="106" y2="126"/>
+                        <!-- Hooves -->
+                        <path d="M47 124 C46 128 52 130 54 126"/>
+                        <path d="M61 126 C60 130 66 130 67 126"/>
+                        <path d="M85 126 C84 130 91 130 92 126"/>
+                        <path d="M103 124 C102 128 109 128 110 124"/>
+                        <!-- Udder -->
+                        <path d="M64 98 C68 108 78 112 88 108 C96 105 98 98 96 96"/>
+                        <line x1="70" y1="108" x2="70" y2="116"/>
+                        <line x1="76" y1="110" x2="76" y2="118"/>
+                        <line x1="82" y1="110" x2="82" y2="118"/>
+                        <line x1="88" y1="108" x2="88" y2="116"/>
+                        <!-- === CALF === -->
+                        <!-- Calf body -->
+                        <ellipse cx="148" cy="96" rx="22" ry="14"/>
+                        <!-- Calf neck + head -->
+                        <path d="M162 86 C166 80 168 76 170 72"/>
+                        <ellipse cx="172" cy="68" rx="9" ry="7" transform="rotate(-15 172 68)"/>
+                        <!-- Calf snout -->
+                        <ellipse cx="179" cy="72" rx="5" ry="3.5" transform="rotate(-15 179 72)"/>
+                        <circle cx="178" cy="71" r="1" fill="currentColor"/>
+                        <circle cx="181" cy="72" r="1" fill="currentColor"/>
+                        <!-- Calf eye -->
+                        <circle cx="168" cy="64" r="1.8" fill="currentColor"/>
+                        <!-- Calf ear -->
+                        <path d="M163 62 C160 56 156 55 155 58 C155 61 158 63 162 62"/>
+                        <!-- Calf tail -->
+                        <path d="M126 92 C120 88 116 90 118 96"/>
+                        <!-- Calf legs -->
+                        <line x1="136" y1="108" x2="133" y2="128"/>
+                        <line x1="144" y1="110" x2="143" y2="130"/>
+                        <line x1="154" y1="110" x2="155" y2="130"/>
+                        <line x1="162" y1="108" x2="164" y2="128"/>
+                        <!-- Ground line -->
+                        <path d="M8 130 Q90 126 175 130" stroke-width="1.5" opacity="0.5"/>
+                      </svg>
+                    {%- when 'book' -%}
+                      <!-- Open book with pages fanned out, seen from slightly above -->
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- Book spine / center crease -->
+                        <path d="M80 100 C80 95 80 30 80 18"/>
+                        <!-- Left page cover -->
+                        <path d="M80 18 C60 14 30 18 10 28 C8 30 8 95 10 100 C30 92 60 90 80 96"/>
+                        <!-- Right page cover -->
+                        <path d="M80 18 C100 14 130 18 150 28 C152 30 152 95 150 100 C130 92 100 90 80 96"/>
+                        <!-- Left page inner lines -->
+                        <path d="M22 35 C38 32 58 32 76 34" stroke-width="1.2"/>
+                        <path d="M20 44 C36 40 58 40 76 42" stroke-width="1.2"/>
+                        <path d="M18 53 C36 48 58 48 76 50" stroke-width="1.2"/>
+                        <path d="M18 62 C36 57 58 56 76 58" stroke-width="1.2"/>
+                        <path d="M18 71 C36 66 58 65 76 67" stroke-width="1.2"/>
+                        <path d="M18 80 C36 74 58 73 76 75" stroke-width="1.2"/>
+                        <path d="M20 89 C38 82 58 82 76 83" stroke-width="1.2"/>
+                        <!-- Right page inner lines -->
+                        <path d="M84 34 C102 32 122 32 138 35" stroke-width="1.2"/>
+                        <path d="M84 42 C102 40 124 40 140 44" stroke-width="1.2"/>
+                        <path d="M84 50 C102 48 124 48 142 53" stroke-width="1.2"/>
+                        <path d="M84 58 C102 56 124 57 142 62" stroke-width="1.2"/>
+                        <path d="M84 67 C102 65 124 66 142 71" stroke-width="1.2"/>
+                        <path d="M84 75 C102 73 124 74 142 80" stroke-width="1.2"/>
+                        <path d="M84 83 C102 82 122 82 140 89" stroke-width="1.2"/>
+                        <!-- Fanned pages on left edge -->
+                        <path d="M80 18 C72 12 56 14 40 20" stroke-width="1.5" opacity="0.6"/>
+                        <path d="M80 18 C70 10 50 10 32 18" stroke-width="1.2" opacity="0.4"/>
+                        <path d="M80 18 C68 8 44 7 24 16" stroke-width="1" opacity="0.25"/>
+                        <!-- Fanned pages on right edge -->
+                        <path d="M80 18 C88 12 104 14 120 20" stroke-width="1.5" opacity="0.6"/>
+                        <path d="M80 18 C90 10 110 10 128 18" stroke-width="1.2" opacity="0.4"/>
+                        <path d="M80 18 C92 8 116 7 136 16" stroke-width="1" opacity="0.25"/>
+                        <!-- Bottom binding -->
+                        <path d="M10 100 C40 94 70 92 80 96 C90 92 120 94 150 100" stroke-width="2"/>
+                      </svg>
+                    {%- else -%}
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 8v4M12 16h.01"/>
+                      </svg>
+                  {%- endcase -%}
+                </div>
+              {% endif %}
+            </div>
+
+            <div class="tradition-item__content">
+              <h3 class="tradition-item__title">{{ block.settings.title }}</h3>
+              {% if section.settings.show_divider %}
+                <div class="tradition-item__divider"></div>
+              {% endif %}
+              <p class="tradition-item__text">{{ block.settings.description }}</p>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  #sweet-traditions-{{ section.id }} {
+    --bg-color: {{ section.settings.background_color }};
+    --text-color: {{ section.settings.text_color }};
+    --heading-color: {{ section.settings.heading_color }};
+    --divider-color: {{ section.settings.divider_color }};
+    --font-heading: {{ section.settings.heading_font.family }}, serif;
+    --font-body: {{ section.settings.body_font.family }}, sans-serif;
+    --padding-top: {{ section.settings.padding_top }}px;
+    --padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  .sweet-traditions {
+    background-color: var(--bg-color);
+    padding-top: var(--padding-top);
+    padding-bottom: var(--padding-bottom);
+    font-family: var(--font-body);
+    border-radius: 20px;
+    margin-inline: 5px;
+  }
+
+  .sweet-traditions__inner {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* === HEADER === */
+  .sweet-traditions__header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .sweet-traditions__title {
+    font-family: var(--font-heading);
+    color: var(--heading-color);
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 0.5px;
+  }
+
+  /* === GRID === */
+  .sweet-traditions__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+
+  @media (max-width: 768px) {
+    .sweet-traditions__grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+  }
+
+  /* === TRADITION ITEM === */
+  .tradition-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  /* Mobile: side by side layout */
+  @media (max-width: 768px) {
+    .tradition-item {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 16px;
+    }
+  }
+
+  /* === ICON === */
+
+  .tradition-item__icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .tradition-item__icon-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tradition-item__icon-placeholder svg {
+    width: 100%;
+    height: 100%;
+    color: var(--text-color);
+  }
+
+  @media (max-width: 768px) {
+    .tradition-item__icon {
+      width: 72px;
+      height: 72px;
+    }
+  }
+
+  /* === CONTENT === */
+  .tradition-item__content {
+    flex: 1;
+  }
+
+  .tradition-item__title {
+    font-family: var(--font-heading);
+    color: var(--heading-color);
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 700;
+    margin: 0 0 12px 0;
+    letter-spacing: 0.3px;
+  }
+
+  .tradition-item__divider {
+    width: 100%;
+    height: 1px;
+    background-color: var(--divider-color);
+    margin-bottom: 16px;
+    opacity: 0.4;
+  }
+
+  .tradition-item__text {
+    color: var(--text-color);
+    font-size: clamp(13px, 1.2vw, 15px);
+    line-height: 1.7;
+    margin: 0;
+    opacity: 0.92;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Sweet Traditions",
+  "tag": "section",
+  "class": "sweet-traditions-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Heading"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heading",
+      "label": "Show Section Heading",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Title",
+      "default": "Our Sweet Traditions"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_divider",
+      "label": "Show Divider Line Below Title",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 64
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#b5261e"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Body Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Divider Line Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "Heading Font",
+      "default": "playfair_display_n7"
+    },
+    {
+      "type": "font_picker",
+      "id": "body_font",
+      "label": "Body Font",
+      "default": "lato_n4"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tradition_item",
+      "name": "Tradition Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon_image",
+          "label": "Icon Image (optional – overrides default icon)"
+        },
+        {
+          "type": "select",
+          "id": "default_icon",
+          "label": "Default Icon (used if no image is uploaded)",
+          "options": [
+            { "value": "sweets", "label": "Sweets / Modak" },
+            { "value": "cow", "label": "Cow / Purity" },
+            { "value": "book", "label": "Book / Knowledge" }
+          ],
+          "default": "sweets"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Traditional"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "From humble beginnings in a small town to a beloved household name, we have been crafting traditional Indian delicacies with love and expertise for generations. Each sweet tells a story of heritage, flavor, and sweet memories shared across families."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sweet Traditions",
+      "blocks": [
+        {
+          "type": "tradition_item",
+          "settings": {
+            "default_icon": "sweets",
+            "title": "Traditional",
+            "description": "From humble beginnings in a small town to a beloved household name, we have been crafting traditional Indian delicacies with love and expertise for generations. Each sweet tells a story of heritage, flavor, and sweet memories shared across families."
+          }
+        },
+        {
+          "type": "tradition_item",
+          "settings": {
+            "default_icon": "cow",
+            "title": "Purity",
+            "description": "Crafted with purity and tradition, our sweets are made with our finest cattle ghee, ensuring each bite is a taste of pure bliss."
+          }
+        },
+        {
+          "type": "tradition_item",
+          "settings": {
+            "default_icon": "book",
+            "title": "Social Responsibility",
+            "description": "We not only delighted taste buds but also nurtured minds. By establishing schools and colleges for students, we embody a commitment to uplift the community and pave the way for a brighter future."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

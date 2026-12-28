@@ -1,0 +1,1609 @@
+{% comment %}
+  Skin Progress Comparison Slider
+  - Light/Before image + Dark/After image
+  - Drag/touch slider to reveal the dark/after image
+  - Optional floating product bottle
+  - Fully editable in Shopify Theme Editor
+{% endcomment %}
+
+<style>
+  #shopify-section-{{ section.id }} {
+    --spc-bg: {{ section.settings.section_bg }};
+    --spc-heading: {{ section.settings.heading_color }};
+    --spc-text: {{ section.settings.text_color }};
+    --spc-accent: {{ section.settings.accent_color }};
+    margin-top: {{ section.settings.margin_top }}px;
+    margin-bottom: {{ section.settings.margin_bottom }}px;
+  }
+
+  #shopify-section-{{ section.id }} .spc-wrap {
+    max-width: {{ section.settings.max_width }}px;
+    margin: 0 auto;
+    padding: {{ section.settings.padding_top }}px {{ section.settings.side_padding }}px {{ section.settings.padding_bottom }}px;
+    box-sizing: border-box;
+  }
+
+  #shopify-section-{{ section.id }} .spc-heading {
+    margin: 0 0 {{ section.settings.heading_gap }}px;
+    color: var(--spc-heading);
+    font-size: {{ section.settings.heading_size }}px;
+    line-height: 1.2;
+    font-weight: {{ section.settings.heading_weight }};
+    text-align: {{ section.settings.heading_alignment }};
+  }
+
+  #shopify-section-{{ section.id }} .spc-subheading {
+    margin: -{{ section.settings.subheading_pullup }}px auto {{ section.settings.subheading_gap }}px;
+    max-width: 760px;
+    color: {{ section.settings.subheading_color }};
+    font-size: {{ section.settings.subheading_size }}px;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  #shopify-section-{{ section.id }} .spc-list {
+    display: grid;
+    grid-template-columns: repeat({{ section.blocks.size }}, minmax(0, 1fr));
+    gap: {{ section.settings.card_gap }}px;
+  }
+
+  #shopify-section-{{ section.id }} .spc-card {
+    position: relative;
+    overflow: hidden;
+    height: {{ section.settings.card_height }}px;
+    border-radius: {{ section.settings.card_radius }}px;
+    background: #eee;
+    isolation: isolate;
+  }
+
+  #shopify-section-{{ section.id }} .spc-image,
+  #shopify-section-{{ section.id }} .spc-image img,
+  #shopify-section-{{ section.id }} .spc-placeholder {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .spc-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: {{ section.settings.image_position }};
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  #shopify-section-{{ section.id }} .spc-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0ece9;
+    color: #777;
+    font-size: 13px;
+  }
+
+  #shopify-section-{{ section.id }} .spc-after {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--spc-position, 50%);
+    overflow: hidden;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  #shopify-section-{{ section.id }} .spc-after .spc-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .spc-after img {
+    width: {{ section.settings.after_image_width }}%;
+    max-width: none;
+    object-fit: cover;
+    object-position: {{ section.settings.image_position }};
+  }
+
+  #shopify-section-{{ section.id }} .spc-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: {{ section.settings.overlay_color }};
+    opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+    pointer-events: none;
+  }
+
+  #shopify-section-{{ section.id }} .spc-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    min-height: {{ section.settings.top_height }}px;
+    padding: {{ section.settings.top_padding_y }}px {{ section.settings.top_padding_x }}px;
+    display: flex;
+    align-items: center;
+    background: {{ section.settings.top_background }};
+    z-index: 8;
+    box-sizing: border-box;
+  }
+
+  #shopify-section-{{ section.id }} .spc-number {
+    flex: 0 0 auto;
+    width: {{ section.settings.number_circle_size }}px;
+    height: {{ section.settings.number_circle_size }}px;
+    margin-right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid {{ section.settings.number_border }};
+    border-radius: 50%;
+    color: var(--spc-accent);
+    background: {{ section.settings.number_background }};
+    font-size: {{ section.settings.number_size }}px;
+    line-height: 1;
+    font-weight: 700;
+    box-sizing: border-box;
+  }
+
+  #shopify-section-{{ section.id }} .spc-title {
+    margin: 0;
+    color: var(--spc-text);
+    font-size: {{ section.settings.title_size }}px;
+    line-height: 1.35;
+    font-weight: {{ section.settings.title_weight }};
+  }
+
+  #shopify-section-{{ section.id }} .spc-bottle {
+    position: absolute;
+    left: {{ block.settings.bottle_left }}%;
+    bottom: {{ block.settings.bottle_bottom }}px;
+    width: {{ block.settings.bottle_width }}px;
+    z-index: 7;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  #shopify-section-{{ section.id }} .spc-bottle img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(
+      0 {{ section.settings.bottle_shadow_y }}px {{ section.settings.bottle_shadow_blur }}px
+      rgba(0,0,0,{{ section.settings.bottle_shadow_opacity | divided_by: 100.0 }})
+    );
+  }
+
+  #shopify-section-{{ section.id }} .spc-bottom {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: {{ section.settings.bottom_bar_height }}px;
+    padding: 0 {{ section.settings.bottom_bar_padding }}px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 9;
+    background: linear-gradient(
+      90deg,
+      {{ section.settings.bottom_gradient_1 }} 0%,
+      {{ section.settings.bottom_gradient_2 }} 50%,
+      {{ section.settings.bottom_gradient_3 }} 100%
+    );
+    box-sizing: border-box;
+  }
+
+  #shopify-section-{{ section.id }} .spc-day {
+    color: {{ section.settings.day_color }};
+    font-size: {{ section.settings.day_size }}px;
+    line-height: 1;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  #shopify-section-{{ section.id }} .spc-slider {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: ew-resize;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  #shopify-section-{{ section.id }} .spc-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 44px;
+    height: 100%;
+    cursor: ew-resize;
+  }
+
+  #shopify-section-{{ section.id }} .spc-slider::-moz-range-thumb {
+    width: 44px;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    cursor: ew-resize;
+  }
+
+  #shopify-section-{{ section.id }} .spc-handle {
+    position: absolute;
+    top: {{ section.settings.handle_top }}%;
+    left: var(--spc-position, 50%);
+    width: {{ section.settings.handle_width }}px;
+    height: {{ section.settings.handle_height }}px;
+    transform: translate(-50%, -50%);
+    z-index: 11;
+    pointer-events: none;
+  }
+
+  #shopify-section-{{ section.id }} .spc-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: {{ section.settings.handle_line_width }}px;
+    height: 100%;
+    transform: translateX(-50%);
+    background: {{ section.settings.handle_line_color }};
+    box-shadow: 0 0 0 1px rgba(0,0,0,.04);
+  }
+
+  #shopify-section-{{ section.id }} .spc-grip {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: {{ section.settings.handle_circle_size }}px;
+    height: {{ section.settings.handle_circle_size }}px;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border: {{ section.settings.handle_border_width }}px solid {{ section.settings.handle_border_color }};
+    border-radius: 50%;
+    background: {{ section.settings.handle_background }};
+    box-shadow: 0 3px 15px rgba(0,0,0,.16);
+  }
+
+  #shopify-section-{{ section.id }} .spc-arrow {
+    width: 0;
+    height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+  }
+
+  #shopify-section-{{ section.id }} .spc-arrow-left {
+    border-right: 6px solid {{ section.settings.handle_arrow_color }};
+  }
+
+  #shopify-section-{{ section.id }} .spc-arrow-right {
+    border-left: 6px solid {{ section.settings.handle_arrow_color }};
+  }
+
+  #shopify-section-{{ section.id }} .spc-label {
+    position: absolute;
+    top: {{ section.settings.comparison_label_top }}px;
+    z-index: 12;
+    padding: 6px 10px;
+    border-radius: 999px;
+    color: {{ section.settings.comparison_label_text }};
+    background: {{ section.settings.comparison_label_background }};
+    font-size: {{ section.settings.comparison_label_size }}px;
+    line-height: 1;
+    font-weight: 600;
+    pointer-events: none;
+  }
+
+  #shopify-section-{{ section.id }} .spc-label-before {
+    left: {{ section.settings.comparison_label_side_padding }}px;
+  }
+
+  #shopify-section-{{ section.id }} .spc-label-after {
+    right: {{ section.settings.comparison_label_side_padding }}px;
+  }
+
+  @media screen and (max-width: 990px) {
+    #shopify-section-{{ section.id }} .spc-list {
+      grid-template-columns: repeat({{ section.blocks.size }}, minmax(58%, 1fr));
+      overflow-x: auto;
+      scrollbar-width: none;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #shopify-section-{{ section.id }} .spc-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    #shopify-section-{{ section.id }} .spc-card {
+      scroll-snap-align: start;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} {
+      margin-top: {{ section.settings.mobile_margin_top }}px;
+      margin-bottom: {{ section.settings.mobile_margin_bottom }}px;
+    }
+
+    #shopify-section-{{ section.id }} .spc-wrap {
+      padding: {{ section.settings.mobile_padding_top }}px {{ section.settings.mobile_side_padding }}px {{ section.settings.mobile_padding_bottom }}px;
+    }
+
+    #shopify-section-{{ section.id }} .spc-heading {
+      font-size: {{ section.settings.mobile_heading_size }}px;
+      margin-bottom: {{ section.settings.mobile_heading_gap }}px;
+    }
+
+    #shopify-section-{{ section.id }} .spc-subheading {
+      font-size: {{ section.settings.mobile_subheading_size }}px;
+      margin-bottom: {{ section.settings.mobile_subheading_gap }}px;
+    }
+
+    #shopify-section-{{ section.id }} .spc-list {
+      display: flex;
+      gap: {{ section.settings.mobile_card_gap }}px;
+      width: max-content;
+      margin-right: -{{ section.settings.mobile_side_padding }}px;
+      padding-right: {{ section.settings.mobile_side_padding }}px;
+    }
+
+    #shopify-section-{{ section.id }} .spc-card {
+      flex: 0 0 calc(100vw - {{ section.settings.mobile_card_width_offset }}px);
+      width: calc(100vw - {{ section.settings.mobile_card_width_offset }}px);
+      height: {{ section.settings.mobile_card_height }}px;
+      border-radius: {{ section.settings.mobile_card_radius }}px;
+    }
+
+    #shopify-section-{{ section.id }} .spc-top {
+      min-height: {{ section.settings.mobile_top_height }}px;
+      padding: 10px 15px;
+    }
+
+    #shopify-section-{{ section.id }} .spc-number {
+      width: {{ section.settings.mobile_number_circle }}px;
+      height: {{ section.settings.mobile_number_circle }}px;
+      margin-right: 9px;
+      font-size: {{ section.settings.mobile_number_size }}px;
+    }
+
+    #shopify-section-{{ section.id }} .spc-title {
+      font-size: {{ section.settings.mobile_title_size }}px;
+    }
+
+    #shopify-section-{{ section.id }} .spc-bottle {
+      width: {{ block.settings.mobile_bottle_width }}px;
+      left: {{ block.settings.mobile_bottle_left }}%;
+      bottom: {{ block.settings.mobile_bottle_bottom }}px;
+    }
+
+    #shopify-section-{{ section.id }} .spc-bottom {
+      height: {{ section.settings.mobile_bottom_bar_height }}px;
+      padding: 0 15px;
+    }
+
+    #shopify-section-{{ section.id }} .spc-day {
+      font-size: {{ section.settings.mobile_day_size }}px;
+    }
+
+    #shopify-section-{{ section.id }} .spc-label {
+      top: {{ section.settings.mobile_comparison_label_top }}px;
+      padding: 5px 8px;
+      font-size: {{ section.settings.mobile_comparison_label_size }}px;
+    }
+
+    #shopify-section-{{ section.id }} .spc-label-before {
+      left: 10px;
+    }
+
+    #shopify-section-{{ section.id }} .spc-label-after {
+      right: 10px;
+    }
+
+    #shopify-section-{{ section.id }} .spc-handle {
+      width: {{ section.settings.mobile_handle_width }}px;
+      height: {{ section.settings.mobile_handle_height }}px;
+    }
+
+    #shopify-section-{{ section.id }} .spc-grip {
+      width: {{ section.settings.mobile_handle_circle_size }}px;
+      height: {{ section.settings.mobile_handle_circle_size }}px;
+    }
+  }
+</style>
+
+<section class="spc-section" data-spc-section="{{ section.id }}">
+  <div class="spc-wrap">
+
+    {% if section.settings.heading != blank %}
+      <h2 class="spc-heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+
+    {% if section.settings.subheading != blank %}
+      <div class="spc-subheading">{{ section.settings.subheading }}</div>
+    {% endif %}
+
+    <div class="spc-list">
+      {% for block in section.blocks %}
+        <article
+          class="spc-card"
+          data-spc-card
+          {{ block.shopify_attributes }}
+          style="--spc-position: {{ block.settings.start_position }}%;"
+        >
+
+          <div class="spc-image">
+            {% if block.settings.light_image != blank %}
+              {{
+                block.settings.light_image
+                | image_url: width: 1800
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '600,900,1200,1500,1800',
+                  sizes: '(max-width: 749px) 92vw, 1200px'
+              }}
+            {% else %}
+              <div class="spc-placeholder">Upload Light / Before Image</div>
+            {% endif %}
+          </div>
+
+          <div class="spc-after" data-spc-after>
+            <div class="spc-image">
+              {% if block.settings.dark_image != blank %}
+                {{
+                  block.settings.dark_image
+                  | image_url: width: 1800
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '600,900,1200,1500,1800',
+                    sizes: '(max-width: 749px) 92vw, 1200px'
+                }}
+              {% else %}
+                <div class="spc-placeholder">Upload Dark / After Image</div>
+              {% endif %}
+            </div>
+          </div>
+
+          {% if section.settings.show_overlay %}
+            <div class="spc-overlay"></div>
+          {% endif %}
+
+          <div class="spc-top">
+            {% if block.settings.number != blank %}
+              <div class="spc-number">{{ block.settings.number }}</div>
+            {% endif %}
+            {% if block.settings.title != blank %}
+              <p class="spc-title">{{ block.settings.title }}</p>
+            {% endif %}
+          </div>
+
+          {% if section.settings.show_comparison_labels %}
+            <span class="spc-label spc-label-before">{{ block.settings.before_label }}</span>
+            <span class="spc-label spc-label-after">{{ block.settings.after_label }}</span>
+          {% endif %}
+
+          {% if block.settings.product_image != blank %}
+            <div
+              class="spc-bottle"
+              style="
+                left: {{ block.settings.bottle_left }}%;
+                bottom: {{ block.settings.bottle_bottom }}px;
+                width: {{ block.settings.bottle_width }}px;
+              "
+            >
+              {{
+                block.settings.product_image
+                | image_url: width: 800
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '300,500,700,800',
+                  sizes: '300px'
+              }}
+            </div>
+          {% endif %}
+
+          <input
+            class="spc-slider"
+            data-spc-slider
+            type="range"
+            min="0"
+            max="100"
+            step="1"
+            value="{{ block.settings.start_position }}"
+            aria-label="Drag to compare light and dark image"
+          >
+
+          <div class="spc-handle" data-spc-handle>
+            <span class="spc-line"></span>
+            <span class="spc-grip">
+              <span class="spc-arrow spc-arrow-left"></span>
+              <span class="spc-arrow spc-arrow-right"></span>
+            </span>
+          </div>
+
+          <div class="spc-bottom">
+            {% if block.settings.day != blank %}
+              <span class="spc-day">{{ block.settings.day }}</span>
+            {% endif %}
+            {% if block.settings.bottom_text != blank %}
+              <span class="spc-day">{{ block.settings.bottom_text }}</span>
+            {% endif %}
+          </div>
+
+        </article>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<script>
+(function() {
+  function initComparison(root) {
+    if (!root || root.dataset.spcReady === 'true') return;
+    root.dataset.spcReady = 'true';
+
+    root.querySelectorAll('[data-spc-card]').forEach(function(card) {
+      var slider = card.querySelector('[data-spc-slider]');
+      var after = card.querySelector('[data-spc-after]');
+      var handle = card.querySelector('[data-spc-handle]');
+
+      if (!slider || !after || !handle) return;
+
+      function update(value) {
+        var position = Math.max(0, Math.min(100, Number(value)));
+        card.style.setProperty('--spc-position', position + '%');
+        after.style.width = position + '%';
+      }
+
+      slider.addEventListener('input', function() {
+        update(this.value);
+      });
+
+      slider.addEventListener('change', function() {
+        update(this.value);
+      });
+
+      update(slider.value);
+    });
+  }
+
+  function boot() {
+    initComparison(document.querySelector('[data-spc-section="{{ section.id }}"]'));
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+
+  document.addEventListener('shopify:section:load', function(event) {
+    if (event.target && event.target.id === 'shopify-section-{{ section.id }}') {
+      initComparison(event.target.querySelector('[data-spc-section="{{ section.id }}"]'));
+    }
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Light Dark Comparison",
+  "tag": "section",
+  "class": "skin-progress-comparison",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Expected Results"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Title color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Subheading color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#F51B61"
+    },
+    {
+      "type": "color",
+      "id": "top_background",
+      "label": "Top title background",
+      "default": "#FBF8FA"
+    },
+    {
+      "type": "color",
+      "id": "number_background",
+      "label": "Number circle background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "number_border",
+      "label": "Number circle border",
+      "default": "#DDDDDD"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Image overlay color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "bottom_gradient_1",
+      "label": "Bottom gradient left",
+      "default": "#B9A197"
+    },
+    {
+      "type": "color",
+      "id": "bottom_gradient_2",
+      "label": "Bottom gradient center",
+      "default": "#DDD7D3"
+    },
+    {
+      "type": "color",
+      "id": "bottom_gradient_3",
+      "label": "Bottom gradient right",
+      "default": "#764442"
+    },
+    {
+      "type": "color",
+      "id": "day_color",
+      "label": "Day text color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "handle_background",
+      "label": "Slider handle background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "handle_border_color",
+      "label": "Slider handle border",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "handle_line_color",
+      "label": "Slider line color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "handle_arrow_color",
+      "label": "Slider arrows",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "comparison_label_background",
+      "label": "Before / After label background",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "comparison_label_text",
+      "label": "Before / After label text",
+      "default": "#FFFFFF"
+    },
+
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 20,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Heading weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "range",
+      "id": "heading_gap",
+      "label": "Heading bottom gap",
+      "min": 5,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "subheading_size",
+      "label": "Subheading size",
+      "min": 11,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "subheading_pullup",
+      "label": "Subheading pull-up",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "subheading_gap",
+      "label": "Subheading bottom gap",
+      "min": 5,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Card title size",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "select",
+      "id": "title_weight",
+      "label": "Card title weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "range",
+      "id": "number_size",
+      "label": "Number size",
+      "min": 14,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 26
+    },
+
+    {
+      "type": "header",
+      "content": "Desktop spacing"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Maximum width",
+      "min": 800,
+      "max": 1800,
+      "step": 20,
+      "unit": "px",
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "side_padding",
+      "label": "Side padding",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Top margin",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Bottom margin",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "label": "Card gap",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "card_height",
+      "label": "Card height",
+      "min": 350,
+      "max": 800,
+      "step": 10,
+      "unit": "px",
+      "default": 620
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card radius",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "options": [
+        { "value": "center center", "label": "Center" },
+        { "value": "center top", "label": "Top" },
+        { "value": "center bottom", "label": "Bottom" },
+        { "value": "left center", "label": "Left" },
+        { "value": "right center", "label": "Right" }
+      ],
+      "default": "center center"
+    },
+    {
+      "type": "range",
+      "id": "after_image_width",
+      "label": "After image internal width",
+      "min": 100,
+      "max": 300,
+      "step": 10,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "checkbox",
+      "id": "show_overlay",
+      "label": "Show overlay",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 10
+    },
+
+    {
+      "type": "header",
+      "content": "Top title area"
+    },
+    {
+      "type": "range",
+      "id": "top_height",
+      "label": "Top area height",
+      "min": 50,
+      "max": 160,
+      "step": 5,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "top_padding_x",
+      "label": "Top horizontal padding",
+      "min": 10,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "top_padding_y",
+      "label": "Top vertical padding",
+      "min": 5,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "number_circle_size",
+      "label": "Number circle size",
+      "min": 36,
+      "max": 90,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    },
+
+    {
+      "type": "header",
+      "content": "Bottle shadow"
+    },
+    {
+      "type": "range",
+      "id": "bottle_shadow_y",
+      "label": "Bottle shadow Y",
+      "min": 0,
+      "max": 25,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "bottle_shadow_blur",
+      "label": "Bottle shadow blur",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "bottle_shadow_opacity",
+      "label": "Bottle shadow opacity",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "unit": "%",
+      "default": 20
+    },
+
+    {
+      "type": "header",
+      "content": "Bottom bar"
+    },
+    {
+      "type": "range",
+      "id": "bottom_bar_height",
+      "label": "Bottom bar height",
+      "min": 30,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "bottom_bar_padding",
+      "label": "Bottom bar padding",
+      "min": 10,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "day_size",
+      "label": "Day text size",
+      "min": 11,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+
+    {
+      "type": "header",
+      "content": "Comparison slider"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_comparison_labels",
+      "label": "Show Before / After labels",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "comparison_label_top",
+      "label": "Labels from top",
+      "min": 110,
+      "max": 220,
+      "step": 5,
+      "unit": "px",
+      "default": 120
+    },
+    {
+      "type": "range",
+      "id": "comparison_label_side_padding",
+      "label": "Label side padding",
+      "min": 5,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "comparison_label_size",
+      "label": "Label size",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 11
+    },
+    {
+      "type": "range",
+      "id": "handle_top",
+      "label": "Slider handle vertical position",
+      "min": 35,
+      "max": 65,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "handle_width",
+      "label": "Handle active width",
+      "min": 30,
+      "max": 70,
+      "step": 2,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "handle_height",
+      "label": "Handle line height",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "handle_line_width",
+      "label": "Handle line width",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "unit": "px",
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "handle_circle_size",
+      "label": "Handle circle size",
+      "min": 30,
+      "max": 70,
+      "step": 2,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "handle_border_width",
+      "label": "Handle border width",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+
+    {
+      "type": "header",
+      "content": "Mobile"
+    },
+    {
+      "type": "range",
+      "id": "mobile_side_padding",
+      "label": "Mobile side padding",
+      "min": 8,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Mobile top padding",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Mobile bottom padding",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "mobile_margin_top",
+      "label": "Mobile top margin",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mobile_margin_bottom",
+      "label": "Mobile bottom margin",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "label": "Mobile heading size",
+      "min": 18,
+      "max": 36,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_gap",
+      "label": "Mobile heading gap",
+      "min": 5,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "mobile_subheading_size",
+      "label": "Mobile subheading size",
+      "min": 11,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "mobile_subheading_gap",
+      "label": "Mobile subheading gap",
+      "min": 5,
+      "max": 35,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "mobile_card_width_offset",
+      "label": "Mobile card width offset",
+      "min": 20,
+      "max": 70,
+      "step": 1,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "mobile_card_gap",
+      "label": "Mobile card gap",
+      "min": 4,
+      "max": 25,
+      "step": 1,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "mobile_card_height",
+      "label": "Mobile card height",
+      "min": 320,
+      "max": 700,
+      "step": 10,
+      "unit": "px",
+      "default": 520
+    },
+    {
+      "type": "range",
+      "id": "mobile_card_radius",
+      "label": "Mobile card radius",
+      "min": 0,
+      "max": 35,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "mobile_top_height",
+      "label": "Mobile top area height",
+      "min": 50,
+      "max": 110,
+      "step": 5,
+      "unit": "px",
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "mobile_number_circle",
+      "label": "Mobile number circle",
+      "min": 30,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "mobile_number_size",
+      "label": "Mobile number size",
+      "min": 14,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "mobile_title_size",
+      "label": "Mobile title size",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "mobile_bottom_bar_height",
+      "label": "Mobile bottom bar height",
+      "min": 35,
+      "max": 75,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "mobile_day_size",
+      "label": "Mobile day text size",
+      "min": 11,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "mobile_comparison_label_top",
+      "label": "Mobile labels from top",
+      "min": 80,
+      "max": 180,
+      "step": 5,
+      "unit": "px",
+      "default": 90
+    },
+    {
+      "type": "range",
+      "id": "mobile_comparison_label_size",
+      "label": "Mobile label size",
+      "min": 9,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "mobile_handle_width",
+      "label": "Mobile handle active width",
+      "min": 30,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "mobile_handle_height",
+      "label": "Mobile handle line height",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "mobile_handle_circle_size",
+      "label": "Mobile handle circle",
+      "min": 28,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "comparison",
+      "name": "Comparison step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Step number",
+          "default": "1"
+        },
+        {
+          "type": "text",
+          "id": "day",
+          "label": "Day label",
+          "default": "Day 1"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Top title",
+          "default": "Your skin starts to glow"
+        },
+        {
+          "type": "image_picker",
+          "id": "light_image",
+          "label": "Light / Before image"
+        },
+        {
+          "type": "image_picker",
+          "id": "dark_image",
+          "label": "Dark / After image"
+        },
+        {
+          "type": "image_picker",
+          "id": "product_image",
+          "label": "Product bottle image"
+        },
+        {
+          "type": "range",
+          "id": "start_position",
+          "label": "Starting slider position",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "bottle_width",
+          "label": "Bottle width",
+          "min": 40,
+          "max": 400,
+          "step": 5,
+          "unit": "px",
+          "default": 120
+        },
+        {
+          "type": "range",
+          "id": "bottle_left",
+          "label": "Bottle horizontal position",
+          "min": 5,
+          "max": 95,
+          "step": 1,
+          "unit": "%",
+          "default": 75
+        },
+        {
+          "type": "range",
+          "id": "bottle_bottom",
+          "label": "Bottle bottom position",
+          "min": 40,
+          "max": 400,
+          "step": 5,
+          "unit": "px",
+          "default": 125
+        },
+        {
+          "type": "range",
+          "id": "mobile_bottle_width",
+          "label": "Mobile bottle width",
+          "min": 40,
+          "max": 250,
+          "step": 5,
+          "unit": "px",
+          "default": 100
+        },
+        {
+          "type": "range",
+          "id": "mobile_bottle_left",
+          "label": "Mobile bottle horizontal position",
+          "min": 5,
+          "max": 95,
+          "step": 1,
+          "unit": "%",
+          "default": 75
+        },
+        {
+          "type": "range",
+          "id": "mobile_bottle_bottom",
+          "label": "Mobile bottle bottom position",
+          "min": 40,
+          "max": 300,
+          "step": 5,
+          "unit": "px",
+          "default": 75
+        },
+        {
+          "type": "text",
+          "id": "before_label",
+          "label": "Before label",
+          "default": "Light"
+        },
+        {
+          "type": "text",
+          "id": "after_label",
+          "label": "After label",
+          "default": "Dark"
+        },
+        {
+          "type": "text",
+          "id": "bottom_text",
+          "label": "Optional right bottom text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Light Dark Comparison",
+      "blocks": [
+        {
+          "type": "comparison",
+          "settings": {
+            "number": "1",
+            "day": "Day 1",
+            "title": "Your skin starts to glow"
+          }
+        },
+        {
+          "type": "comparison",
+          "settings": {
+            "number": "2",
+            "day": "Day 3",
+            "title": "Your skin looks brighter"
+          }
+        },
+        {
+          "type": "comparison",
+          "settings": {
+            "number": "3",
+            "day": "Day 7",
+            "title": "Your skin gets more even toned"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,2089 @@
+
+<div class="customer-reviews-section-{{ section.id }}">
+
+
+  <div class="reviews-section-wrapper">
+
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="section-main-heading">
+        {{ section.settings.heading }}
+      </h2>
+    {%- endif -%}
+
+
+
+
+    <div
+      class="reviews-slider-container"
+      id="reviews-slider-{{ section.id }}"
+    >
+
+
+      <!-- ================================
+           PREVIOUS ARROW
+           ================================ -->
+
+
+      <button
+        type="button"
+        class="slider-arrow prev-arrow"
+        aria-label="Previous Review"
+      >
+        <span class="arrow-icon arrow-left"></span>
+      </button>
+
+
+
+
+      <!-- ================================
+           REVIEWS TRACK
+           ================================ -->
+
+
+      <div
+        class="reviews-track"
+        id="reviews-track-{{ section.id }}"
+      >
+
+
+        {%- for block in section.blocks -%}
+
+
+          <div
+            class="review-card"
+            {{ block.shopify_attributes }}
+          >
+
+
+            <!-- REVIEW IMAGE -->
+
+
+            <div class="review-image-wrapper">
+
+
+              {%- if block.settings.image != blank -%}
+
+
+                <img
+                  src="{{ block.settings.image | image_url: width: 600 }}"
+                  alt="{{ block.settings.author | escape }}"
+                  loading="lazy"
+                  width="{{ block.settings.image.width }}"
+                  height="{{ block.settings.image.height }}"
+                >
+
+
+              {%- else -%}
+
+
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+
+
+              {%- endif -%}
+
+
+            </div>
+
+
+
+
+            <!-- REVIEW CONTENT -->
+
+
+            <div class="review-content">
+
+
+              <!-- STARS -->
+
+
+              <div class="review-stars">
+
+
+                {%- assign rating = block.settings.rating | times: 1 -%}
+
+
+                {%- for i in (1..5) -%}
+
+
+                  {%- if i <= rating -%}
+
+
+                    <span class="star filled">★</span>
+
+
+                  {%- else -%}
+
+
+                    <span class="star">★</span>
+
+
+                  {%- endif -%}
+
+
+                {%- endfor -%}
+
+
+              </div>
+
+
+
+
+              <!-- REVIEW TEXT -->
+
+
+              {%- if block.settings.review_text != blank -%}
+
+
+                <p class="review-text">
+                  “{{ block.settings.review_text }}”
+                </p>
+
+
+              {%- endif -%}
+
+
+
+
+              <!-- AUTHOR -->
+
+
+              <div class="review-author-info">
+
+
+                {%- if block.settings.author_image != blank -%}
+
+
+                  <img
+                    src="{{ block.settings.author_image | image_url: width: 100 }}"
+                    alt="{{ block.settings.author | escape }}"
+                    class="author-avatar"
+                    loading="lazy"
+                  >
+
+
+                {%- endif -%}
+
+
+
+
+                {%- if block.settings.author != blank -%}
+
+
+                  <span class="author-name">
+                    {{ block.settings.author }}
+                  </span>
+
+
+                {%- endif -%}
+
+
+              </div>
+
+
+            </div>
+
+
+          </div>
+
+
+        {%- endfor -%}
+
+
+      </div>
+
+
+
+
+      <!-- ================================
+           NEXT ARROW
+           ================================ -->
+
+
+      <button
+        type="button"
+        class="slider-arrow next-arrow"
+        aria-label="Next Review"
+      >
+        <span class="arrow-icon arrow-right"></span>
+      </button>
+
+
+    </div>
+
+
+  </div>
+
+
+</div>
+
+
+
+
+<style>
+
+
+/* =========================================================
+   MAIN SECTION
+   ========================================================= */
+
+
+.customer-reviews-section-{{ section.id }} {
+
+
+  background-color: {{ section.settings.bg_color }};
+
+
+  padding-top: {{ section.settings.padding_top }}px;
+
+
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+
+
+  margin-top: {{ section.settings.margin_top }}px;
+
+
+  margin-bottom: {{ section.settings.margin_bottom }}px;
+
+
+  width: 100%;
+
+
+  overflow: hidden;
+
+
+}
+
+
+
+
+/* =========================================================
+   SECTION WRAPPER
+   ========================================================= */
+
+
+.customer-reviews-section-{{ section.id }}
+.reviews-section-wrapper {
+
+
+  max-width: 1400px;
+
+
+  margin: 0 auto;
+
+
+  padding: 0 45px;
+
+
+  position: relative;
+
+
+}
+
+
+
+
+/* =========================================================
+   HEADING
+   ========================================================= */
+
+
+.customer-reviews-section-{{ section.id }}
+.section-main-heading {
+
+
+  text-align: center;
+
+
+  font-size: {{ section.settings.heading_size }}px;
+
+
+  color: {{ section.settings.heading_color }};
+
+
+  font-weight: 700;
+
+
+  margin-top: 0;
+
+
+  margin-bottom: 35px;
+
+
+  line-height: 1.2;
+
+
+}
+
+
+
+
+/* =========================================================
+   SLIDER CONTAINER
+   ========================================================= */
+
+
+.customer-reviews-section-{{ section.id }}
+.reviews-slider-container {
+
+
+  position: relative;
+
+
+  display: flex;
+
+
+  align-items: center;
+
+
+  width: 100%;
+
+
+}
+
+
+
+
+/* =========================================================
+   REVIEWS TRACK
+   ========================================================= */
+
+
+.customer-reviews-section-{{ section.id }}
+.reviews-track {
+
+
+  display: flex;
+
+
+  gap: 24px;
+
+
+  overflow-x: auto;
+
+
+  scroll-behavior: smooth;
+
+
+  scrollbar-width: none;
+
+
+  -ms-overflow-style: none;
+
+
+  padding: 10px 5px;
+
+
+  width: 100%;
+
+
+  scroll-snap-type: x mandatory;
+
+
+  overscroll-behavior-x: contain;
+
+
+}
+
+
+
+
+/* Hide scrollbar */
+
+
+.customer-reviews-section-{{ section.id }}
+.reviews-track::-webkit-scrollbar {
+
+
+  display: none;
+
+
+}
+
+
+
+
+/* =========================================================
+   REVIEW CARD
+   ========================================================= */
+
+
+.customer-reviews-section-{{ section.id }}
+.review-card {
+
+
+  flex: 0 0 calc(25% - 18px);
+
+
+  background-color: {{ section.settings.card_bg_color }};
+
+
+  border-radius: 12px;
+
+
+  overflow: hidden;
+
+
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.06);
+
+
+  display: flex;
+
+
+  flex-direction: column;
+
+
+  border: 1px solid #eaeaea;
+
+
+  scroll-snap-align: start;
+
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+
+
+  min-width: 0;
+
+
+}
+
+
+
+
+/* =========================================================
+   CARD HOVER
+   ========================================================= */
+
+
+.customer-reviews-section-{{ section.id }}
+.review-card:hover {
+
+
+  transform: translateY(-4px);
+
+
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.10);
+
+
+}
+
+
+
+
+/* =========================================================
+   REVIEW IMAGE
+   ========================================================= */
+
+
+.customer-reviews-section-{{ section.id }}
+.review-image-wrapper {
+
+
+  width: 100%;
+
+
+  aspect-ratio: 4 / 3;
+
+
+  overflow: hidden;
+
+
+  background: #f4f4f4;
+
+
+}
+
+
+
+
+/* Image */
+
+
+.customer-reviews-section-{{ section.id }}
+.review-image-wrapper img {
+
+
+  width: 100%;
+
+
+  height: 100%;
+
+
+  object-fit: cover;
+
+
+  display: block;
+
+
+  transition: transform 0.4s ease;
+
+
+}
+
+
+
+
+/* Image hover */
+
+
+.customer-reviews-section-{{ section.id }}
+.review-card:hover
+.review-image-wrapper img {
+
+
+  transform: scale(1.05);
+
+
+}
+
+
+
+
+/* =========================================================
+   REVIEW CONTENT
+   ========================================================= */
+
+
+.customer-reviews-section-{{ section.id }}
+.review-content {
+
+
+  padding: 22px;
+
+
+  display: flex;
+
+
+  flex-direction: column;
+
+
+  flex-grow: 1;
+
+
+  justify-content: space-between;
+
+
+}
+
+
+
+
+/* =========================================================
+   STARS
+   ========================================================= */
+
+
+.customer-reviews-section-{{ section.id }}
+.review-stars {
+
+
+  color: #ffb800;
+
+
+  font-size: 15px;
+
+
+  margin-bottom: 12px;
+
+
+  letter-spacing: 2px;
+
+
+  line-height: 1;
+
+
+}
+
+
+
+
+/* Filled */
+
+
+.customer-reviews-section-{{ section.id }}
+.star.filled {
+
+
+  color: #ffb800;
+
+
+}
+
+
+
+
+/* Empty */
+
+
+.customer-reviews-section-{{ section.id }}
+.star {
+
+
+  color: #d7d7d7;
+
+
+}
+
+
+
+
+/* =========================================================
+   REVIEW TEXT
+   ========================================================= */
+
+
+.customer-reviews-section-{{ section.id }}
+.review-text {
+
+
+  font-size: {{ section.settings.text_size }}px;
+
+
+  color: {{ section.settings.text_color }};
+
+
+  line-height: 1.6;
+
+
+  margin-top: 0;
+
+
+  margin-bottom: 20px;
+
+
+  font-style: italic;
+
+
+  flex-grow: 1;
+
+
+}
+
+
+
+
+/* =========================================================
+   AUTHOR INFO
+   ========================================================= */
+
+
+.customer-reviews-section-{{ section.id }}
+.review-author-info {
+
+
+  display: flex;
+
+
+  align-items: center;
+
+
+  gap: 12px;
+
+
+  border-top: 1px solid #f0f0f0;
+
+
+  padding-top: 14px;
+
+
+}
+
+
+
+
+/* Author image */
+
+
+.customer-reviews-section-{{ section.id }}
+.author-avatar {
+
+
+  width: 38px;
+
+
+  height: 38px;
+
+
+  border-radius: 50%;
+
+
+  object-fit: cover;
+
+
+  border: 1px solid #ddd;
+
+
+  flex-shrink: 0;
+
+
+}
+
+
+
+
+/* Author name */
+
+
+.customer-reviews-section-{{ section.id }}
+.author-name {
+
+
+  font-size: 14px;
+
+
+  font-weight: 600;
+
+
+  color: {{ section.settings.text_color }};
+
+
+}
+
+
+
+
+/* =========================================================
+   SLIDER ARROWS
+   ========================================================= */
+
+
+.customer-reviews-section-{{ section.id }}
+.slider-arrow {
+
+
+  position: absolute;
+
+
+  top: 50%;
+
+
+  transform: translateY(-50%);
+
+
+  width: 48px;
+
+
+  height: 48px;
+
+
+  display: flex !important;
+
+
+  align-items: center;
+
+
+  justify-content: center;
+
+
+  padding: 0 !important;
+
+
+  margin: 0 !important;
+
+
+  background: #ffffff !important;
+
+
+  color: #111111 !important;
+
+
+  border: 1px solid #d7d7d7 !important;
+
+
+  border-radius: 50% !important;
+
+
+  cursor: pointer;
+
+
+  z-index: 9999;
+
+
+  opacity: 1 !important;
+
+
+  visibility: visible !important;
+
+
+  pointer-events: auto;
+
+
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.14);
+
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+
+
+  appearance: none;
+
+
+  -webkit-appearance: none;
+
+
+}
+
+
+
+
+/* =========================================================
+   LEFT ARROW
+   CARD THI BAHAR
+   ========================================================= */
+
+
+.customer-reviews-section-{{ section.id }}
+.prev-arrow {
+
+
+  left: -30px !important;
+
+
+}
+
+
+
+
+/* =========================================================
+   RIGHT ARROW
+   CARD THI BAHAR
+   ========================================================= */
+
+
+.customer-reviews-section-{{ section.id }}
+.next-arrow {
+
+
+  right: -30px !important;
+
+
+}
+
+
+
+
+/* =========================================================
+   ARROW ICON
+   ========================================================= */
+
+
+.customer-reviews-section-{{ section.id }}
+.arrow-icon {
+
+
+  width: 10px;
+
+
+  height: 10px;
+
+
+  display: block;
+
+
+  flex-shrink: 0;
+
+
+  border-top: 2.5px solid #111111;
+
+
+  border-right: 2.5px solid #111111;
+
+
+}
+
+
+
+
+/* LEFT CHEVRON */
+
+
+.customer-reviews-section-{{ section.id }}
+.arrow-left {
+
+
+  transform: rotate(-135deg);
+
+
+  margin-left: 4px;
+
+
+}
+
+
+
+
+/* RIGHT CHEVRON */
+
+
+.customer-reviews-section-{{ section.id }}
+.arrow-right {
+
+
+  transform: rotate(45deg);
+
+
+  margin-right: 4px;
+
+
+}
+
+
+
+
+/* =========================================================
+   ARROW HOVER
+   ========================================================= */
+
+
+.customer-reviews-section-{{ section.id }}
+.slider-arrow:hover {
+
+
+  background: #111111 !important;
+
+
+  color: #ffffff !important;
+
+
+  transform:
+    translateY(-50%)
+    scale(1.08);
+
+
+  box-shadow:
+    0 7px 20px rgba(0, 0, 0, 0.20);
+
+
+}
+
+
+
+
+.customer-reviews-section-{{ section.id }}
+.slider-arrow:hover .arrow-icon {
+
+
+  border-color: #ffffff;
+
+
+}
+
+
+
+
+/* =========================================================
+   ARROW ACTIVE
+   ========================================================= */
+
+
+.customer-reviews-section-{{ section.id }}
+.slider-arrow:active {
+
+
+  transform:
+    translateY(-50%)
+    scale(0.95);
+
+
+}
+
+
+
+
+/* =========================================================
+   ARROW FOCUS
+   ========================================================= */
+
+
+.customer-reviews-section-{{ section.id }}
+.slider-arrow:focus {
+
+
+  outline: none !important;
+
+
+}
+
+
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+
+@media screen and (max-width: 1024px) {
+
+
+  .customer-reviews-section-{{ section.id }}
+  .review-card {
+
+
+    flex: 0 0 calc(33.333% - 16px);
+
+
+  }
+
+
+
+
+  .customer-reviews-section-{{ section.id }}
+  .prev-arrow {
+
+
+    left: -22px !important;
+
+
+  }
+
+
+
+
+  .customer-reviews-section-{{ section.id }}
+  .next-arrow {
+
+
+    right: -22px !important;
+
+
+  }
+
+
+}
+
+
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+
+@media screen and (max-width: 768px) {
+
+
+  .customer-reviews-section-{{ section.id }}
+  .reviews-section-wrapper {
+
+
+    padding: 0 35px;
+
+
+  }
+
+
+
+
+  .customer-reviews-section-{{ section.id }}
+  .review-card {
+
+
+    flex: 0 0 calc(85% - 12px);
+
+
+  }
+
+
+
+
+  .customer-reviews-section-{{ section.id }}
+  .section-main-heading {
+
+
+    font-size: 22px;
+
+
+    margin-bottom: 20px;
+
+
+  }
+
+
+
+
+  .customer-reviews-section-{{ section.id }}
+  .slider-arrow {
+
+
+    width: 38px;
+
+
+    height: 38px;
+
+
+  }
+
+
+
+
+  .customer-reviews-section-{{ section.id }}
+  .prev-arrow {
+
+
+    left: -18px !important;
+
+
+  }
+
+
+
+
+  .customer-reviews-section-{{ section.id }}
+  .next-arrow {
+
+
+    right: -18px !important;
+
+
+  }
+
+
+
+
+  .customer-reviews-section-{{ section.id }}
+  .arrow-icon {
+
+
+    width: 8px;
+
+
+    height: 8px;
+
+
+    border-width: 2px;
+
+
+  }
+
+
+
+
+  .customer-reviews-section-{{ section.id }}
+  .review-content {
+
+
+    padding: 18px;
+
+
+  }
+
+
+}
+
+
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+
+@media screen and (max-width: 480px) {
+
+
+  .customer-reviews-section-{{ section.id }}
+  .reviews-section-wrapper {
+
+
+    padding: 0 32px;
+
+
+  }
+
+
+
+
+  .customer-reviews-section-{{ section.id }}
+  .slider-arrow {
+
+
+    width: 34px;
+
+
+    height: 34px;
+
+
+  }
+
+
+
+
+  .customer-reviews-section-{{ section.id }}
+  .prev-arrow {
+
+
+    left: -15px !important;
+
+
+  }
+
+
+
+
+  .customer-reviews-section-{{ section.id }}
+  .next-arrow {
+
+
+    right: -15px !important;
+
+
+  }
+
+
+}
+
+
+</style>
+
+
+
+
+<script>
+
+
+(function () {
+
+
+  /* =======================================================
+     INIT SLIDER
+     ======================================================= */
+
+
+  function initCustomerReviewsSlider() {
+
+
+    const slider =
+      document.getElementById(
+        "reviews-slider-{{ section.id }}"
+      );
+
+
+    if (!slider) return;
+
+
+
+
+    const track =
+      slider.querySelector(".reviews-track");
+
+
+    const prevBtn =
+      slider.querySelector(".prev-arrow");
+
+
+    const nextBtn =
+      slider.querySelector(".next-arrow");
+
+
+
+
+    if (!track) return;
+
+
+
+
+    /* =====================================================
+       CARD WIDTH
+       ===================================================== */
+
+
+    function getCardWidth() {
+
+
+      const card =
+        track.querySelector(".review-card");
+
+
+      if (!card) return 0;
+
+
+
+
+      const gap = 24;
+
+
+
+
+      return card.offsetWidth + gap;
+
+
+    }
+
+
+
+
+    /* =====================================================
+       NEXT BUTTON
+       ===================================================== */
+
+
+    if (nextBtn) {
+
+
+      nextBtn.addEventListener(
+        "click",
+        function () {
+
+
+          const cardWidth =
+            getCardWidth();
+
+
+          if (!cardWidth) return;
+
+
+
+
+          track.scrollBy({
+
+
+            left: cardWidth,
+
+
+            behavior: "smooth"
+
+
+          });
+
+
+        }
+      );
+
+
+    }
+
+
+
+
+    /* =====================================================
+       PREVIOUS BUTTON
+       ===================================================== */
+
+
+    if (prevBtn) {
+
+
+      prevBtn.addEventListener(
+        "click",
+        function () {
+
+
+          const cardWidth =
+            getCardWidth();
+
+
+          if (!cardWidth) return;
+
+
+
+
+          track.scrollBy({
+
+
+            left: -cardWidth,
+
+
+            behavior: "smooth"
+
+
+          });
+
+
+        }
+      );
+
+
+    }
+
+
+
+
+    /* =====================================================
+       AUTO SCROLL
+       ===================================================== */
+
+
+    let autoScrollInterval = null;
+
+
+
+
+    function startAutoScroll() {
+
+
+      clearInterval(
+        autoScrollInterval
+      );
+
+
+
+
+      {% if section.settings.enable_auto_scroll %}
+
+
+        autoScrollInterval =
+          setInterval(
+            function () {
+
+
+              const cardWidth =
+                getCardWidth();
+
+
+
+
+              if (!cardWidth) return;
+
+
+
+
+              const maxScroll =
+                track.scrollWidth -
+                track.clientWidth;
+
+
+
+
+              /* ==========================================
+                 IF END REACHED → BACK TO FIRST
+                 ========================================== */
+
+
+              if (
+                track.scrollLeft >=
+                maxScroll - 10
+              ) {
+
+
+                track.scrollTo({
+
+
+                  left: 0,
+
+
+                  behavior: "smooth"
+
+
+                });
+
+
+              }
+
+
+
+
+              /* ==========================================
+                 OTHERWISE NEXT CARD
+                 ========================================== */
+
+
+              else {
+
+
+                track.scrollBy({
+
+
+                  left: cardWidth,
+
+
+                  behavior: "smooth"
+
+
+                });
+
+
+              }
+
+
+            },
+            3500
+          );
+
+
+      {% endif %}
+
+
+    }
+
+
+
+
+    /* =====================================================
+       START AUTO SCROLL
+       ===================================================== */
+
+
+    startAutoScroll();
+
+
+
+
+    /* =====================================================
+       PAUSE ON HOVER
+       ===================================================== */
+
+
+    slider.addEventListener(
+      "mouseenter",
+      function () {
+
+
+        clearInterval(
+          autoScrollInterval
+        );
+
+
+      }
+    );
+
+
+
+
+    /* =====================================================
+       RESUME AFTER HOVER
+       ===================================================== */
+
+
+    slider.addEventListener(
+      "mouseleave",
+      function () {
+
+
+        startAutoScroll();
+
+
+      }
+    );
+
+
+
+
+    /* =====================================================
+       MOBILE TOUCH START
+       ===================================================== */
+
+
+    slider.addEventListener(
+      "touchstart",
+      function () {
+
+
+        clearInterval(
+          autoScrollInterval
+        );
+
+
+      },
+      {
+        passive: true
+      }
+    );
+
+
+
+
+    /* =====================================================
+       MOBILE TOUCH END
+       ===================================================== */
+
+
+    slider.addEventListener(
+      "touchend",
+      function () {
+
+
+        startAutoScroll();
+
+
+      },
+      {
+        passive: true
+      }
+    );
+
+
+  }
+
+
+
+
+  /* =======================================================
+     INITIAL LOAD
+     ======================================================= */
+
+
+  if (
+    document.readyState === "loading"
+  ) {
+
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      initCustomerReviewsSlider
+    );
+
+
+  }
+
+
+  else {
+
+
+    initCustomerReviewsSlider();
+
+
+  }
+
+
+
+
+  /* =======================================================
+     SHOPIFY THEME EDITOR SUPPORT
+     ======================================================= */
+
+
+  document.addEventListener(
+    "shopify:section:load",
+    function (event) {
+
+
+      if (
+        event.detail &&
+        event.detail.sectionId ===
+        "{{ section.id }}"
+      ) {
+
+
+        initCustomerReviewsSlider();
+
+
+      }
+
+
+    }
+  );
+
+
+})();
+
+
+</script>
+
+
+
+
+{% schema %}
+
+
+{
+  "name": "Customer Reviews Slider",
+
+
+  "tag": "section",
+
+
+  "class": "section-customer-reviews",
+
+
+
+
+  "settings": [
+
+
+    {
+      "type": "header",
+      "content": "Heading Settings"
+    },
+
+
+
+
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading Text",
+      "default": "LOVED BY 17,202+ Customers"
+    },
+
+
+
+
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 18,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading Font Size",
+      "default": 26
+    },
+
+
+
+
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+
+
+
+
+    {
+      "type": "header",
+      "content": "Colors & Styling"
+    },
+
+
+
+
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background Color",
+      "default": "#ffffff"
+    },
+
+
+
+
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Background Color",
+      "default": "#ffffff"
+    },
+
+
+
+
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text & Name Color",
+      "default": "#111111"
+    },
+
+
+
+
+    {
+      "type": "range",
+      "id": "text_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Review Text Font Size",
+      "default": 14
+    },
+
+
+
+
+    {
+      "type": "header",
+      "content": "Slider Settings"
+    },
+
+
+
+
+    {
+      "type": "checkbox",
+      "id": "enable_auto_scroll",
+      "label": "Enable Auto Scroll",
+      "default": true
+    },
+
+
+
+
+    {
+      "type": "header",
+      "content": "Section Spacing (Padding & Margin)"
+    },
+
+
+
+
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 40
+    },
+
+
+
+
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 40
+    },
+
+
+
+
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Top Margin",
+      "default": 0
+    },
+
+
+
+
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom Margin",
+      "default": 0
+    }
+
+
+  ],
+
+
+
+
+  "blocks": [
+
+
+    {
+      "type": "review_card",
+
+
+      "name": "Review Card",
+
+
+      "settings": [
+
+
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Customer Outfit / Product Image"
+        },
+
+
+
+
+        {
+          "type": "select",
+          "id": "rating",
+          "label": "Star Rating",
+
+
+          "options": [
+
+
+            {
+              "value": "5",
+              "label": "5 Stars"
+            },
+
+
+            {
+              "value": "4",
+              "label": "4 Stars"
+            },
+
+
+            {
+              "value": "3",
+              "label": "3 Stars"
+            }
+
+
+          ],
+
+
+          "default": "5"
+        },
+
+
+
+
+        {
+          "type": "textarea",
+          "id": "review_text",
+          "label": "Review Text",
+          "default": "Loved the quality and whole look!"
+        },
+
+
+
+
+        {
+          "type": "image_picker",
+          "id": "author_image",
+          "label": "Author Avatar / Small Photo"
+        },
+
+
+
+
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Customer Name",
+          "default": "Fiha"
+        }
+
+
+      ]
+
+
+    }
+
+
+  ],
+
+
+
+
+  "presets": [
+
+
+    {
+      "name": "Customer Reviews Slider",
+
+
+      "blocks": [
+
+
+        {
+          "type": "review_card",
+
+
+          "settings": {
+
+
+            "review_text":
+              "Loved the quality and whole look",
+
+
+            "author":
+              "Fiha"
+
+
+          }
+
+
+        },
+
+
+
+
+        {
+          "type": "review_card",
+
+
+          "settings": {
+
+
+            "review_text":
+              "Very good price, Loved the fabric",
+
+
+            "author":
+              "Aruna"
+
+
+          }
+
+
+        },
+
+
+
+
+        {
+          "type": "review_card",
+
+
+          "settings": {
+
+
+            "review_text":
+              "Quality is Very Good. Color Is My Favorite One. Feels Comfortable Even While Sitting.",
+
+
+            "author":
+              "Rishika Kothari"
+
+
+          }
+
+
+        },
+
+
+
+
+        {
+          "type": "review_card",
+
+
+          "settings": {
+
+
+            "review_text":
+              "Loved it. Very good quality",
+
+
+            "author":
+              "Shanaya"
+
+
+          }
+
+
+        }
+
+
+      ]
+
+
+    }
+
+
+  ]
+
+
+}
+
+
+{% endschema %}
+

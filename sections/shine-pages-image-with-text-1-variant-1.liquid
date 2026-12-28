@@ -1,0 +1,1114 @@
+{% comment %} Variables  {% endcomment %}
+{% assign settings = section.settings %}
+<style>
+    {% comment %}
+    Render heading & body font family
+{% endcomment %}
+{%- if settings.override_font != blank -%}
+    {%- capture font_settings_list -%}
+        {{ settings.heading_font | font_face: font_display: 'swap' }};;
+        {{ settings.heading_font | font_modify: 'weight', 'bolder' | font_face: font_display: 'swap' }};;
+        {{ settings.heading_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }};;
+        {{ settings.heading_font | font_modify: 'style', 'italic' | font_modify: 'weight', 'bolder' | font_face: font_display: 'swap' }}
+        {{ settings.body_font | font_face: font_display: 'swap' }};;
+        {{ settings.body_font | font_modify: 'weight', 'bolder' | font_face: font_display: 'swap' }};;
+        {{ settings.body_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }};;
+        {{ settings.body_font | font_modify: 'style', 'italic' | font_modify: 'weight', 'bolder' | font_face: font_display: 'swap' }};;
+        {{ settings.hightlight_font | font_face: font_display: 'swap' }};;
+        {{ settings.hightlight_font | font_modify: 'weight', 'bolder' | font_face: font_display: 'swap' }};;
+        {{ settings.hightlight_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }};;
+        {{ settings.hightlight_font | font_modify: 'style', 'italic' | font_modify: 'weight', 'bolder' | font_face: font_display: 'swap' }};;
+    {%- endcapture -%}
+    {%- assign font_array = font_settings_list | split: ';;' -%}
+{% endif %}
+{%- if settings.override_font != blank -%}
+    {%- for font in font_array -%}
+        {%- unless font contains 'error' -%}
+            {{ font }}{%- endunless -%}
+    {%- endfor -%}
+    #sp-{{ section.id }} {
+    --sp-heading-font-family: {{ settings.heading_font.family }},{{ settings.heading_font.fallback_families }};
+    --sp-heading-font-weight: {{ settings.heading_font.weight }};
+    --sp-heading-font-style: {{ settings.heading_font.style }};
+    --sp-body-font-family: {{ settings.body_font.family }},{{ settings.body_font.fallback_families }};
+    --sp-body-font-weight: {{ settings.body_font.weight }};
+    --sp-body-font-style: {{ settings.body_font.style }};
+    --sp-highlight-font-family: {{ settings.highlight_font.family }},{{ settings.highlight_font.fallback_families }};
+    --sp-highlight-font-weight: {{ settings.highlight_font.weight }};
+    --sp-highlight-font-style: {{ settings.highlight_font.style }};
+    }
+    {% if custom_selector != blank %}
+        {{ custom_selector }} {
+        --sp-heading-font-family: {{ settings.heading_font.family }},{{ settings.heading_font.fallback_families }};
+        --sp-heading-font-weight: {{ settings.heading_font.weight }};
+        --sp-heading-font-style: {{ settings.heading_font.style }};
+        --sp-body-font-family: {{ settings.body_font.family }},{{ settings.body_font.fallback_families }};
+        --sp-body-font-weight: {{ settings.body_font.weight }};
+        --sp-body-font-style: {{ settings.body_font.style }};
+        --sp-highlight-font-family: {{ settings.highlight_font.family }},{{ settings.highlight_font.fallback_families }};
+        --sp-highlight-font-weight: {{ settings.highlight_font.weight }};
+        --sp-highlight-font-style: {{ settings.highlight_font.style }};
+        }
+    {% endif %}
+{% endif %}
+    {% comment %}
+    Render padding section, heading content max width
+{% endcomment %}
+
+    #sp-{{ section.id }} .sp-section {
+    {% if settings.section_top_padding_mobile and  settings.section_bottom_padding_mobile %}
+        --sp-section-top-padding: {{ settings.section_top_padding_mobile | divided_by: 10.0 | round: 0 }}rem;
+        --sp-section-bottom-padding: {{ settings.section_bottom_padding_mobile | divided_by: 10.0 | round: 0 }}rem;
+    {% else %}
+        --sp-section-top-padding: {{ settings.section_top_padding | divided_by: 10.0 | times: 0.5 | round: 0 }}rem;
+        --sp-section-bottom-padding: {{ settings.section_bottom_padding | divided_by: 10.0 | times: 0.5 | round: 0 }}rem;
+    {% endif %}
+        }
+
+    @media (min-width: 768px) {
+        #sp-{{ section.id }} .sp-section {
+            --sp-section-top-padding: {{ settings.section_top_padding | divided_by: 10.0 | times: 0.7 | round: 0 }}rem;
+            --sp-section-bottom-padding: {{ settings.section_bottom_padding | divided_by: 10.0 | times: 0.7 | round: 0 }}rem;
+        }
+    }
+
+    @media (min-width: 1260px) {
+        #sp-{{ section.id }} .sp-section {
+            --sp-section-top-padding: {{ settings.section_top_padding | divided_by: 10.0 | round: 0 }}rem;
+            --sp-section-bottom-padding: {{ settings.section_bottom_padding | divided_by: 10.0 | round: 0 }}rem;
+        }
+    }
+
+    {% assign heading_settings = section.settings %}
+    {% assign heading_selector = section.id | prepend:"#sp-" | append:" .sp-content-wrapper" %}
+    
+    {{ heading_selector }} {
+        --sp-section-heading-size: {{ heading_settings.heading_size_mobile }}px;
+        --sp-section-description-size: {{ heading_settings.description_size_mobile }}px;
+        --sp-heading-letter-spacing: {{ heading_settings.text_heading_spacing | default: 0 }}px;
+        --sp-heading-spacing-scale: {{ heading_settings.heading_spacing_scale | divided_by: 100.0 | times: 0.6 }};
+
+    }
+    @media (min-width: 768px) {
+        {{ heading_selector }} {
+            --sp-heading-spacing-scale: {{ heading_settings.heading_spacing_scale | divided_by: 100.0 | times: 0.8 }};
+            --sp-section-heading-size: {{ heading_settings.heading_size_desktop | times: 0.8 }}px;
+            --sp-section-description-size: max({{ heading_settings.description_size_desktop | times: 0.8 }}px, {{ heading_settings.description_size_mobile }}px);
+        }
+    }
+
+    @media (min-width: 1200px) {
+        {{ heading_selector }} {
+            --sp-heading-spacing-scale: {{ heading_settings.heading_spacing_scale | divided_by: 100.0 }};
+            --sp-section-heading-size: {{ heading_settings.heading_size_desktop }}px;
+            --sp-section-description-size: {{ heading_settings.description_size_desktop }}px;
+        }
+    }
+
+    #sp-{{ section.id }} {  
+        --padding-content: 80px;
+        --sp-image-border-radius: {{ settings.image_border_radius | divided_by: 10 }}rem;
+        --sp-section-background-color: {{ settings.section_background_color }};
+        --sp-section-background-gradient-color: {{ settings.section_background_gradient_color }};
+        --sp-section-text-color: {{ settings.section_text_color }};
+        --section-image-max-width: {{ settings.image_max_width }};
+        --content-max-width: {{ settings.content_max_width }}%;
+        --sp-image-aspect-ratio: {{ settings.image_ratio }};
+        --image-border-width: {{ settings.image_border_width }}px;
+        --image-border-color: {{ settings.image_border_color }};
+    }
+    
+    @media(max-width:1440px) {
+        #sp-{{ section.id }} {
+            --padding-content: 50px;
+        }
+    }
+    @media(max-width:767px) {
+        #sp-{{ section.id }} {
+            --padding-content: 0px;
+        }
+    }
+</style>
+<div id="sp-{{ section.id }}" class="sp-{{ section.id }} sp-section-image-with-text-1" data-section="image-with-text-1"
+     data-variant="variant-1" data-image-position="{{ settings.image_position }}" data-image-fit="{{ settings.image_side_overflow }}" data-lazy="sp-{% if settings.lazy_load %}lazy-section{% endif %}">
+    <div class="sp-image-outer {{ settings.image_shape }} {% if settings.box_shadow == true %}has-box-shadow{% endif %}" data-image-hover="{{ settings.image_hover }}">
+        {%- if settings.section_image != blank -%}
+            {{ settings.section_image | image_url: width: 1920 | image_tag: class: 'sp-image' }}
+        {% else %}
+            {{ 'image' | placeholder_svg_tag: 'sp-placeholder-image-gray-100' }}
+        {% endif %}
+    </div> 
+    <div class="sp-section sp-section-no-heading" data-border="{{ settings.section_border }}">
+        <div class="{% case settings.section_width %}{% when 'boxed' %}sp-container{% when 'full_width' %}sp-container-fluid{% else %}sp-container-fluid sp-container-no-gap{% endcase %}">
+            <div class="sp-section-inner"
+                data-cascade>
+                <div class="sp-image-with-text-wrapper {{ settings.image_position }}">
+                    <div class="sp-image-wrapper {{ settings.image_shape }} {% if settings.box_shadow == true %}has-box-shadow{% endif %}" data-image-hover="{{ settings.image_hover }}">
+                        {%- if settings.section_image != blank -%}
+                            {{ settings.section_image | image_url: width: 1920 | image_tag: class: 'sp-image' }}
+                        {% else %}
+                            {{ 'image' | placeholder_svg_tag: 'sp-placeholder-image-gray-100' }}
+                        {% endif %}
+                    </div>
+                    <div class="sp-content-inner {{ settings.content_position }}">
+                        {% if settings.hide_content == false %}
+                        <div class="sp-content-wrapper {{ settings.content_alignment }}">
+                            {% for block in section.blocks %}
+                                {% if block.type == "block_image" %}
+                                    <div class="sp-image-icon-wrapper" {{ block.shopify_attributes }}>
+                                        <style>
+                                            .sp-{{ section.id }} .sp-image-icon{
+                                                width: {{ block.settings.image_width_desktop }}px;
+                                                height: auto;
+                                                object-fit: cover;
+                                                max-width: 100%;
+                                            }
+                                            @media(max-width:767px) {
+                                                .sp-{{ section.id }} .sp-image-icon{
+                                                    width: {{ block.settings.image_width_mobile }}px
+                                                }
+                                            }
+                                        </style>
+                                        {% if block.settings.image %}
+                                            {{ block.settings.image | image_url: width: 250 | image_tag: class: 'sp-image-icon' }}
+                                        {% else %}
+                                            {{ 'image' | placeholder_svg_tag: 'sp-placeholder-image-gray sp-image-icon' }}
+                                        {% endif %}
+                                    </div>
+                                {%endif %}     
+                            {% endfor %}
+                            {% if settings.sub_heading != blank %}
+                                <h5 class="sp-sub-heading {{ settings.sub_heading_size | default: "sp-sub-heading-size-medium" }}">{{ settings.sub_heading }}</h5>
+                            {% endif %}
+                            {% if settings.heading != blank %}
+                                <h2 class="sp-heading">{{ settings.heading }}</h2>
+                            {% endif %}
+                            {% if settings.description != blank and settings.description != '<p></p>' %}
+                                <div class="sp-description">{{ settings.description }}</div>
+                            {% endif %}
+                            {% for block in section.blocks %}
+                                {% if block.type == "block_button" %}
+                                    {% assign setting = block.settings %}
+                                    {% if setting.button_text != blank  %}
+                                        <div id="sp-{{ block.id }}" class="sp-button-wrapper" data-alignment="center" {{ block.shopify_attributes }}>
+                                            {% if setting.button_text != blank %}
+                                                {% assign button_selector = block.id | append:" .sp-button.sp-button-1" | prepend:"#sp-" %}
+                                                {% assign button_settings = block.settings %}
+                                                <style>
+                                                    {% comment %}
+    Render button style variables
+    Pass button selector to apply
+{% endcomment %}
+{{ button_selector }}{
+    --sp-button-border-width:{{ button_settings.button_border_width | append:"px" }};
+    --sp-button-radius: {{ button_settings.button_radius | append:"px" }};
+    --sp-button-text-spacing: {{ button_settings.button_text_spacing | append:"px" }};
+    --sp-button-scale: {{ button_settings.button_scale_mobile | divided_by: 100.0 }};
+    {% if button_settings.button_scale_mobile >= 100 %}
+        --sp-button-font-scale: {{ button_settings.button_scale_mobile | minus: 100.0 | divided_by: 2 | plus: 100 | divided_by: 100.0 }};
+    {% endif %}
+    {% if button_settings.button_scale_mobile < 100 %}
+        --sp-button-font-scale: {{ 100.0 | minus: button_settings.button_scale_mobile | divided_by: 2 | plus: button_settings.button_scale_mobile | divided_by: 100.0 }};
+    {% endif %}
+}
+@media(min-width: 992px){
+    {{ button_selector }}{
+        --sp-button-scale: {{ button_settings.button_scale | divided_by: 100.0 }};
+        {% if button_settings.button_scale >= 100 %}
+            --sp-button-font-scale: {{ button_settings.button_scale | minus: 100.0 | divided_by: 2 | plus: 100 | divided_by: 100.0 }};
+        {% endif %}
+        {% if button_settings.button_scale < 100 %}
+            --sp-button-font-scale: {{ 100.0 | minus: button_settings.button_scale | divided_by: 2 | plus: button_settings.button_scale | divided_by: 100.0 }};
+        {% endif %}
+    }
+}
+                                                    #sp-{{ block.id }} .sp-button.sp-button-1 {
+                                                        --sp-button-background-color: {{ settings.button_1_background }};
+                                                        --sp-button-background-gradient-color: {{ settings.button_1_background_gradient | default: "none" }};
+                                                        --sp-button-text-color: {{ settings.button_1_text }};
+                                                    }
+                                                </style>
+                                                <a {% if setting.button_link == blank %} aria-disabled="true" {% else %}
+                                                    href="{{ setting.button_link }}" {% endif %}
+                                                        class="sp-button sp-button-1 {{ setting.button_style | default: "sp-button-link" }}" data-button-hover="{{ settings.button_hover }}">{{ setting.button_text }}</a>
+                                            {% endif %}
+                                            {% if setting.button_text_2 != blank %}
+                                                {% assign button_selector = block.id | append:" .sp-button.sp-button-2" | prepend:"#sp-" %}
+                                                {% assign button_settings = block.settings %}
+                                                <style>
+                                                    {% comment %}
+    Render button style variables
+    Pass button selector to apply
+{% endcomment %}
+{{ button_selector }}{
+--sp-button-border-width:{{ button_settings.button_border_width_2 | append:"px" }};
+--sp-button-radius: {{ button_settings.button_radius_2 | append:"px" }};
+--sp-button-text-spacing: {{ button_settings.button_text_spacing_2 | append:"px" }};
+--sp-button-scale: {{ button_settings.button_scale_mobile_2 | divided_by: 100.0 }};
+{% if button_settings.button_scale_mobile_2 >= 100 %}
+    --sp-button-font-scale: {{ button_settings.button_scale_mobile_2 | minus: 100.0 | divided_by: 2 | plus: 100 | divided_by: 100.0 }};
+{% endif %}
+{% if button_settings.button_scale_mobile_2 < 100 %}
+    --sp-button-font-scale: {{ 100.0 | minus: button_settings.button_scale_mobile_2 | divided_by: 2 | plus: button_settings.button_scale_mobile_2 | divided_by: 100.0 }};
+{% endif %}
+}
+@media(min-width: 992px){
+{{ button_selector }}{
+--sp-button-scale: {{ button_settings.button_scale_2 | divided_by: 100.0 }};
+{% if button_settings.button_scale_2 >= 100 %}
+    --sp-button-font-scale: {{ button_settings.button_scale_2 | minus: 100.0 | divided_by: 2 | plus: 100 | divided_by: 100.0 }};
+{% endif %}
+{% if button_settings.button_scale_2 < 100 %}
+    --sp-button-font-scale: {{ 100.0 | minus: button_settings.button_scale_2 | divided_by: 2 | plus: button_settings.button_scale_2 | divided_by: 100.0 }};
+{% endif %}
+}
+
+}
+                                                    #sp-{{ block.id }} .sp-button.sp-button-2 {
+                                                        --sp-button-background-color: {{ settings.button_2_background }};
+                                                        --sp-button-background-gradient-color: {{ settings.button_2_background_gradient | default:"none" }};
+                                                        --sp-button-text-color: {{ settings.button_2_text }};
+                                                    }
+                                                </style>
+                                                <a {% if setting.button_link_2 == blank %} aria-disabled="true" {% else %}
+                                                    href="{{ setting.button_link_2 }}" {% endif %}
+                                                        class="sp-button sp-button-2 {{ setting.button_style_2 | default: "sp-button-link" }}"
+                                                        data-button-hover="{{ settings.button_hover }}">{{ setting.button_text_2 }}</a>
+                                            {% endif %}      
+                                        </div>
+                                    {% endif %}
+                                {%endif %}     
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% schema %}
+{
+	"name": "🧩 Image With Text 1.1",
+	"tag": "section",
+	"class": "sp-image-with-text-1",
+	"settings": [
+		{
+			"type": "header",
+			"content": "Image"
+		},
+		{
+			"type": "image_picker",
+			"id": "section_image",
+			"label": "Image"
+		},
+		{
+			"type": "checkbox",
+			"id": "hide_content",
+			"label": "Hide content",
+			"default": false
+		},
+		{
+			"type": "header",
+			"content": "Content"
+		},
+		{
+			"type": "inline_richtext",
+			"id": "sub_heading",
+			"label": "Subheading",
+			"default": "1990 -2024"
+		},
+		{
+			"type": "inline_richtext",
+			"id": "heading",
+			"label": "Heading",
+			"default": "Welcome To ShinePage Fashion Studio"
+		},
+		{
+			"type": "richtext",
+			"id": "description",
+			"label": "Description",
+			"default": "<p>One morning, when Gregor Samsa woke from troubled dreams, he found himself transformed in his bed into a horrible vermin. He lay on his armour-like back, and if he lifted his head a little he could see his brown belly, slightly domed and divided by arches into stiff sections.</p>"
+		},
+		{
+			"type": "select",
+			"id": "content_position",
+			"label": "Content position",
+			"default": "sp-content-alignment-middle-left",
+			"options": [
+				{
+					"label": "Top Left",
+					"value": "sp-content-alignment-top-left"
+				},
+				{
+					"label": "Top Center",
+					"value": "sp-content-alignment-top-center"
+				},
+				{
+					"label": "Top Right",
+					"value": "sp-content-alignment-top-right"
+				},
+				{
+					"label": "Middle Left",
+					"value": "sp-content-alignment-middle-left"
+				},
+				{
+					"label": "Middle Center",
+					"value": "sp-content-alignment-middle-center"
+				},
+				{
+					"label": "Middle Right",
+					"value": "sp-content-alignment-middle-right"
+				},
+				{
+					"label": "Bottom Left",
+					"value": "sp-content-alignment-bottom-left"
+				},
+				{
+					"label": "Bottom Center",
+					"value": "sp-content-alignment-bottom-center"
+				},
+				{
+					"label": "Bottom Right",
+					"value": "sp-content-alignment-bottom-right"
+				}
+			]
+		},
+		{
+			"type": "select",
+			"id": "content_alignment",
+			"label": "Content alignment",
+			"default": "sp-content-text-left",
+			"options": [
+				{
+					"label": "Left",
+					"value": "sp-content-text-left"
+				},
+				{
+					"label": "Center",
+					"value": "sp-content-text-center"
+				},
+				{
+					"label": "Right",
+					"value": "sp-content-text-right"
+				}
+			]
+		},
+		{
+			"type": "select",
+			"id": "sub_heading_size",
+			"label": "Sub heading size",
+			"options": [
+				{
+					"label": "Small",
+					"value": "sp-sub-heading-size-small"
+				},
+				{
+					"label": "Medium",
+					"value": "sp-sub-heading-size-medium"
+				},
+				{
+					"label": "Large",
+					"value": "sp-sub-heading-size-large"
+				}
+			],
+			"default": "sp-sub-heading-size-medium"
+		},
+		{
+			"type": "range",
+			"id": "heading_size_desktop",
+			"min": 18,
+			"max": 86,
+			"step": 1,
+			"unit": "px",
+			"label": "Heading size (Desktop)",
+			"default": 48
+		},
+		{
+			"type": "range",
+			"id": "heading_size_mobile",
+			"min": 18,
+			"max": 86,
+			"step": 1,
+			"unit": "px",
+			"label": "Heading size (Mobile)",
+			"default": 36
+		},
+		{
+			"type": "range",
+			"id": "description_size_desktop",
+			"min": 12,
+			"max": 24,
+			"step": 1,
+			"unit": "px",
+			"label": "Description size (Desktop)",
+			"default": 16
+		},
+		{
+			"type": "range",
+			"id": "description_size_mobile",
+			"min": 12,
+			"max": 24,
+			"step": 1,
+			"unit": "px",
+			"label": "Description size (Mobile)",
+			"default": 14
+		},
+		{
+			"type": "range",
+			"id": "heading_spacing_scale",
+			"min": 50,
+			"max": 200,
+			"step": 10,
+			"unit": "%",
+			"label": "Heading spacing scale",
+			"default": 100
+		},
+		{
+			"type": "range",
+			"id": "text_heading_spacing",
+			"min": -10,
+			"max": 10,
+			"step": 0.2,
+			"unit": "px",
+			"label": "Text heading letter spacing",
+			"default": 0
+		},
+		{
+			"type": "header",
+			"content": "Content settings"
+		},
+		{
+			"type": "range",
+			"id": "content_max_width",
+			"min": 20,
+			"max": 100,
+			"step": 5,
+			"unit": "%",
+			"label": "Content max-width",
+			"default": 100
+		},
+		{
+			"type": "header",
+			"content": "Image settings"
+		},
+		{
+			"type": "select",
+			"id": "image_position",
+			"label": "Image position",
+			"options": [
+				{
+					"label": "Left",
+					"value": "sp-image-position-left"
+				},
+				{
+					"label": "Right",
+					"value": "sp-image-position-right"
+				}
+			],
+			"default": "sp-image-position-left"
+		},
+		{
+			"type": "select",
+			"id": "image_max_width",
+			"label": "Image max-width",
+			"options": [
+				{
+					"label": "30%",
+					"value": "30%"
+				},
+				{
+					"label": "50%",
+					"value": "50%"
+				},
+				{
+					"label": "70%",
+					"value": "70%"
+				}
+			],
+			"default": "50%"
+		},
+		{
+			"type": "select",
+			"id": "image_shape",
+			"label": "Image shape",
+			"options": [
+				{
+					"label": "Default",
+					"value": ""
+				},
+				{
+					"label": "Round",
+					"value": "sp-image-round"
+				},
+				{
+					"label": "Blob 1",
+					"value": "sp-image-blod-1"
+				},
+				{
+					"label": "Blob 2",
+					"value": "sp-image-blod-2"
+				},
+				{
+					"label": "Blob 3",
+					"value": "sp-image-blod-3"
+				},
+				{
+					"label": "Blob 4",
+					"value": "sp-image-blod-4"
+				},
+				{
+					"label": "Blob 5",
+					"value": "sp-image-blod-5"
+				},
+				{
+					"label": "Blob 6",
+					"value": "sp-image-blod-6"
+				}
+			],
+			"default": ""
+		},
+		{
+			"type": "range",
+			"id": "image_ratio",
+			"min": 0.3,
+			"max": 2,
+			"step": 0.1,
+			"default": 0.9,
+			"unit": ":1",
+			"label": "Image ratio"
+		},
+		{
+			"type": "range",
+			"id": "image_border_radius",
+			"min": 0,
+			"max": 60,
+			"step": 1,
+			"default": 0,
+			"unit": "px",
+			"label": "Image border radius"
+		},
+		{
+			"type": "range",
+			"id": "image_border_width",
+			"min": 0,
+			"max": 20,
+			"step": 1,
+			"unit": "px",
+			"label": "Border size image",
+			"default": 0
+		},
+		{
+			"type": "checkbox",
+			"id": "image_side_overflow",
+			"label": "Image side overflow",
+			"default": false
+		},
+		{
+			"type": "checkbox",
+			"id": "box_shadow",
+			"label": "Box shadow",
+			"default": false
+		},
+		{
+			"type": "header",
+			"content": "Section padding"
+		},
+		{
+			"type": "select",
+			"id": "section_width",
+			"label": "Content section width",
+			"options": [
+				{
+					"label": "Boxed",
+					"value": "boxed"
+				},
+				{
+					"label": "Full width",
+					"value": "full_width"
+				},
+				{
+					"label": "Full width no gap",
+					"value": "full_width_no_gap"
+				}
+			],
+			"default": "boxed"
+		},
+		{
+			"type": "range",
+			"id": "section_top_padding",
+			"min": 0,
+			"max": 150,
+			"step": 10,
+			"unit": "px",
+			"label": "Top padding",
+			"default": 100
+		},
+		{
+			"type": "range",
+			"id": "section_bottom_padding",
+			"min": 0,
+			"max": 150,
+			"step": 10,
+			"unit": "px",
+			"label": "Bottom padding",
+			"default": 100
+		},
+		{
+			"type": "checkbox",
+			"id": "section_border",
+			"label": "Separate section with border",
+			"default": false
+		},
+		{
+			"type": "header",
+			"content": "Effects"
+		},
+		{
+			"type": "checkbox",
+			"id": "lazy_load",
+			"label": "Lazy load",
+			"default": true
+		},
+		{
+			"type": "select",
+			"id": "image_hover",
+			"label": "Image hover",
+			"options": [
+				{
+					"label": "None",
+					"value": "sp-image-hover-none"
+				},
+				{
+					"label": "Zoom in",
+					"value": "sp-image-hover-zoom-in"
+				}
+			],
+			"default": "sp-image-hover-zoom-in"
+		},
+		{
+			"type": "select",
+			"id": "button_hover",
+			"label": "Button hover",
+			"options": [
+				{
+					"label": "None",
+					"value": "none"
+				},
+				{
+					"label": "Fly",
+					"value": "fly"
+				},
+				{
+					"label": "Opacity",
+					"value": "opacity"
+				}
+			],
+			"default": "fly"
+		},
+		{
+			"type": "header",
+			"content": "Section color"
+		},
+		{
+			"type": "color",
+			"id": "section_background_color",
+			"label": "Background",
+			"default": "#FFFFFF"
+		},
+		{
+			"type": "color_background",
+			"id": "section_background_gradient_color",
+			"label": "Background gradient"
+		},
+		{
+			"type": "color",
+			"id": "image_border_color",
+			"label": "Image border",
+			"default": "#000000"
+		},
+		{
+			"type": "color",
+			"id": "image_shadow",
+			"label": "Image shadow",
+			"default": "#222222"
+		},
+		{
+			"type": "color",
+			"id": "section_text_color",
+			"label": "Text",
+			"default": "#000000"
+		},
+		{
+			"type": "header",
+			"content": "Button 1"
+		},
+		{
+			"type": "color",
+			"id": "button_1_background",
+			"label": "Background",
+			"default": "#000000"
+		},
+		{
+			"type": "color_background",
+			"id": "button_1_background_gradient",
+			"label": "Background gradient"
+		},
+		{
+			"type": "color",
+			"id": "button_1_text",
+			"label": "Text",
+			"default": "#FFFFFF"
+		},
+		{
+			"type": "header",
+			"content": "Button 2"
+		},
+		{
+			"type": "color",
+			"id": "button_2_background",
+			"label": "Background",
+			"default": "#000000"
+		},
+		{
+			"type": "color_background",
+			"id": "button_2_background_gradient",
+			"label": "Background gradient"
+		},
+		{
+			"type": "color",
+			"id": "button_2_text",
+			"label": "Text",
+			"default": "#000000"
+		},
+		{
+			"type": "header",
+			"content": "Typography"
+		},
+		{
+			"type": "checkbox",
+			"id": "override_font",
+			"label": "Override fonts of the theme",
+			"default": true,
+			"info": "If you check this option, the fonts of the section will work"
+		},
+		{
+			"type": "font_picker",
+			"id": "heading_font",
+			"label": "Heading font",
+			"default": "futura_n4"
+		},
+		{
+			"type": "font_picker",
+			"id": "body_font",
+			"label": "Body font",
+			"default": "futura_n4"
+		}
+	],
+	"blocks": [
+		{
+			"name": "Sub Image",
+			"type": "block_image",
+			"limit": 1,
+			"settings": [
+				{
+					"type": "header",
+					"content": "Image"
+				},
+				{
+					"type": "image_picker",
+					"id": "image",
+					"label": "Image",
+					"info": "128 x 128px recommended (.png; .svg...)"
+				},
+				{
+					"type": "range",
+					"id": "image_width_desktop",
+					"min": 50,
+					"max": 250,
+					"step": 2,
+					"label": "Image width (Desktop)",
+					"default": 60,
+					"unit": "px"
+				},
+				{
+					"type": "range",
+					"id": "image_width_mobile",
+					"min": 20,
+					"max": 200,
+					"step": 2,
+					"label": "Image width (Mobile)",
+					"default": 60,
+					"unit": "px"
+				}
+			]
+		},
+		{
+			"name": "Button",
+			"type": "block_button",
+			"limit": 1,
+			"settings": [
+				{
+					"type": "header",
+					"content": "Button 1"
+				},
+				{
+					"type": "text",
+					"id": "button_text",
+					"label": "Button label",
+					"info": "Leave the label blank to hide the button.",
+					"default": "EXPLORE NOW"
+				},
+				{
+					"type": "url",
+					"id": "button_link",
+					"label": "Button link",
+					"default": "/"
+				},
+				{
+					"type": "select",
+					"id": "button_style",
+					"label": "Button style",
+					"options": [
+						{
+							"label": "Button link",
+							"value": "sp-button-link"
+						},
+						{
+							"label": "Button fill",
+							"value": "sp-button-fill"
+						},
+						{
+							"label": "Button outline",
+							"value": "sp-button-outline"
+						}
+					],
+					"default": "sp-button-fill"
+				},
+				{
+					"type": "range",
+					"id": "button_text_spacing",
+					"min": -10,
+					"max": 10,
+					"step": 0.2,
+					"unit": "px",
+					"label": "Text button letter spacing",
+					"default": 0
+				},
+				{
+					"type": "range",
+					"id": "button_scale",
+					"min": 50,
+					"max": 150,
+					"step": 10,
+					"unit": "%",
+					"label": "Button scale (Desktop)",
+					"default": 100
+				},
+				{
+					"type": "range",
+					"id": "button_scale_mobile",
+					"min": 50,
+					"max": 150,
+					"step": 10,
+					"unit": "%",
+					"label": "Button scale (Mobile)",
+					"default": 100
+				},
+				{
+					"type": "range",
+					"id": "button_radius",
+					"min": 0,
+					"max": 60,
+					"step": 1,
+					"unit": "px",
+					"label": "Button border radius",
+					"default": 0
+				},
+				{
+					"type": "range",
+					"id": "button_border_width",
+					"min": 0.5,
+					"max": 5,
+					"step": 0.5,
+					"unit": "px",
+					"label": "Button border size",
+					"default": 1
+				},
+				{
+					"type": "header",
+					"content": "Button 2"
+				},
+				{
+					"type": "text",
+					"id": "button_text_2",
+					"label": "Button label",
+					"info": "Leave the label blank to hide the button.",
+					"default": "EXPLORE NOW"
+				},
+				{
+					"type": "url",
+					"id": "button_link_2",
+					"label": "Button link",
+					"default": "/"
+				},
+				{
+					"type": "select",
+					"id": "button_style_2",
+					"label": "Button style",
+					"options": [
+						{
+							"label": "Button link",
+							"value": "sp-button-link"
+						},
+						{
+							"label": "Button fill",
+							"value": "sp-button-fill"
+						},
+						{
+							"label": "Button outline",
+							"value": "sp-button-outline"
+						}
+					],
+					"default": "sp-button-outline"
+				},
+				{
+					"type": "range",
+					"id": "button_text_spacing_2",
+					"min": -10,
+					"max": 10,
+					"step": 0.2,
+					"unit": "px",
+					"label": "Text button letter spacing",
+					"default": 0
+				},
+				{
+					"type": "range",
+					"id": "button_scale_2",
+					"min": 50,
+					"max": 150,
+					"step": 10,
+					"unit": "%",
+					"label": "Button scale (Desktop)",
+					"default": 100
+				},
+				{
+					"type": "range",
+					"id": "button_scale_mobile_2",
+					"min": 50,
+					"max": 150,
+					"step": 10,
+					"unit": "%",
+					"label": "Button scale (Mobile)",
+					"default": 100
+				},
+				{
+					"type": "range",
+					"id": "button_radius_2",
+					"min": 0,
+					"max": 60,
+					"step": 1,
+					"unit": "px",
+					"label": "Button border radius",
+					"default": 0
+				},
+				{
+					"type": "range",
+					"id": "button_border_width_2",
+					"min": 0.5,
+					"max": 5,
+					"step": 0.5,
+					"unit": "px",
+					"label": "Button border size",
+					"default": 1
+				}
+			]
+		}
+	],
+	"presets": [
+		{
+			"name": "🧩 Image With Text 1.1",
+			"settings": {
+				"section_image": "shopify://shop_images/image-with-text-1-variant-1-image_1.png",
+				"hide_content": false,
+				"sub_heading": "1990 -2024",
+				"heading": "Welcome To ShinePage Fashion Studio",
+				"description": "<p>One morning, when Gregor Samsa woke from troubled dreams, he found himself transformed in his bed into a horrible vermin. He lay on his armour-like back, and if he lifted his head a little he could see his brown belly, slightly domed and divided by arches into stiff sections.</p>",
+				"content_position": "sp-content-alignment-middle-left",
+				"content_alignment": "sp-content-text-left",
+				"sub_heading_size": "sp-sub-heading-size-medium",
+				"heading_size_desktop": 48,
+				"heading_size_mobile": 36,
+				"description_size_desktop": 16,
+				"description_size_mobile": 14,
+				"heading_spacing_scale": 100,
+				"text_heading_spacing": 0,
+				"content_max_width": 100,
+				"image_position": "sp-image-position-left",
+				"image_max_width": "50%",
+				"image_shape": "",
+				"image_ratio": 0.9,
+				"image_border_radius": 0,
+				"image_border_width": 0,
+				"image_side_overflow": false,
+				"box_shadow": false,
+				"section_width": "boxed",
+				"section_top_padding": 100,
+				"section_bottom_padding": 100,
+				"section_border": false,
+				"lazy_load": true,
+				"image_hover": "sp-image-hover-zoom-in",
+				"button_hover": "fly",
+				"section_background_color": "#FFFFFF",
+				"image_border_color": "#000000",
+				"section_text_color": "#000000",
+				"button_1_background": "#000000",
+				"button_1_text": "#FFFFFF",
+				"button_2_background": "#000000",
+				"button_2_text": "#000000",
+				"override_font": true,
+				"heading_font": "futura_n4",
+				"body_font": "futura_n4"
+			},
+			"blocks": [
+				{
+					"type": "block_image",
+					"settings": {
+						"image": "shopify://shop_images/image-with-text-1-variant-1-image_2.png",
+						"image_width_desktop": 60,
+						"image_width_mobile": 60
+					}
+				},
+				{
+					"type": "block_button",
+					"settings": {
+						"button_text": "EXPLORE NOW",
+						"button_link": "/",
+						"button_style": "sp-button-fill",
+						"button_text_spacing": 0,
+						"button_scale": 100,
+						"button_scale_mobile": 100,
+						"button_radius": 0,
+						"button_border_width": 1,
+						"button_text_2": "EXPLORE NOW",
+						"button_link_2": "/",
+						"button_style_2": "sp-button-outline",
+						"button_text_spacing_2": 0,
+						"button_scale_2": 100,
+						"button_scale_mobile_2": 100,
+						"button_radius_2": 0,
+						"button_border_width_2": 1
+					}
+				}
+			]
+		}
+	]
+}
+{% endschema %}
+
+{% style %}
+	#sp-{{section.id}}{position:relative}#sp-{{section.id}} .sp-image-outer{border-radius:var(--sp-image-border-radius);border:var(--image-border-width) solid var(--image-border-color)}#sp-{{section.id}} .sp-image-outer.has-box-shadow{--sp-image-shadow-color: {{settings.image_shadow}};box-shadow:0 16px 30px 0 var(--sp-image-shadow-color)}#sp-{{section.id}} .sp-section{background:var(--sp-section-background-color) var(--sp-section-background-gradient-color)}#sp-{{section.id}} .sp-image-with-text-wrapper.sp-image-position-left .sp-content-inner{padding-left:var(--padding-content)}#sp-{{section.id}} .sp-image-with-text-wrapper.sp-image-position-right .sp-content-inner{padding-right:var(--padding-content)}#sp-{{section.id}} .sp-image-with-text-wrapper .sp-image-wrapper{width:var(--section-image-max-width);aspect-ratio:calc(var(--sp-image-aspect-ratio)/1);border-radius:var(--sp-image-border-radius);border:var(--image-border-width) solid var(--image-border-color)}#sp-{{section.id}} .sp-image-with-text-wrapper .sp-image-wrapper.has-box-shadow{--sp-image-shadow-color: {{settings.image_shadow}};box-shadow:0 16px 30px 0 var(--sp-image-shadow-color)}#sp-{{section.id}} .sp-image-with-text-wrapper .sp-content-inner{width:calc(100% - var(--section-image-max-width))}#sp-{{section.id}} .sp-image-with-text-wrapper .sp-content-inner .sp-content-wrapper{width:var(--content-max-width)}#sp-{{section.id}} .sp-image-with-text-wrapper .sp-content-inner .sp-content-wrapper .sp-description{letter-spacing:0}#sp-{{section.id}} .sp-image-with-text-wrapper .sp-content-inner .sp-image-icon-wrapper{margin-bottom:6rem}#sp-{{section.id}} .sp-image-with-text-wrapper .sp-content-inner .sp-button-wrapper{--sp-button-margin-top: 5rem}@media(max-width: 767px){#sp-{{section.id}} .sp-container-fluid.sp-container-no-gap .sp-content-wrapper{padding-left:var(--sp-container-mobile-padding);padding-right:var(--sp-container-mobile-padding)}#sp-{{section.id}} .sp-image-with-text-wrapper .sp-image-wrapper{width:100%}#sp-{{section.id}} .sp-image-with-text-wrapper .sp-content-inner{width:100%}#sp-{{section.id}} .sp-image-with-text-wrapper .sp-content-inner .sp-content-wrapper{width:100%}#sp-{{section.id}} .sp-image-with-text-wrapper .sp-content-inner .sp-image-icon-wrapper{margin-bottom:2rem}#sp-{{section.id}} .sp-image-with-text-wrapper .sp-content-inner .sp-button-wrapper{--sp-button-margin-top: 3rem}#sp-{{section.id}} .sp-image-with-text-wrapper.sp-image-position-right{flex-direction:column-reverse}}
+{% endstyle %}
+<script>
+!function(){function t(){const o=document.getElementById("sp-{{ section.id }}");if(o){const r=o.querySelector(".sp-image-outer");"true"===o.getAttribute("data-image-fit")&&new ResizeObserver(e=>{var t=o.querySelector(".sp-image-with-text-wrapper"),i=o.querySelector(".sp-image-wrapper"),t=(o.offsetWidth-t.offsetWidth)/2+i.offsetWidth;r.style.width=t+"px"}).observe(o)}}window.addEventListener("DOMContentLoaded",e=>{t()}),Shopify&&Shopify?.designMode&&t()}(document);
+</script>

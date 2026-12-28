@@ -1,0 +1,1029 @@
+{% comment %} Variables  {% endcomment %}
+{% assign settings = section.settings %}
+<style>
+    {% comment %}
+    Render heading & body font family
+{% endcomment %}
+{%- if settings.override_font != blank -%}
+    {%- capture font_settings_list -%}
+        {{ settings.heading_font | font_face: font_display: 'swap' }};;
+        {{ settings.heading_font | font_modify: 'weight', 'bolder' | font_face: font_display: 'swap' }};;
+        {{ settings.heading_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }};;
+        {{ settings.heading_font | font_modify: 'style', 'italic' | font_modify: 'weight', 'bolder' | font_face: font_display: 'swap' }}
+        {{ settings.body_font | font_face: font_display: 'swap' }};;
+        {{ settings.body_font | font_modify: 'weight', 'bolder' | font_face: font_display: 'swap' }};;
+        {{ settings.body_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }};;
+        {{ settings.body_font | font_modify: 'style', 'italic' | font_modify: 'weight', 'bolder' | font_face: font_display: 'swap' }};;
+        {{ settings.hightlight_font | font_face: font_display: 'swap' }};;
+        {{ settings.hightlight_font | font_modify: 'weight', 'bolder' | font_face: font_display: 'swap' }};;
+        {{ settings.hightlight_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }};;
+        {{ settings.hightlight_font | font_modify: 'style', 'italic' | font_modify: 'weight', 'bolder' | font_face: font_display: 'swap' }};;
+    {%- endcapture -%}
+    {%- assign font_array = font_settings_list | split: ';;' -%}
+{% endif %}
+{%- if settings.override_font != blank -%}
+    {%- for font in font_array -%}
+        {%- unless font contains 'error' -%}
+            {{ font }}{%- endunless -%}
+    {%- endfor -%}
+    #sp-{{ section.id }} {
+    --sp-heading-font-family: {{ settings.heading_font.family }},{{ settings.heading_font.fallback_families }};
+    --sp-heading-font-weight: {{ settings.heading_font.weight }};
+    --sp-heading-font-style: {{ settings.heading_font.style }};
+    --sp-body-font-family: {{ settings.body_font.family }},{{ settings.body_font.fallback_families }};
+    --sp-body-font-weight: {{ settings.body_font.weight }};
+    --sp-body-font-style: {{ settings.body_font.style }};
+    --sp-highlight-font-family: {{ settings.highlight_font.family }},{{ settings.highlight_font.fallback_families }};
+    --sp-highlight-font-weight: {{ settings.highlight_font.weight }};
+    --sp-highlight-font-style: {{ settings.highlight_font.style }};
+    }
+    {% if custom_selector != blank %}
+        {{ custom_selector }} {
+        --sp-heading-font-family: {{ settings.heading_font.family }},{{ settings.heading_font.fallback_families }};
+        --sp-heading-font-weight: {{ settings.heading_font.weight }};
+        --sp-heading-font-style: {{ settings.heading_font.style }};
+        --sp-body-font-family: {{ settings.body_font.family }},{{ settings.body_font.fallback_families }};
+        --sp-body-font-weight: {{ settings.body_font.weight }};
+        --sp-body-font-style: {{ settings.body_font.style }};
+        --sp-highlight-font-family: {{ settings.highlight_font.family }},{{ settings.highlight_font.fallback_families }};
+        --sp-highlight-font-weight: {{ settings.highlight_font.weight }};
+        --sp-highlight-font-style: {{ settings.highlight_font.style }};
+        }
+    {% endif %}
+{% endif %}
+    {% comment %}
+    Render padding section, heading content max width
+{% endcomment %}
+
+    #sp-{{ section.id }} .sp-section {
+    {% if settings.section_top_padding_mobile and  settings.section_bottom_padding_mobile %}
+        --sp-section-top-padding: {{ settings.section_top_padding_mobile | divided_by: 10.0 | round: 0 }}rem;
+        --sp-section-bottom-padding: {{ settings.section_bottom_padding_mobile | divided_by: 10.0 | round: 0 }}rem;
+    {% else %}
+        --sp-section-top-padding: {{ settings.section_top_padding | divided_by: 10.0 | times: 0.5 | round: 0 }}rem;
+        --sp-section-bottom-padding: {{ settings.section_bottom_padding | divided_by: 10.0 | times: 0.5 | round: 0 }}rem;
+    {% endif %}
+        }
+
+    @media (min-width: 768px) {
+        #sp-{{ section.id }} .sp-section {
+            --sp-section-top-padding: {{ settings.section_top_padding | divided_by: 10.0 | times: 0.7 | round: 0 }}rem;
+            --sp-section-bottom-padding: {{ settings.section_bottom_padding | divided_by: 10.0 | times: 0.7 | round: 0 }}rem;
+        }
+    }
+
+    @media (min-width: 1260px) {
+        #sp-{{ section.id }} .sp-section {
+            --sp-section-top-padding: {{ settings.section_top_padding | divided_by: 10.0 | round: 0 }}rem;
+            --sp-section-bottom-padding: {{ settings.section_bottom_padding | divided_by: 10.0 | round: 0 }}rem;
+        }
+    }
+
+
+    #sp-{{ section.id }} {
+        --sp-section-background-color: {{ settings.section_background_color | default: "transparent" }};
+        --sp-section-background-gradient-color: {{ settings.section_background_gradient_color | default: null }};
+        --sp-section-text-color: {{ settings.section_text_color | default: "transparent" }};
+    }
+
+    #sp-{{ section.id }} .sp-heading-wrapper {
+        --sp-section-heading-width: 0rem;
+        max-width: var(--sp-section-heading-width);
+    }
+
+    {% assign heading_settings = section.settings %}
+    {% assign heading_selector = section.id | prepend: "#sp-" | append: " .sp-social-item .sp-content-wrapper" %}
+    
+    {{ heading_selector }} {
+        --sp-section-heading-size: {{ heading_settings.heading_size_mobile }}px;
+        --sp-section-description-size: {{ heading_settings.description_size_mobile }}px;
+        --sp-heading-letter-spacing: {{ heading_settings.text_heading_spacing | default: 0 }}px;
+        --sp-heading-spacing-scale: {{ heading_settings.heading_spacing_scale | divided_by: 100.0 | times: 0.6 }};
+
+    }
+    @media (min-width: 768px) {
+        {{ heading_selector }} {
+            --sp-heading-spacing-scale: {{ heading_settings.heading_spacing_scale | divided_by: 100.0 | times: 0.8 }};
+            --sp-section-heading-size: {{ heading_settings.heading_size_desktop | times: 0.8 }}px;
+            --sp-section-description-size: max({{ heading_settings.description_size_desktop | times: 0.8 }}px, {{ heading_settings.description_size_mobile }}px);
+        }
+    }
+
+    @media (min-width: 1200px) {
+        {{ heading_selector }} {
+            --sp-heading-spacing-scale: {{ heading_settings.heading_spacing_scale | divided_by: 100.0 }};
+            --sp-section-heading-size: {{ heading_settings.heading_size_desktop }}px;
+            --sp-section-description-size: {{ heading_settings.description_size_desktop }}px;
+        }
+    }
+
+
+</style>
+<div id="sp-{{ section.id }}" class="sp-{{ section.id }} sp-section-social-1" data-section="social-1"
+     data-variant="variant-1">
+     <div class="sp-section"
+        data-border="{{ settings.section_border }}">
+       <div class="{% case settings.section_width %}{% when 'boxed' %}sp-container{% when 'full_width' %}sp-container-fluid{% else %}sp-container-fluid sp-container-no-gap{% endcase %}">
+           <div class="sp-section-inner" data-lazy="sp-{% if settings.lazy_load %}lazy-section{% endif %}"
+                data-cascade>
+               {% assign heading_block = section.blocks | where: 'type', 'heading_item' %}
+               {% for block in heading_block %}
+                   {% assign setting = block.settings %}
+                   <style>
+                       {% assign heading_settings = block.settings %}
+                       {% assign heading_selector = section.id | prepend:"#sp-" | append:" .sp-heading-wrapper" %}
+                       
+    {{ heading_selector }} {
+        --sp-section-heading-size: {{ heading_settings.heading_size_mobile }}px;
+        --sp-section-description-size: {{ heading_settings.description_size_mobile }}px;
+        --sp-heading-letter-spacing: {{ heading_settings.text_heading_spacing | default: 0 }}px;
+        --sp-heading-spacing-scale: {{ heading_settings.heading_spacing_scale | divided_by: 100.0 | times: 0.6 }};
+
+    }
+    @media (min-width: 768px) {
+        {{ heading_selector }} {
+            --sp-heading-spacing-scale: {{ heading_settings.heading_spacing_scale | divided_by: 100.0 | times: 0.8 }};
+            --sp-section-heading-size: {{ heading_settings.heading_size_desktop | times: 0.8 }}px;
+            --sp-section-description-size: max({{ heading_settings.description_size_desktop | times: 0.8 }}px, {{ heading_settings.description_size_mobile }}px);
+        }
+    }
+
+    @media (min-width: 1200px) {
+        {{ heading_selector }} {
+            --sp-heading-spacing-scale: {{ heading_settings.heading_spacing_scale | divided_by: 100.0 }};
+            --sp-section-heading-size: {{ heading_settings.heading_size_desktop }}px;
+            --sp-section-description-size: {{ heading_settings.description_size_desktop }}px;
+        }
+    }
+
+                   </style>
+                   <div class="sp-heading-outer {{ setting.heading_position }}" {{ block.shopify_attributes }}>
+                       <div class="sp-heading-wrapper"
+                            style="--sp-section-heading-width: {{ setting.heading_max_width | divided_by: 10.0 }}rem">
+                           {% if setting.sub_heading != blank %}
+                               <h5 class="sp-sub-heading {{ setting.sub_heading_size | default: "sp-sub-heading-size-medium" }}">{{ setting.sub_heading }}</h5>
+                           {% endif %}
+                           {% if setting.heading != blank %}
+                               <h2 class="sp-heading">{{ setting.heading }}</h2>
+                           {% endif %}
+                           {% if setting.description != blank and setting.description != '<p></p>' %}
+                               <div class="sp-description">{{ setting.description }}</div>
+                           {% endif %}
+                       </div>
+                   </div>
+               {% endfor %}
+               <div class="sp-social-items sp-column-wrapper" data-lazy="sp-{% if settings.lazy_load %}lazy-section{% endif %}"
+                    data-cascade
+                    data-column="{{ settings.item_per_row_desktop }}"
+                    data-column-tablet="{{ settings.item_per_row_tablet }}"
+                    data-column-mobile="{{ settings.item_per_row_mobile }}"
+                    data-column-size="{{ settings.grid_spacing }}">
+                   {% for block in section.blocks %}
+                       {% assign setting = block.settings %}
+                       {% if block.type == 'image_block' %}
+                           <div class="sp-column">
+                               <div id="sp-{{ block.id }}"
+                                    class="sp-social-item" {{ block.shopify_attributes }}>
+                                   <div class="sp-content-wrapper" data-image-hover="{{ settings.image_hover }}">
+                                       <a {% if setting.image_link == blank %} aria-disabled="true" {% else %}
+                                           href="{{ setting.image_link }}" {% endif %} class="sp-image-link">
+                                           {% if setting.social_image != null %}
+                                               {% if settings.lazy_load %}
+                                                   <img class="sp-image lazy"
+                                                       src=""
+                                                       data-src="{{ setting.social_image | image_url: width: 1920 }}"
+                                                       alt="{{ setting.social_image.alt | default: "" }}">
+                                               {% else %}
+                                                   {{ setting.social_image | image_url: width: 1920 | image_tag: class: 'sp-image' }}
+                                               {% endif %}
+                                           {% else %}
+                                               {{ 'image' | placeholder_svg_tag: "sp-placeholder-image-gray-100" }}
+                                           {% endif %}
+                                       </a>
+                                       <div class="sp-content">
+                                        {% if setting.text != blank %}
+                                            <style>
+                                                #sp-{{ block.id }} .sp-social-item-text {
+                                                    font-size: {{ setting.text_size_mobile }}px;
+                                                    letter-spacing: {{ setting.text_letter_spacing }}px;
+                                                }
+                                                @media(min-width: 768px){
+                                                    #sp-{{ block.id }} .sp-social-item-text {
+                                                        font-size: {{ setting.text_size_desktop | times: 0.8  }}px;
+                                                    }
+                                                }
+                                                @media(min-width: 1300px){
+                                                    #sp-{{ block.id }} .sp-social-item-text {
+                                                        font-size: {{ setting.text_size_desktop }}px;
+                                                    }
+                                                }
+                                            </style>
+                                            <div class="sp-social-item-text">{{ setting.text }}</div>
+                                            {% if setting.button_text != blank  %}
+                                                <div class="sp-button-wrapper">
+                                                        {% assign button_selector = block.id | append:" .sp-button" | prepend:"#sp-" %}
+                                                        {% assign button_settings = block.settings %}
+                                                        <style>
+                                                            {% comment %}
+    Render button style variables
+    Pass button selector to apply
+{% endcomment %}
+{{ button_selector }}{
+    --sp-button-border-width:{{ button_settings.button_border_width | append:"px" }};
+    --sp-button-radius: {{ button_settings.button_radius | append:"px" }};
+    --sp-button-text-spacing: {{ button_settings.button_text_spacing | append:"px" }};
+    --sp-button-scale: {{ button_settings.button_scale_mobile | divided_by: 100.0 }};
+    {% if button_settings.button_scale_mobile >= 100 %}
+        --sp-button-font-scale: {{ button_settings.button_scale_mobile | minus: 100.0 | divided_by: 2 | plus: 100 | divided_by: 100.0 }};
+    {% endif %}
+    {% if button_settings.button_scale_mobile < 100 %}
+        --sp-button-font-scale: {{ 100.0 | minus: button_settings.button_scale_mobile | divided_by: 2 | plus: button_settings.button_scale_mobile | divided_by: 100.0 }};
+    {% endif %}
+}
+@media(min-width: 992px){
+    {{ button_selector }}{
+        --sp-button-scale: {{ button_settings.button_scale | divided_by: 100.0 }};
+        {% if button_settings.button_scale >= 100 %}
+            --sp-button-font-scale: {{ button_settings.button_scale | minus: 100.0 | divided_by: 2 | plus: 100 | divided_by: 100.0 }};
+        {% endif %}
+        {% if button_settings.button_scale < 100 %}
+            --sp-button-font-scale: {{ 100.0 | minus: button_settings.button_scale | divided_by: 2 | plus: button_settings.button_scale | divided_by: 100.0 }};
+        {% endif %}
+    }
+}
+                                                        </style>
+                                                        <a {% if setting.button_link == blank %} aria-disabled="true" {% else %}
+                                                            href="{{ setting.button_link }}" {% endif %}
+                                                                class="sp-button {{ setting.button_style | default: "sp-button-link" }}" data-button-hover="{{ settings.button_hover }}">{{ setting.button_text }}</a>
+                                                </div>
+                                              {% endif %}
+                                        {% endif %}
+                                        </div>
+                                   </div>
+                               </div>
+                           </div>
+                       {% endif %}
+                   {% endfor %}
+               </div>
+
+           </div>
+       </div>
+   </div>
+</div>
+{% schema %}
+{
+	"name": "🧩 Social 1.1",
+	"tag": "section",
+	"class": "sp-social-1",
+	"settings": [
+		{
+			"type": "header",
+			"content": "Section settings"
+		},
+		{
+			"type": "select",
+			"id": "item_per_row_desktop",
+			"label": "Items per row (Desktop)",
+			"options": [
+				{
+					"label": "2",
+					"value": "2"
+				},
+				{
+					"label": "3",
+					"value": "3"
+				},
+				{
+					"label": "4",
+					"value": "4"
+				},
+				{
+					"label": "5",
+					"value": "5"
+				},
+				{
+					"label": "6",
+					"value": "6"
+				}
+			],
+			"default": "6"
+		},
+		{
+			"type": "select",
+			"id": "item_per_row_tablet",
+			"label": "Items per row (Tablet)",
+			"options": [
+				{
+					"label": "2",
+					"value": "2"
+				},
+				{
+					"label": "3",
+					"value": "3"
+				},
+				{
+					"label": "4",
+					"value": "4"
+				},
+				{
+					"label": "5",
+					"value": "5"
+				},
+				{
+					"label": "6",
+					"value": "6"
+				}
+			],
+			"default": "6"
+		},
+		{
+			"type": "select",
+			"id": "item_per_row_mobile",
+			"label": "Items per row (Mobile)",
+			"options": [
+				{
+					"label": "1",
+					"value": "1"
+				},
+				{
+					"label": "2",
+					"value": "2"
+				}
+			],
+			"default": "2"
+		},
+		{
+			"type": "range",
+			"id": "image_ratio",
+			"min": 0.3,
+			"max": 2,
+			"step": 0.1,
+			"default": 0.9,
+			"unit": ":1",
+			"label": "Image ratio"
+		},
+		{
+			"type": "select",
+			"id": "grid_spacing",
+			"label": "Space between grid",
+			"options": [
+				{
+					"label": "Default",
+					"value": ""
+				},
+				{
+					"label": "No Gap",
+					"value": "sp-column-spacing-none"
+				},
+				{
+					"label": "Small",
+					"value": "sp-column-spacing-small"
+				},
+				{
+					"label": "Medium",
+					"value": "sp-column-spacing-medium"
+				},
+				{
+					"label": "Large",
+					"value": "sp-column-spacing-large"
+				}
+			],
+			"default": "sp-column-spacing-small"
+		},
+		{
+			"type": "header",
+			"content": "Section padding"
+		},
+		{
+			"type": "select",
+			"id": "section_width",
+			"label": "Content section width",
+			"default": "full_width",
+			"options": [
+				{
+					"label": "Boxed",
+					"value": "boxed"
+				},
+				{
+					"label": "Full width",
+					"value": "full_width"
+				},
+				{
+					"label": "Full width no gap",
+					"value": "full_width_no_gap"
+				}
+			]
+		},
+		{
+			"type": "range",
+			"id": "section_top_padding",
+			"min": 0,
+			"max": 150,
+			"step": 10,
+			"unit": "px",
+			"label": "Top padding",
+			"default": 100
+		},
+		{
+			"type": "range",
+			"id": "section_bottom_padding",
+			"min": 0,
+			"max": 150,
+			"step": 10,
+			"unit": "px",
+			"label": "Bottom padding",
+			"default": 100
+		},
+		{
+			"type": "checkbox",
+			"id": "section_border",
+			"label": "Separate section with border",
+			"default": false
+		},
+		{
+			"type": "header",
+			"content": "Effects"
+		},
+		{
+			"type": "checkbox",
+			"id": "lazy_load",
+			"label": "Lazy load",
+			"default": true
+		},
+		{
+			"type": "select",
+			"id": "image_hover",
+			"label": "Image hover",
+			"options": [
+				{
+					"label": "None",
+					"value": "sp-image-hover-none"
+				},
+				{
+					"label": "Zoom in",
+					"value": "sp-image-hover-zoom-in"
+				}
+			],
+			"default": "sp-image-hover-zoom-in"
+		},
+		{
+			"type": "select",
+			"id": "button_hover",
+			"label": "Button hover",
+			"options": [
+				{
+					"label": "None",
+					"value": "none"
+				},
+				{
+					"label": "Fly",
+					"value": "fly"
+				},
+				{
+					"label": "Opacity",
+					"value": "opacity"
+				}
+			],
+			"default": "fly"
+		},
+		{
+			"type": "header",
+			"content": "Section color"
+		},
+		{
+			"type": "color",
+			"id": "section_background_color",
+			"label": "Background",
+			"default": "#FFF3EE"
+		},
+		{
+			"type": "color_background",
+			"id": "section_background_gradient_color",
+			"label": "Background gradient",
+			"info": "Background gradient replaces background where possible."
+		},
+		{
+			"type": "color",
+			"id": "section_text_color",
+			"label": "Text",
+			"default": "#1e1e1e"
+		},
+		{
+			"type": "header",
+			"content": "Social image color"
+		},
+		{
+			"type": "color",
+			"id": "image_text_color",
+			"label": "Text",
+			"default": "#FFFFFF"
+		},
+		{
+			"type": "color_background",
+			"id": "image_overlay_color",
+			"label": "Overlay",
+			"default": "linear-gradient(0deg, rgba(0, 0, 0, 0.40) 0%, rgba(0, 0, 0, 0.40) 100%)"
+		},
+		{
+			"type": "header",
+			"content": "Button color"
+		},
+		{
+			"type": "color",
+			"id": "button_content_background",
+			"label": "Background",
+			"default": "#FFFFFF"
+		},
+		{
+			"type": "color_background",
+			"id": "button_content_background_gradient",
+			"label": "Background gradient",
+			"info": "Background gradient replaces background where possible."
+		},
+		{
+			"type": "color",
+			"id": "button_content_text",
+			"label": "Text",
+			"default": "#FFFFFF"
+		},
+		{
+			"type": "header",
+			"content": "Typography"
+		},
+		{
+			"type": "checkbox",
+			"id": "override_font",
+			"label": "Override fonts of the theme",
+			"default": true,
+			"info": "If you check this option, the fonts of the section will work"
+		},
+		{
+			"type": "font_picker",
+			"id": "heading_font",
+			"label": "Heading font",
+			"default": "futura_n4"
+		},
+		{
+			"type": "font_picker",
+			"id": "body_font",
+			"label": "Body font",
+			"default": "futura_n4"
+		}
+	],
+	"blocks": [
+		{
+			"name": "Heading",
+			"type": "heading_item",
+			"limit": 1,
+			"settings": [
+				{
+					"type": "paragraph",
+					"content": "This block will always show the priority at the top"
+				},
+				{
+					"type": "header",
+					"content": "Section heading"
+				},
+				{
+					"type": "inline_richtext",
+					"id": "sub_heading",
+					"label": "Subheading",
+					"default": "INSTAGRAM"
+				},
+				{
+					"type": "inline_richtext",
+					"id": "heading",
+					"label": "Heading",
+					"default": "FOLLOW THE MOVEMENT"
+				},
+				{
+					"type": "richtext",
+					"id": "description",
+					"label": "Description",
+					"default": "<p><a href='#'>@SalamancaJewely</a></p>"
+				},
+				{
+					"type": "select",
+					"id": "heading_position",
+					"label": "Heading alignment",
+					"options": [
+						{
+							"label": "Left",
+							"value": "sp-heading-alignment-left"
+						},
+						{
+							"label": "Center",
+							"value": "sp-heading-alignment-center"
+						},
+						{
+							"label": "Right",
+							"value": "sp-heading-alignment-right"
+						}
+					],
+					"default": "sp-heading-alignment-center"
+				},
+				{
+					"type": "select",
+					"id": "sub_heading_size",
+					"label": "Sub heading size",
+					"options": [
+						{
+							"label": "Small",
+							"value": "sp-sub-heading-size-small"
+						},
+						{
+							"label": "Medium",
+							"value": "sp-sub-heading-size-medium"
+						},
+						{
+							"label": "Large",
+							"value": "sp-sub-heading-size-large"
+						}
+					],
+					"default": "sp-sub-heading-size-medium"
+				},
+				{
+					"type": "range",
+					"id": "heading_size_desktop",
+					"min": 18,
+					"max": 86,
+					"step": 1,
+					"unit": "px",
+					"label": "Heading size (Desktop)",
+					"default": 36
+				},
+				{
+					"type": "range",
+					"id": "heading_size_mobile",
+					"min": 18,
+					"max": 86,
+					"step": 1,
+					"unit": "px",
+					"label": "Heading size (Mobile)",
+					"default": 24
+				},
+				{
+					"type": "range",
+					"id": "description_size_desktop",
+					"min": 12,
+					"max": 24,
+					"step": 1,
+					"unit": "px",
+					"label": "Description size (Desktop)",
+					"default": 16
+				},
+				{
+					"type": "range",
+					"id": "description_size_mobile",
+					"min": 12,
+					"max": 24,
+					"step": 1,
+					"unit": "px",
+					"label": "Description size (Mobile)",
+					"default": 16
+				},
+				{
+					"type": "range",
+					"id": "heading_spacing_scale",
+					"min": 50,
+					"max": 200,
+					"step": 10,
+					"unit": "%",
+					"label": "Heading spacing scale",
+					"default": 100
+				},
+				{
+					"type": "range",
+					"id": "text_heading_spacing",
+					"min": -10,
+					"max": 10,
+					"step": 0.2,
+					"unit": "px",
+					"label": "Text heading letter spacing",
+					"default": 0
+				},
+				{
+					"type": "range",
+					"id": "heading_max_width",
+					"min": 300,
+					"max": 950,
+					"step": 10,
+					"unit": "px",
+					"label": "Heading max-width",
+					"default": 650
+				}
+			]
+		},
+		{
+			"name": "Icon box",
+			"type": "image_block",
+			"settings": [
+				{
+					"type": "image_picker",
+					"id": "social_image",
+					"label": "Image"
+				},
+				{
+					"type": "url",
+					"id": "image_link",
+					"label": "Image link"
+				},
+				{
+					"type": "header",
+					"content": "Text hover"
+				},
+				{
+					"type": "inline_richtext",
+					"id": "text",
+					"label": "Text",
+					"default": "@ Salamancajewely"
+				},
+				{
+					"type": "range",
+					"id": "text_size_desktop",
+					"min": 18,
+					"max": 86,
+					"step": 1,
+					"default": 24,
+					"unit": "px",
+					"label": "Text size (Desktop)"
+				},
+				{
+					"type": "range",
+					"id": "text_size_mobile",
+					"min": 18,
+					"max": 86,
+					"step": 1,
+					"default": 18,
+					"unit": "px",
+					"label": "Text size (Mobile)"
+				},
+				{
+					"type": "range",
+					"id": "text_letter_spacing",
+					"min": -10,
+					"max": 10,
+					"step": 0.2,
+					"default": 0,
+					"unit": "px",
+					"label": "Text letter spacing"
+				},
+				{
+					"type": "header",
+					"content": "Button"
+				},
+				{
+					"type": "text",
+					"id": "button_text",
+					"label": "Button label",
+					"info": "Leave the label blank to hide the button.",
+					"default": "FOLLOW US"
+				},
+				{
+					"type": "url",
+					"id": "button_link",
+					"label": "Button link",
+					"default": "/"
+				},
+				{
+					"type": "select",
+					"id": "button_style",
+					"label": "Button style",
+					"options": [
+						{
+							"label": "Button link",
+							"value": "sp-button-link"
+						},
+						{
+							"label": "Button fill",
+							"value": "sp-button-fill"
+						},
+						{
+							"label": "Button outline",
+							"value": "sp-button-outline"
+						}
+					],
+					"default": "sp-button-link"
+				},
+				{
+					"type": "range",
+					"id": "button_text_spacing",
+					"min": -10,
+					"max": 10,
+					"step": 0.2,
+					"unit": "px",
+					"label": "Text button letter spacing",
+					"default": 0
+				},
+				{
+					"type": "range",
+					"id": "button_scale",
+					"min": 50,
+					"max": 150,
+					"step": 10,
+					"unit": "%",
+					"label": "Button scale (Desktop)",
+					"default": 100
+				},
+				{
+					"type": "range",
+					"id": "button_scale_mobile",
+					"min": 50,
+					"max": 150,
+					"step": 10,
+					"unit": "%",
+					"label": "Button scale (Mobile)",
+					"default": 100
+				},
+				{
+					"type": "range",
+					"id": "button_radius",
+					"min": 0,
+					"max": 60,
+					"step": 1,
+					"unit": "px",
+					"label": "Button border radius",
+					"default": 0
+				},
+				{
+					"type": "range",
+					"id": "button_border_width",
+					"min": 0.5,
+					"max": 5,
+					"step": 0.5,
+					"unit": "px",
+					"label": "Button border size",
+					"default": 1
+				}
+			]
+		}
+	],
+	"presets": [
+		{
+			"name": "🧩 Social 1.1",
+			"settings": {
+				"item_per_row_desktop": "6",
+				"item_per_row_tablet": "6",
+				"item_per_row_mobile": "2",
+				"image_ratio": 0.9,
+				"grid_spacing": "sp-column-spacing-small",
+				"section_width": "full_width",
+				"section_top_padding": 100,
+				"section_bottom_padding": 100,
+				"section_border": false,
+				"lazy_load": true,
+				"image_hover": "sp-image-hover-zoom-in",
+				"button_hover": "fly",
+				"section_background_color": "#FFF3EE",
+				"section_background_gradient_color": "",
+				"section_text_color": "#1e1e1e",
+				"image_text_color": "#FFFFFF",
+				"image_overlay_color": "linear-gradient(0deg, rgba(0, 0, 0, 0.40) 0%, rgba(0, 0, 0, 0.40) 100%)",
+				"button_content_background": "#FFFFFF",
+				"button_content_background_gradient": "",
+				"button_content_text": "#FFFFFF",
+				"override_font": true,
+				"heading_font": "futura_n4",
+				"body_font": "futura_n4"
+			},
+			"blocks": [
+				{
+					"type": "heading_item",
+					"settings": {
+						"sub_heading": "INSTAGRAM",
+						"heading": "FOLLOW THE MOVEMENT",
+						"description": "<p><a href='#'>@SalamancaJewely</a></p>",
+						"heading_position": "sp-heading-alignment-center",
+						"sub_heading_size": "sp-sub-heading-size-medium",
+						"heading_size_desktop": 36,
+						"heading_size_mobile": 24,
+						"description_size_desktop": 16,
+						"description_size_mobile": 16,
+						"heading_spacing_scale": 100,
+						"text_heading_spacing": 0,
+						"heading_max_width": 650
+					}
+				},
+				{
+					"type": "image_block",
+					"settings": {
+						"social_image": "shopify://shop_images/social-1-variant-1-image_1.png",
+						"image_link": "",
+						"text": "@ Salamancajewely",
+						"text_size_desktop": 24,
+						"text_size_mobile": 18,
+						"text_letter_spacing": 0,
+						"button_text": "FOLLOW US",
+						"button_link": "/",
+						"button_style": "sp-button-link",
+						"button_text_spacing": 0,
+						"button_scale": 100,
+						"button_scale_mobile": 100,
+						"button_radius": 0,
+						"button_border_width": 1
+					}
+				},
+				{
+					"type": "image_block",
+					"settings": {
+						"social_image": "shopify://shop_images/social-1-variant-1-image_2.png",
+						"image_link": "",
+						"text": "@ Salamancajewely",
+						"text_size_desktop": 24,
+						"text_size_mobile": 18,
+						"text_letter_spacing": 0,
+						"button_text": "FOLLOW US",
+						"button_link": "/",
+						"button_style": "sp-button-link",
+						"button_text_spacing": 0,
+						"button_scale": 100,
+						"button_scale_mobile": 100,
+						"button_radius": 0,
+						"button_border_width": 1
+					}
+				},
+				{
+					"type": "image_block",
+					"settings": {
+						"social_image": "shopify://shop_images/social-1-variant-1-image_3.png",
+						"image_link": "",
+						"text": "@ Salamancajewely",
+						"text_size_desktop": 24,
+						"text_size_mobile": 18,
+						"text_letter_spacing": 0,
+						"button_text": "FOLLOW US",
+						"button_link": "/",
+						"button_style": "sp-button-link",
+						"button_text_spacing": 0,
+						"button_scale": 100,
+						"button_scale_mobile": 100,
+						"button_radius": 0,
+						"button_border_width": 1
+					}
+				},
+				{
+					"type": "image_block",
+					"settings": {
+						"social_image": "shopify://shop_images/social-1-variant-1-image_4.png",
+						"image_link": "",
+						"text": "@ Salamancajewely",
+						"text_size_desktop": 24,
+						"text_size_mobile": 18,
+						"text_letter_spacing": 0,
+						"button_text": "FOLLOW US",
+						"button_link": "/",
+						"button_style": "sp-button-link",
+						"button_text_spacing": 0,
+						"button_scale": 100,
+						"button_scale_mobile": 100,
+						"button_radius": 0,
+						"button_border_width": 1
+					}
+				},
+				{
+					"type": "image_block",
+					"settings": {
+						"social_image": "shopify://shop_images/social-1-variant-1-image_5.png",
+						"image_link": "",
+						"text": "@ Salamancajewely",
+						"text_size_desktop": 24,
+						"text_size_mobile": 18,
+						"text_letter_spacing": 0,
+						"button_text": "FOLLOW US",
+						"button_link": "/",
+						"button_style": "sp-button-link",
+						"button_text_spacing": 0,
+						"button_scale": 100,
+						"button_scale_mobile": 100,
+						"button_radius": 0,
+						"button_border_width": 1
+					}
+				},
+				{
+					"type": "image_block",
+					"settings": {
+						"social_image": "shopify://shop_images/social-1-variant-1-image_6.png",
+						"image_link": "",
+						"text": "@ Salamancajewely",
+						"text_size_desktop": 24,
+						"text_size_mobile": 18,
+						"text_letter_spacing": 0,
+						"button_text": "FOLLOW US",
+						"button_link": "/",
+						"button_style": "sp-button-link",
+						"button_text_spacing": 0,
+						"button_scale": 100,
+						"button_scale_mobile": 100,
+						"button_radius": 0,
+						"button_border_width": 1
+					}
+				}
+			]
+		}
+	]
+}
+{% endschema %}
+
+{% style %}
+	#sp-{{section.id}}{--sp-section-background-color: {{settings.section_background_color}};--sp-section-background-gradient-color: {{settings.section_background_gradient_color}};--sp-image-aspect-ratio: {{settings.image_ratio}}}#sp-{{section.id}} .sp-section{background:var(--sp-section-background-color) var(--sp-section-background-gradient-color)}#sp-{{section.id}} .sp-heading-outer{margin-bottom:5rem}@media(max-width: 767px){#sp-{{section.id}} .sp-heading-outer{margin-bottom:3rem}}#sp-{{section.id}} .sp-social-items .sp-social-item .sp-content-wrapper .sp-content .sp-social-item-text{color:{{settings.image_text_color}};font-family:var(--sp-body-font-family)}#sp-{{section.id}} .sp-social-items .sp-social-item .sp-content-wrapper .sp-content .sp-button-wrapper{--sp-button-background-color: {{settings.button_content_background}};--sp-button-background-gradient-color:{{settings.button_content_background_gradient}};--sp-button-text-color:{{settings.button_content_text}};margin-top:2rem;justify-content:center}@media(max-width: 767px){#sp-{{section.id}} .sp-social-items .sp-social-item .sp-content-wrapper .sp-content .sp-button-wrapper{margin-top:1rem}}#sp-{{section.id}} .sp-social-items .sp-social-item .sp-image-link{aspect-ratio:calc(var(--sp-image-aspect-ratio)/1)}#sp-{{section.id}} .sp-social-items .sp-social-item .sp-image-link:after{background:{{settings.image_overlay_color}}}@media(max-width: 767px){#sp-{{section.id}}{--sp-margin-item: 3rem}}
+{% endstyle %}

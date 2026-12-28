@@ -1,0 +1,906 @@
+
+{%- liquid
+  assign sec = section.settings
+  assign uid = section.id
+
+
+  assign hover_transform = ''
+  if sec.hover_zoom
+    assign hover_transform = hover_transform | append: 'scale(' | append: sec.hover_scale | divided_by: 100.0 | append: ') '
+  endif
+  if sec.hover_lift
+    assign hover_transform = hover_transform | append: 'translateY(-6px) '
+  endif
+
+
+  assign hover_img_transform = ''
+  if sec.hover_rotate != 0
+    assign hover_img_transform = hover_img_transform | append: 'rotate(' | append: sec.hover_rotate | append: 'deg)'
+  endif
+
+
+  if hover_transform == ''
+    assign hover_transform = 'none'
+  endif
+  if hover_img_transform == ''
+    assign hover_img_transform = 'none'
+  endif
+-%}
+
+
+<section
+  id="bls-{{ uid }}"
+  class="bls-section"
+  data-section-id="{{ uid }}"
+  style="
+    --bls-bg: {{ sec.background_color }};
+    --bls-max-width: {{ sec.section_max_width }}px;
+    --bls-container-width: {{ sec.container_width }}%;
+    --bls-content-width: {{ sec.content_width }}%;
+    --bls-pt: {{ sec.top_padding }}px;
+    --bls-pb: {{ sec.bottom_padding }}px;
+    --bls-mt: {{ sec.top_margin }}px;
+    --bls-mb: {{ sec.bottom_margin }}px;
+    --bls-heading-color: {{ sec.heading_color }};
+    --bls-heading-size: {{ sec.heading_font_size }}px;
+    --bls-heading-weight: {{ sec.heading_font_weight }};
+    --bls-heading-align: {{ sec.heading_alignment }};
+    --bls-subheading-color: {{ sec.sub_heading_color }};
+    --bls-subheading-size: {{ sec.sub_heading_size }}px;
+    --bls-cols-desktop: {{ sec.desktop_columns }};
+    --bls-cols-tablet: {{ sec.tablet_columns }};
+    --bls-cols-mobile: {{ sec.mobile_columns }};
+    --bls-grid-gap: {{ sec.grid_gap }}px;
+    --bls-row-gap: {{ sec.row_gap }}px;
+    --bls-logo-height: {{ sec.logo_height }}px;
+    --bls-logo-width: {{ sec.logo_width }}px;
+    --bls-image-radius: {{ sec.image_radius }}px;
+    --bls-border-width: {{ sec.border_width }}px;
+    --bls-border-color: {{ sec.border_color }};
+    --bls-logo-padding: {{ sec.logo_padding }}px;
+    --bls-logo-bg: {{ sec.logo_background }};
+    --bls-opacity: {{ sec.opacity | divided_by: 100.0 }};
+    --bls-hover-scale: {{ sec.hover_scale | divided_by: 100.0 }};
+    --bls-hover-rotate: {{ sec.hover_rotate }}deg;
+    --bls-hover-transform: {{ hover_transform }};
+    --bls-hover-img-transform: {{ hover_img_transform }};
+  "
+>
+  <div class="bls-wrapper">
+    {%- if sec.heading != blank or sec.sub_heading != blank -%}
+      <div class="bls-heading-block">
+        {%- if sec.heading != blank -%}
+          <h2 class="bls-heading">{{ sec.heading }}</h2>
+        {%- endif -%}
+        {%- if sec.sub_heading != blank -%}
+          <p class="bls-subheading">{{ sec.sub_heading }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+
+    <div class="bls-content">
+      {%- if sec.enable_slider and section.blocks.size > 0 -%}
+        <div
+          class="bls-slider"
+          data-bls-slider
+          data-autoplay="{{ sec.enable_autoplay }}"
+          data-autoplay-speed="{{ sec.autoplay_speed }}"
+          data-pause-hover="{{ sec.pause_on_hover }}"
+          data-infinite="{{ sec.infinite_loop }}"
+          data-speed="{{ sec.slider_speed }}"
+          data-cols-desktop="{{ sec.desktop_columns }}"
+          data-cols-tablet="{{ sec.tablet_columns }}"
+          data-cols-mobile="{{ sec.mobile_columns }}"
+        >
+          {%- if sec.show_navigation and section.blocks.size > 1 -%}
+            <button type="button" class="bls-nav bls-nav-prev" data-bls-prev aria-label="Previous logos">
+              <svg width="10" height="16" viewBox="0 0 10 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 1L2 8L9 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          {%- endif -%}
+
+
+          <div class="bls-slider-viewport" data-bls-viewport>
+            <div class="bls-slider-track" data-bls-track>
+              {%- for block in section.blocks -%}
+                {%- assign b = block.settings -%}
+                {%- assign item_width = b.custom_width | default: 0 -%}
+                {%- assign item_height = b.custom_height | default: 0 -%}
+                {%- assign has_link = false -%}
+                {%- if b.brand_url != blank -%}{%- assign has_link = true -%}{%- endif -%}
+                <div class="bls-slide" data-bls-slide {{ block.shopify_attributes }}>
+                  <div
+                    class="bls-logo-box{% if b.enable_border or sec.image_border %} bls-bordered{% endif %}"
+                    data-hover-zoom="{{ sec.hover_zoom }}"
+                    data-hover-shadow="{{ sec.hover_shadow }}"
+                    data-hover-lift="{{ sec.hover_lift }}"
+                    data-hover-border="{{ sec.hover_border }}"
+                    data-hover-bg="{{ sec.hover_background }}"
+                    data-hover-rotate="{% if sec.hover_rotate != 0 %}true{% else %}false{% endif %}"
+                    style="
+                      {% if item_width > 0 %}--bls-item-width: {{ item_width }}px;{% endif %}
+                      {% if item_height > 0 %}--bls-item-height: {{ item_height }}px;{% endif %}
+                      {% if b.custom_background != blank %}background-color: {{ b.custom_background }};{% endif %}
+                    "
+                  >
+                    {%- if has_link -%}
+                      <a href="{{ b.brand_url }}" class="bls-logo-link" aria-label="{{ b.brand_name | default: 'Brand link' | escape }}" {% if b.open_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}>
+                    {%- endif -%}
+
+
+                    {%- if b.image != blank -%}
+                      <img
+                        class="bls-logo-img"
+                        src="{{ b.image | image_url: width: 400 }}"
+                        srcset="{{ b.image | image_url: width: 200 }} 200w, {{ b.image | image_url: width: 400 }} 400w, {{ b.image | image_url: width: 600 }} 600w"
+                        sizes="200px"
+                        alt="{{ b.image.alt | default: b.brand_name | escape }}"
+                        width="{{ b.image.width }}"
+                        height="{{ b.image.height }}"
+                        loading="lazy"
+                        decoding="async"
+                      >
+                    {%- else -%}
+                      <div class="bls-logo-placeholder"><span>{{ b.brand_name | default: 'Logo' }}</span></div>
+                    {%- endif -%}
+
+
+                    {%- if has_link -%}
+                      </a>
+                    {%- endif -%}
+                  </div>
+                </div>
+              {%- endfor -%}
+            </div>
+          </div>
+
+
+          {%- if sec.show_navigation and section.blocks.size > 1 -%}
+            <button type="button" class="bls-nav bls-nav-next" data-bls-next aria-label="Next logos">
+              <svg width="10" height="16" viewBox="0 0 10 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L8 8L1 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          {%- endif -%}
+        </div>
+
+
+        {%- if sec.show_pagination and section.blocks.size > 1 -%}
+          <div class="bls-dots" data-bls-dots role="tablist" aria-label="Logo slides"></div>
+        {%- endif -%}
+
+
+      {%- elsif sec.enable_grid and section.blocks.size > 0 -%}
+        <div class="bls-grid">
+          {%- for block in section.blocks -%}
+            {%- assign b = block.settings -%}
+            {%- assign item_width = b.custom_width | default: 0 -%}
+            {%- assign item_height = b.custom_height | default: 0 -%}
+            {%- assign has_link = false -%}
+            {%- if b.brand_url != blank -%}{%- assign has_link = true -%}{%- endif -%}
+            <div class="bls-grid-item" {{ block.shopify_attributes }}>
+              <div
+                class="bls-logo-box{% if b.enable_border or sec.image_border %} bls-bordered{% endif %}"
+                data-hover-zoom="{{ sec.hover_zoom }}"
+                data-hover-shadow="{{ sec.hover_shadow }}"
+                data-hover-lift="{{ sec.hover_lift }}"
+                data-hover-border="{{ sec.hover_border }}"
+                data-hover-bg="{{ sec.hover_background }}"
+                data-hover-rotate="{% if sec.hover_rotate != 0 %}true{% else %}false{% endif %}"
+                style="
+                  {% if item_width > 0 %}--bls-item-width: {{ item_width }}px;{% endif %}
+                  {% if item_height > 0 %}--bls-item-height: {{ item_height }}px;{% endif %}
+                  {% if b.custom_background != blank %}background-color: {{ b.custom_background }};{% endif %}
+                "
+              >
+                {%- if has_link -%}
+                  <a href="{{ b.brand_url }}" class="bls-logo-link" aria-label="{{ b.brand_name | default: 'Brand link' | escape }}" {% if b.open_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}>
+                {%- endif -%}
+
+
+                {%- if b.image != blank -%}
+                  <img
+                    class="bls-logo-img"
+                    src="{{ b.image | image_url: width: 400 }}"
+                    srcset="{{ b.image | image_url: width: 200 }} 200w, {{ b.image | image_url: width: 400 }} 400w, {{ b.image | image_url: width: 600 }} 600w"
+                    sizes="200px"
+                    alt="{{ b.image.alt | default: b.brand_name | escape }}"
+                    width="{{ b.image.width }}"
+                    height="{{ b.image.height }}"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                {%- else -%}
+                  <div class="bls-logo-placeholder"><span>{{ b.brand_name | default: 'Logo' }}</span></div>
+                {%- endif -%}
+
+
+                {%- if has_link -%}
+                  </a>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+
+
+      {%- else -%}
+        <div class="bls-empty-state">
+          {%- if section.blocks.size == 0 -%}
+            <p>Add logo blocks from the theme editor to display brand logos here.</p>
+          {%- else -%}
+            <p>Please enable either "Enable Slider" or "Enable Grid" in section settings.</p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+
+<style>
+  #bls-{{ uid }}.bls-section {
+    background: var(--bls-bg, #ffffff);
+    padding-top: var(--bls-pt, 60px);
+    padding-bottom: var(--bls-pb, 60px);
+    margin-top: var(--bls-mt, 0px);
+    margin-bottom: var(--bls-mb, 0px);
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+
+  #bls-{{ uid }} .bls-wrapper {
+    max-width: var(--bls-max-width, 1400px);
+    width: var(--bls-container-width, 100%);
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
+
+
+  #bls-{{ uid }} .bls-content {
+    width: var(--bls-content-width, 100%);
+    margin: 0 auto;
+  }
+
+
+  #bls-{{ uid }} .bls-heading-block {
+    text-align: var(--bls-heading-align, center);
+    margin-bottom: 40px;
+  }
+
+
+  #bls-{{ uid }} .bls-heading {
+    color: var(--bls-heading-color, #1a1a1a);
+    font-size: var(--bls-heading-size, 32px);
+    font-weight: var(--bls-heading-weight, 700);
+    margin: 0 0 12px 0;
+    line-height: 1.25;
+  }
+
+
+  #bls-{{ uid }} .bls-subheading {
+    color: var(--bls-subheading-color, #6b6b6b);
+    font-size: var(--bls-subheading-size, 16px);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+
+  #bls-{{ uid }} .bls-logo-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--bls-item-width, var(--bls-logo-width, 160px));
+    height: var(--bls-item-height, calc(var(--bls-logo-height, 60px) + (var(--bls-logo-padding, 16px) * 2)));
+    background: var(--bls-logo-bg, #ffffff);
+    border-radius: var(--bls-image-radius, 0px);
+    padding: var(--bls-logo-padding, 16px);
+    box-sizing: border-box;
+    margin: 0 auto;
+    transition: transform 0.35s ease, box-shadow 0.35s ease, background-color 0.35s ease, border-color 0.35s ease;
+  }
+
+
+  #bls-{{ uid }} .bls-logo-box.bls-bordered {
+    border: var(--bls-border-width, 1px) solid var(--bls-border-color, #e5e5e5);
+  }
+
+
+  #bls-{{ uid }} .bls-logo-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+  }
+
+
+  #bls-{{ uid }} .bls-logo-img {
+    width: 100%;
+    height: var(--bls-logo-height, 60px);
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+    opacity: var(--bls-opacity, 1);
+    transition: filter 0.35s ease, opacity 0.35s ease, transform 0.35s ease;
+  }
+
+
+  #bls-{{ uid }} .bls-logo-placeholder {
+    width: 100%;
+    height: var(--bls-logo-height, 60px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 13px;
+    border: 1px dashed #ddd;
+    border-radius: 4px;
+  }
+
+
+  #bls-{{ uid }} .bls-grayscale .bls-logo-img {
+    filter: grayscale(100%);
+  }
+  #bls-{{ uid }} .bls-grayscale .bls-logo-box:hover .bls-logo-img {
+    filter: grayscale(0%);
+  }
+
+
+  #bls-{{ uid }} .bls-logo-box:hover {
+    will-change: transform;
+    transform: var(--bls-hover-transform, none);
+  }
+  #bls-{{ uid }} .bls-logo-box[data-hover-shadow="true"]:hover {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  }
+  #bls-{{ uid }} .bls-logo-box[data-hover-border="true"]:hover {
+    border-color: var(--bls-border-color, #999);
+    border-width: var(--bls-border-width, 1px);
+    border-style: solid;
+  }
+  #bls-{{ uid }} .bls-logo-box[data-hover-bg="true"]:hover {
+    background-color: rgba(0, 0, 0, 0.03);
+  }
+  #bls-{{ uid }} .bls-logo-box[data-hover-rotate="true"]:hover .bls-logo-img {
+    transform: var(--bls-hover-img-transform, none);
+  }
+
+
+  #bls-{{ uid }} .bls-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--bls-cols-mobile, 2), 1fr);
+    gap: var(--bls-row-gap, 32px) var(--bls-grid-gap, 32px);
+    align-items: center;
+    justify-items: center;
+  }
+  @media (min-width: 750px) {
+    #bls-{{ uid }} .bls-grid { grid-template-columns: repeat(var(--bls-cols-tablet, 4), 1fr); }
+  }
+  @media (min-width: 1000px) {
+    #bls-{{ uid }} .bls-grid { grid-template-columns: repeat(var(--bls-cols-desktop, 6), 1fr); }
+  }
+  #bls-{{ uid }} .bls-grid-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+
+
+  #bls-{{ uid }} .bls-slider {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  #bls-{{ uid }} .bls-slider-viewport {
+    overflow: hidden;
+    width: 100%;
+    touch-action: pan-y;
+  }
+  #bls-{{ uid }} .bls-slider-track {
+    display: flex;
+    align-items: center;
+    will-change: transform;
+  }
+  #bls-{{ uid }} .bls-slide {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 0 calc(var(--bls-grid-gap, 32px) / 2);
+    width: calc(100% / var(--bls-cols-mobile, 2));
+  }
+  @media (min-width: 750px) {
+    #bls-{{ uid }} .bls-slide { width: calc(100% / var(--bls-cols-tablet, 4)); }
+  }
+  @media (min-width: 1000px) {
+    #bls-{{ uid }} .bls-slide { width: calc(100% / var(--bls-cols-desktop, 6)); }
+  }
+
+
+  #bls-{{ uid }} .bls-nav {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #e5e5e5;
+    background: #ffffff;
+    color: #333333;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
+    z-index: 2;
+  }
+  #bls-{{ uid }} .bls-nav:hover { background: #1a1a1a; color: #ffffff; border-color: #1a1a1a; }
+  #bls-{{ uid }} .bls-nav:active { transform: scale(0.92); }
+  #bls-{{ uid }} .bls-nav:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 2px; }
+  #bls-{{ uid }} .bls-nav svg { pointer-events: none; }
+
+
+  #bls-{{ uid }} .bls-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px;
+  }
+  #bls-{{ uid }} .bls-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #d5d5d5;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+  }
+  #bls-{{ uid }} .bls-dot:hover { background: #a5a5a5; }
+  #bls-{{ uid }} .bls-dot.is-active { background: #1a1a1a; transform: scale(1.2); }
+  #bls-{{ uid }} .bls-dot:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 2px; }
+
+
+  #bls-{{ uid }} .bls-empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+    font-size: 14px;
+    border: 1px dashed #ddd;
+    border-radius: 8px;
+  }
+
+
+  @media (max-width: 749px) {
+    #bls-{{ uid }} .bls-heading-block { margin-bottom: 28px; }
+    #bls-{{ uid }} .bls-nav { width: 34px; height: 34px; }
+  }
+
+
+  @media (prefers-reduced-motion: reduce) {
+    #bls-{{ uid }} .bls-logo-box,
+    #bls-{{ uid }} .bls-logo-img,
+    #bls-{{ uid }} .bls-slider-track {
+      transition: none !important;
+    }
+  }
+</style>
+
+
+<script>
+  (function () {
+    'use strict';
+
+
+    function getVisibleCount(sliderEl) {
+      var w = window.innerWidth;
+      var desktop = parseInt(sliderEl.getAttribute('data-cols-desktop'), 10) || 6;
+      var tablet = parseInt(sliderEl.getAttribute('data-cols-tablet'), 10) || 4;
+      var mobile = parseInt(sliderEl.getAttribute('data-cols-mobile'), 10) || 2;
+      if (w >= 1000) return desktop;
+      if (w >= 750) return tablet;
+      return mobile;
+    }
+
+
+    function BrandLogoSlider(root) {
+      this.root = root;
+      this.sliderEl = root.querySelector('[data-bls-slider]');
+      if (!this.sliderEl) return;
+
+
+      this.viewport = this.sliderEl.querySelector('[data-bls-viewport]');
+      this.track = this.sliderEl.querySelector('[data-bls-track]');
+      this.originalSlides = Array.prototype.slice.call(this.track.querySelectorAll('[data-bls-slide]'));
+      this.dotsContainer = root.querySelector('[data-bls-dots]');
+      this.prevBtn = root.querySelector('[data-bls-prev]');
+      this.nextBtn = root.querySelector('[data-bls-next]');
+
+
+      this.autoplay = this.sliderEl.getAttribute('data-autoplay') === 'true';
+      this.autoplaySpeed = parseInt(this.sliderEl.getAttribute('data-autoplay-speed'), 10) || 2500;
+      this.pauseOnHover = this.sliderEl.getAttribute('data-pause-hover') === 'true';
+      this.infinite = this.sliderEl.getAttribute('data-infinite') === 'true';
+      this.speed = parseInt(this.sliderEl.getAttribute('data-speed'), 10) || 600;
+
+
+      this.totalReal = this.originalSlides.length;
+      this.timer = null;
+
+
+      if (this.totalReal === 0) return;
+
+
+      this.setup();
+      this.bindEvents();
+
+
+      if (this.autoplay) this.startAutoplay();
+    }
+
+
+    BrandLogoSlider.prototype.setup = function () {
+      this.visibleCount = Math.min(getVisibleCount(this.sliderEl), this.totalReal);
+      this.buildClones();
+      this.currentIndex = this.hasClones ? this.visibleCount : 0;
+      this.updateSlideWidth();
+      this.goTo(this.currentIndex, false);
+      this.buildDots();
+      this.updateDots();
+      this.updateArrowState();
+    };
+
+
+    BrandLogoSlider.prototype.buildClones = function () {
+      var existingClones = this.track.querySelectorAll('[data-bls-clone]');
+      existingClones.forEach(function (el) { el.parentNode.removeChild(el); });
+
+
+      if (!this.infinite || this.totalReal <= this.visibleCount) {
+        this.allSlides = this.originalSlides.slice();
+        this.hasClones = false;
+        return;
+      }
+      this.hasClones = true;
+
+
+      var headClones = this.originalSlides.slice(-this.visibleCount).map(function (node) {
+        var clone = node.cloneNode(true);
+        clone.setAttribute('data-bls-clone', 'true');
+        clone.setAttribute('aria-hidden', 'true');
+        return clone;
+      });
+      var tailClones = this.originalSlides.slice(0, this.visibleCount).map(function (node) {
+        var clone = node.cloneNode(true);
+        clone.setAttribute('data-bls-clone', 'true');
+        clone.setAttribute('aria-hidden', 'true');
+        return clone;
+      });
+
+
+      var frag1 = document.createDocumentFragment();
+      headClones.forEach(function (c) { frag1.appendChild(c); });
+      this.track.insertBefore(frag1, this.track.firstChild);
+
+
+      var frag2 = document.createDocumentFragment();
+      tailClones.forEach(function (c) { frag2.appendChild(c); });
+      this.track.appendChild(frag2);
+
+
+      this.allSlides = Array.prototype.slice.call(this.track.querySelectorAll('[data-bls-slide]'));
+    };
+
+
+    BrandLogoSlider.prototype.updateSlideWidth = function () {
+      this.viewportWidth = this.viewport.getBoundingClientRect().width;
+      this.slideWidth = this.viewportWidth / this.visibleCount;
+    };
+
+
+    BrandLogoSlider.prototype.goTo = function (index, animate) {
+      if (animate === undefined) animate = true;
+      this.track.style.transition = animate ? 'transform ' + this.speed + 'ms ease' : 'none';
+      var offset = -(index * this.slideWidth);
+      this.track.style.transform = 'translateX(' + offset + 'px)';
+      this.currentIndex = index;
+    };
+
+
+    BrandLogoSlider.prototype.handleTransitionEnd = function () {
+      if (!this.hasClones) return;
+      if (this.currentIndex >= this.totalReal + this.visibleCount) {
+        this.goTo(this.currentIndex - this.totalReal, false);
+      } else if (this.currentIndex < this.visibleCount) {
+        this.goTo(this.currentIndex + this.totalReal, false);
+      }
+      this.updateDots();
+    };
+
+
+    BrandLogoSlider.prototype.next = function () {
+      if (!this.hasClones && this.currentIndex >= this.totalReal - this.visibleCount) return;
+      this.goTo(this.currentIndex + 1, true);
+      this.updateDots();
+      this.updateArrowState();
+    };
+
+
+    BrandLogoSlider.prototype.prev = function () {
+      if (!this.hasClones && this.currentIndex <= 0) return;
+      this.goTo(this.currentIndex - 1, true);
+      this.updateDots();
+      this.updateArrowState();
+    };
+
+
+    BrandLogoSlider.prototype.updateArrowState = function () {
+      if (this.hasClones) return;
+      if (this.prevBtn) this.prevBtn.disabled = this.currentIndex <= 0;
+      if (this.nextBtn) this.nextBtn.disabled = this.currentIndex >= this.totalReal - this.visibleCount;
+    };
+
+
+    BrandLogoSlider.prototype.buildDots = function () {
+      if (!this.dotsContainer) return;
+      this.dotsContainer.innerHTML = '';
+      var pageCount = Math.max(1, Math.ceil(this.totalReal / this.visibleCount));
+      this.pageCount = pageCount;
+      for (var i = 0; i < pageCount; i++) {
+        var dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'bls-dot';
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-label', 'Go to slide group ' + (i + 1));
+        dot.setAttribute('data-page', i);
+        this.dotsContainer.appendChild(dot);
+      }
+    };
+
+
+    BrandLogoSlider.prototype.updateDots = function () {
+      if (!this.dotsContainer || !this.pageCount) return;
+      var realIndex = this.currentIndex;
+      if (this.hasClones) realIndex = realIndex - this.visibleCount;
+      realIndex = ((realIndex % this.totalReal) + this.totalReal) % this.totalReal;
+      var activePage = Math.floor(realIndex / this.visibleCount);
+      var dots = this.dotsContainer.querySelectorAll('.bls-dot');
+      dots.forEach(function (dot, i) { dot.classList.toggle('is-active', i === activePage); });
+    };
+
+
+    BrandLogoSlider.prototype.goToPage = function (page) {
+      var targetIndex = page * this.visibleCount;
+      if (this.hasClones) targetIndex += this.visibleCount;
+      this.goTo(targetIndex, true);
+      this.updateDots();
+      this.updateArrowState();
+    };
+
+
+    BrandLogoSlider.prototype.startAutoplay = function () {
+      var self = this;
+      this.stopAutoplay();
+      this.timer = setInterval(function () { self.next(); }, this.autoplaySpeed);
+    };
+
+
+    BrandLogoSlider.prototype.stopAutoplay = function () {
+      if (this.timer) { clearInterval(this.timer); this.timer = null; }
+    };
+
+
+    BrandLogoSlider.prototype.bindEvents = function () {
+      var self = this;
+
+
+      if (this.nextBtn) this.nextBtn.addEventListener('click', function () { self.next(); });
+      if (this.prevBtn) this.prevBtn.addEventListener('click', function () { self.prev(); });
+      if (this.dotsContainer) {
+        this.dotsContainer.addEventListener('click', function (e) {
+          var dot = e.target.closest('.bls-dot');
+          if (!dot) return;
+          self.goToPage(parseInt(dot.getAttribute('data-page'), 10));
+        });
+      }
+
+
+      this.track.addEventListener('transitionend', function () { self.handleTransitionEnd(); });
+
+
+      if (this.pauseOnHover && this.autoplay) {
+        this.sliderEl.addEventListener('mouseenter', function () { self.stopAutoplay(); });
+        this.sliderEl.addEventListener('mouseleave', function () { self.startAutoplay(); });
+      }
+
+
+      var startX = 0;
+      var isSwiping = false;
+
+
+      this.viewport.addEventListener('touchstart', function (e) {
+        startX = e.touches[0].clientX;
+        isSwiping = true;
+        self.stopAutoplay();
+        self.track.style.transition = 'none';
+      }, { passive: true });
+
+
+      this.viewport.addEventListener('touchmove', function (e) {
+        if (!isSwiping) return;
+        var currentX = e.touches[0].clientX;
+        var delta = currentX - startX;
+        var baseOffset = -(self.currentIndex * self.slideWidth);
+        self.track.style.transform = 'translateX(' + (baseOffset + delta) + 'px)';
+      }, { passive: true });
+
+
+      this.viewport.addEventListener('touchend', function (e) {
+        if (!isSwiping) return;
+        isSwiping = false;
+        var endX = e.changedTouches[0].clientX;
+        var delta = endX - startX;
+        var threshold = self.slideWidth * 0.15;
+
+
+        if (delta > threshold) self.prev();
+        else if (delta < -threshold) self.next();
+        else self.goTo(self.currentIndex, true);
+
+
+        if (self.autoplay) self.startAutoplay();
+      });
+
+
+      var resizeTimeout;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(function () { self.setup(); }, 200);
+      });
+    };
+
+
+    function init() {
+      var el = document.getElementById('bls-{{ uid }}');
+      if (el && !el.dataset.blsInitialized) {
+        el.dataset.blsInitialized = 'true';
+        new BrandLogoSlider(el);
+      }
+    }
+
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+
+
+    document.addEventListener('shopify:section:load', function (e) {
+      if (e.target.querySelector('#bls-{{ uid }}')) init();
+    });
+  })();
+</script>
+
+
+{% schema %}
+{
+  "name": "Brand Logo Slider",
+  "tag": "section",
+  "class": "section-brand-logo-slider",
+  "settings": [
+    { "type": "header", "content": "Heading" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Our Trusted Brands" },
+    { "type": "textarea", "id": "sub_heading", "label": "Sub heading", "default": "Partnering with industry leaders worldwide" },
+    { "type": "select", "id": "heading_alignment", "label": "Heading alignment", "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ], "default": "center" },
+    { "type": "color", "id": "heading_color", "label": "Heading color", "default": "#1a1a1a" },
+    { "type": "range", "id": "heading_font_size", "label": "Heading font size", "min": 16, "max": 60, "step": 1, "unit": "px", "default": 32 },
+    { "type": "select", "id": "heading_font_weight", "label": "Heading font weight", "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semibold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extra bold" }
+      ], "default": "700" },
+    { "type": "color", "id": "sub_heading_color", "label": "Sub heading color", "default": "#6b6b6b" },
+    { "type": "range", "id": "sub_heading_size", "label": "Sub heading size", "min": 10, "max": 30, "step": 1, "unit": "px", "default": 16 },
+
+
+    { "type": "header", "content": "Layout" },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#ffffff" },
+    { "type": "range", "id": "section_max_width", "label": "Section max width", "min": 1000, "max": 1920, "step": 10, "unit": "px", "default": 1400 },
+    { "type": "range", "id": "container_width", "label": "Container width", "min": 50, "max": 100, "step": 1, "unit": "%", "default": 100 },
+    { "type": "range", "id": "content_width", "label": "Content width", "min": 50, "max": 100, "step": 1, "unit": "%", "default": 100 },
+    { "type": "range", "id": "top_padding", "label": "Top padding", "min": 0, "max": 150, "step": 2, "unit": "px", "default": 60 },
+    { "type": "range", "id": "bottom_padding", "label": "Bottom padding", "min": 0, "max": 150, "step": 2, "unit": "px", "default": 60 },
+    { "type": "range", "id": "top_margin", "label": "Top margin", "min": 0, "max": 150, "step": 2, "unit": "px", "default": 0 },
+    { "type": "range", "id": "bottom_margin", "label": "Bottom margin", "min": 0, "max": 150, "step": 2, "unit": "px", "default": 0 },
+
+
+    { "type": "header", "content": "Layout mode" },
+    { "type": "checkbox", "id": "enable_slider", "label": "Enable slider", "default": true },
+    { "type": "checkbox", "id": "enable_grid", "label": "Enable grid", "default": false, "info": "If slider is enabled, slider takes priority." },
+    { "type": "range", "id": "desktop_columns", "label": "Desktop columns", "min": 4, "max": 8, "step": 1, "default": 6 },
+    { "type": "range", "id": "tablet_columns", "label": "Tablet columns", "min": 2, "max": 6, "step": 1, "default": 4 },
+    { "type": "range", "id": "mobile_columns", "label": "Mobile columns", "min": 1, "max": 4, "step": 1, "default": 2 },
+    { "type": "range", "id": "grid_gap", "label": "Grid gap", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 32 },
+    { "type": "range", "id": "row_gap", "label": "Row gap", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 32 },
+
+
+    { "type": "header", "content": "Slider behavior" },
+    { "type": "checkbox", "id": "enable_autoplay", "label": "Enable autoplay", "default": true },
+    { "type": "range", "id": "autoplay_speed", "label": "Autoplay speed", "min": 1000, "max": 8000, "step": 250, "unit": "ms", "default": 2500 },
+    { "type": "checkbox", "id": "pause_on_hover", "label": "Pause on hover", "default": true },
+    { "type": "checkbox", "id": "infinite_loop", "label": "Infinite loop", "default": true },
+    { "type": "range", "id": "slider_speed", "label": "Slider transition speed", "min": 200, "max": 2000, "step": 100, "unit": "ms", "default": 600 },
+    { "type": "checkbox", "id": "show_navigation", "label": "Show navigation arrows", "default": true },
+    { "type": "checkbox", "id": "show_pagination", "label": "Show pagination dots", "default": true },
+
+
+    { "type": "header", "content": "Logo styling" },
+    { "type": "range", "id": "logo_height", "label": "Logo height", "min": 20, "max": 150, "step": 2, "unit": "px", "default": 60 },
+    { "type": "range", "id": "logo_width", "label": "Logo max width", "min": 60, "max": 300, "step": 5, "unit": "px", "default": 160 },
+    { "type": "range", "id": "image_radius", "label": "Image corner radius", "min": 0, "max": 50, "step": 1, "unit": "px", "default": 0 },
+    { "type": "checkbox", "id": "image_border", "label": "Enable image border", "default": false },
+    { "type": "color", "id": "border_color", "label": "Border color", "default": "#e5e5e5" },
+    { "type": "range", "id": "border_width", "label": "Border width", "min": 0, "max": 10, "step": 1, "unit": "px", "default": 1 },
+    { "type": "range", "id": "logo_padding", "label": "Logo padding", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 16 },
+    { "type": "color", "id": "logo_background", "label": "Logo background", "default": "#ffffff" },
+    { "type": "checkbox", "id": "enable_grayscale", "label": "Enable grayscale effect", "default": false },
+    { "type": "range", "id": "opacity", "label": "Logo opacity", "min": 10, "max": 100, "step": 5, "unit": "%", "default": 100 },
+
+
+    { "type": "header", "content": "Hover effects" },
+    { "type": "checkbox", "id": "hover_zoom", "label": "Enable hover zoom", "default": true },
+    { "type": "range", "id": "hover_scale", "label": "Hover scale", "min": 100, "max": 130, "step": 1, "unit": "%", "default": 108 },
+    { "type": "checkbox", "id": "hover_shadow", "label": "Enable hover shadow", "default": true },
+    { "type": "checkbox", "id": "hover_border", "label": "Enable hover border", "default": false },
+    { "type": "checkbox", "id": "hover_background", "label": "Enable hover background change", "default": false },
+    { "type": "range", "id": "hover_rotate", "label": "Hover rotate", "min": -15, "max": 15, "step": 1, "unit": "deg", "default": 0 },
+    { "type": "checkbox", "id": "hover_lift", "label": "Enable hover lift", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Logo",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Logo image" },
+        { "type": "text", "id": "brand_name", "label": "Brand name", "default": "Brand Name" },
+        { "type": "url", "id": "brand_url", "label": "Brand URL" },
+        { "type": "checkbox", "id": "open_new_tab", "label": "Open link in new tab", "default": false },
+        { "type": "range", "id": "custom_width", "label": "Custom width override", "min": 0, "max": 300, "step": 5, "unit": "px", "default": 0, "info": "0 = use global logo width" },
+        { "type": "range", "id": "custom_height", "label": "Custom height override", "min": 0, "max": 150, "step": 2, "unit": "px", "default": 0, "info": "0 = use global logo height" },
+        { "type": "color", "id": "custom_background", "label": "Custom background override" },
+        { "type": "checkbox", "id": "enable_border", "label": "Enable border for this logo", "default": false }
+      ]
+    }
+  ],
+  "max_blocks": 50,
+  "presets": [
+    {
+      "name": "Brand Logo Slider",
+      "blocks": [
+        { "type": "logo" },
+        { "type": "logo" },
+        { "type": "logo" },
+        { "type": "logo" },
+        { "type": "logo" },
+        { "type": "logo" }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+
+

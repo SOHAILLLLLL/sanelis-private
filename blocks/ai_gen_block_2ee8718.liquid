@@ -1,0 +1,907 @@
+{% doc %}
+  Premium luxury "Image With Features" Shopify section
+  Uses Shopify default theme typography via font_face filter
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{%- assign heading_font      = block.settings.heading_font -%}
+{%- assign body_font         = block.settings.body_font -%}
+{%- assign heading_font_bold = heading_font | font_modify: 'weight', 'bolder' -%}
+{%- assign body_font_bold    = body_font    | font_modify: 'weight', 'bolder' -%}
+
+{% style %}
+  {{ heading_font      | font_face: font_display: 'swap' }}
+  {{ body_font         | font_face: font_display: 'swap' }}
+  {{ heading_font_bold | font_face: font_display: 'swap' }}
+  {{ body_font_bold    | font_face: font_display: 'swap' }}
+  .ai-luxury-features-{{ ai_gen_id }} {
+    display: block;
+    width: 100%;
+    background: {{ block.settings.background_color }};
+    padding: {{ block.settings.padding_top }}px 20px {{ block.settings.padding_bottom }}px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  {% if block.settings.enable_background_image and block.settings.background_image %}
+    .ai-luxury-features-{{ ai_gen_id }}::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('{{ block.settings.background_image | image_url: width: 2000 }}');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: {{ block.settings.background_image_opacity }};
+      z-index: 0;
+      {% if block.settings.enable_parallax %}
+        will-change: transform;
+      {% endif %}
+    }
+  {% endif %}
+
+  .ai-luxury-features-container-{{ ai_gen_id }} {
+    max-width: {{ block.settings.container_width }}px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: {{ block.settings.column_gap }}px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .ai-luxury-features-images-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: {{ block.settings.image_gap }}px;
+    position: relative;
+  }
+
+  .ai-luxury-features-image-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    overflow: hidden;
+    border-radius: {{ block.settings.border_radius }}px;
+    box-shadow: {{ block.settings.shadow_intensity }}px {{ block.settings.shadow_intensity | times: 2 }}px {{ block.settings.shadow_intensity | times: 3 }}px rgba(0, 0, 0, 0.08);
+    background: #f8f5ef;
+  }
+
+  .ai-luxury-features-image-wrapper-{{ ai_gen_id }}:first-child {
+    transform: translateY({{ block.settings.image_offset }}px);
+  }
+
+  .ai-luxury-features-image-wrapper-{{ ai_gen_id }}:last-child {
+    transform: translateY(-{{ block.settings.image_offset }}px);
+  }
+
+  .ai-luxury-features-image-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  {% if block.settings.enable_hover_zoom %}
+    .ai-luxury-features-image-wrapper-{{ ai_gen_id }}:hover .ai-luxury-features-image-{{ ai_gen_id }} {
+      transform: scale(1.05);
+    }
+  {% endif %}
+
+  {% if block.settings.enable_floating_animation %}
+    @keyframes ai-luxury-float-{{ ai_gen_id }} {
+      0%, 100% { transform: translateY({{ block.settings.image_offset }}px); }
+      50% { transform: translateY({{ block.settings.image_offset | plus: 15 }}px); }
+    }
+    @keyframes ai-luxury-float-reverse-{{ ai_gen_id }} {
+      0%, 100% { transform: translateY(-{{ block.settings.image_offset }}px); }
+      50% { transform: translateY(-{{ block.settings.image_offset | plus: 15 }}px); }
+    }
+    .ai-luxury-features-image-wrapper-{{ ai_gen_id }}:first-child {
+      animation: ai-luxury-float-{{ ai_gen_id }} 4s ease-in-out infinite;
+    }
+    .ai-luxury-features-image-wrapper-{{ ai_gen_id }}:last-child {
+      animation: ai-luxury-float-reverse-{{ ai_gen_id }} 4s ease-in-out infinite;
+      animation-delay: 0.5s;
+    }
+  {% endif %}
+
+  .ai-luxury-features-image-placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background: linear-gradient(135deg, #f8f5ef 0%, #efe8dd 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .ai-luxury-features-image-placeholder-{{ ai_gen_id }} svg {
+    width: 60%;
+    height: 60%;
+    opacity: 0.3;
+  }
+
+  .ai-luxury-features-content-{{ ai_gen_id }} {
+    padding: 0 {{ block.settings.content_padding }}px;
+    text-align: {{ block.settings.text_alignment }};
+  }
+
+  /* ─── HEADING: Shopify default heading font ─── */
+  .ai-luxury-features-heading-{{ ai_gen_id }} {
+    font-family: {{ block.settings.heading_font.family }}, {{ block.settings.heading_font.fallback_families }};
+    font-style: {{ block.settings.heading_font.style }};
+    font-weight: {{ block.settings.heading_font.weight }};
+    font-size: {{ block.settings.heading_size }}px;
+    color: {{ block.settings.heading_color }};
+    margin: 0 0 {{ block.settings.heading_spacing }}px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    max-width: {{ block.settings.max_text_width }}px;
+    {% if block.settings.text_alignment == 'center' %}
+      margin-left: auto;
+      margin-right: auto;
+    {% endif %}
+  }
+
+  /* ─── DESCRIPTION: Shopify default body font ─── */
+  .ai-luxury-features-description-{{ ai_gen_id }} {
+    font-family: {{ block.settings.body_font.family }}, {{ block.settings.body_font.fallback_families }};
+    font-style: {{ block.settings.body_font.style }};
+    font-weight: {{ block.settings.body_font.weight }};
+    font-size: {{ block.settings.description_size }}px;
+    line-height: 1.7;
+    color: {{ block.settings.text_color }};
+    margin: 0 0 {{ block.settings.description_spacing }}px;
+    max-width: {{ block.settings.max_text_width }}px;
+    {% if block.settings.text_alignment == 'center' %}
+      margin-left: auto;
+      margin-right: auto;
+    {% endif %}
+  }
+
+  .ai-luxury-features-list-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: {{ block.settings.feature_spacing }}px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-width: {{ block.settings.max_text_width }}px;
+    {% if block.settings.text_alignment == 'center' %}
+      margin-left: auto;
+      margin-right: auto;
+    {% endif %}
+  }
+
+  .ai-luxury-features-item-{{ ai_gen_id }} {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    text-align: left;
+  }
+
+  .ai-luxury-features-icon-{{ ai_gen_id }} {
+    width: {{ block.settings.icon_size }}px;
+    height: {{ block.settings.icon_size }}px;
+    border-radius: 50%;
+    background: {{ block.settings.icon_background }};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    {% if block.settings.icon_shadow %}
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    {% endif %}
+  }
+
+  .ai-luxury-features-icon-{{ ai_gen_id }} svg {
+    width: 14px;
+    height: 14px;
+    stroke: {{ block.settings.icon_color }};
+    fill: none;
+  }
+
+  /* ─── FEATURE TEXT: Shopify default body font ─── */
+  .ai-luxury-features-text-{{ ai_gen_id }} {
+    font-family: {{ block.settings.body_font.family }}, {{ block.settings.body_font.fallback_families }};
+    font-style: {{ block.settings.body_font.style }};
+    font-weight: {{ block.settings.body_font.weight }};
+    font-size: {{ block.settings.feature_text_size }}px;
+    line-height: 1.5;
+    color: {{ block.settings.text_color }};
+    flex: 1;
+  }
+
+  /* ─── RESPONSIVE: Tablet ─── */
+  @media screen and (max-width: 989px) {
+    .ai-luxury-features-container-{{ ai_gen_id }} {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .ai-luxury-features-images-{{ ai_gen_id }} {
+      gap: {{ block.settings.image_gap | times: 0.7 }}px;
+    }
+    .ai-luxury-features-image-wrapper-{{ ai_gen_id }}:first-child {
+      transform: translateY({{ block.settings.image_offset | times: 0.5 }}px);
+    }
+    .ai-luxury-features-image-wrapper-{{ ai_gen_id }}:last-child {
+      transform: translateY(-{{ block.settings.image_offset | times: 0.5 }}px);
+    }
+    .ai-luxury-features-content-{{ ai_gen_id }} {
+      padding: 0;
+    }
+    .ai-luxury-features-heading-{{ ai_gen_id }} {
+      font-size: {{ block.settings.heading_size | times: 0.8 }}px;
+    }
+    .ai-luxury-features-description-{{ ai_gen_id }} {
+      font-size: {{ block.settings.description_size | times: 0.9 }}px;
+    }
+  }
+
+  /* ─── RESPONSIVE: Mobile ─── */
+  @media screen and (max-width: 749px) {
+    .ai-luxury-features-{{ ai_gen_id }} {
+      padding: {{ block.settings.padding_top | times: 0.6 }}px 16px {{ block.settings.padding_bottom | times: 0.6 }}px;
+    }
+    .ai-luxury-features-list-{{ ai_gen_id }} {
+      grid-template-columns: 1fr;
+      gap: {{ block.settings.feature_spacing | times: 0.8 }}px;
+    }
+    .ai-luxury-features-heading-{{ ai_gen_id }} {
+      font-size: {{ block.settings.heading_size | times: 0.7 }}px;
+      margin-bottom: {{ block.settings.heading_spacing | times: 0.8 }}px;
+    }
+    .ai-luxury-features-description-{{ ai_gen_id }} {
+      margin-bottom: {{ block.settings.description_spacing | times: 0.8 }}px;
+    }
+  }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  {% if block.settings.enable_animations %}
+    @keyframes ai-luxury-fade-up-{{ ai_gen_id }} {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .ai-luxury-features-{{ ai_gen_id }}.ai-animated-{{ ai_gen_id }} .ai-luxury-features-image-wrapper-{{ ai_gen_id }} {
+      animation: ai-luxury-fade-up-{{ ai_gen_id }} 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      opacity: 0;
+    }
+    .ai-luxury-features-{{ ai_gen_id }}.ai-animated-{{ ai_gen_id }} .ai-luxury-features-image-wrapper-{{ ai_gen_id }}:first-child { animation-delay: 0.1s; }
+    .ai-luxury-features-{{ ai_gen_id }}.ai-animated-{{ ai_gen_id }} .ai-luxury-features-image-wrapper-{{ ai_gen_id }}:last-child  { animation-delay: 0.2s; }
+
+    .ai-luxury-features-{{ ai_gen_id }}.ai-animated-{{ ai_gen_id }} .ai-luxury-features-heading-{{ ai_gen_id }} {
+      animation: ai-luxury-fade-up-{{ ai_gen_id }} 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+      opacity: 0;
+    }
+    .ai-luxury-features-{{ ai_gen_id }}.ai-animated-{{ ai_gen_id }} .ai-luxury-features-description-{{ ai_gen_id }} {
+      animation: ai-luxury-fade-up-{{ ai_gen_id }} 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.4s forwards;
+      opacity: 0;
+    }
+
+    .ai-luxury-features-{{ ai_gen_id }}.ai-animated-{{ ai_gen_id }} .ai-luxury-features-item-{{ ai_gen_id }} {
+      animation: ai-luxury-fade-up-{{ ai_gen_id }} 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      opacity: 0;
+    }
+    .ai-luxury-features-{{ ai_gen_id }}.ai-animated-{{ ai_gen_id }} .ai-luxury-features-item-{{ ai_gen_id }}:nth-child(1) { animation-delay: 0.50s; }
+    .ai-luxury-features-{{ ai_gen_id }}.ai-animated-{{ ai_gen_id }} .ai-luxury-features-item-{{ ai_gen_id }}:nth-child(2) { animation-delay: 0.55s; }
+    .ai-luxury-features-{{ ai_gen_id }}.ai-animated-{{ ai_gen_id }} .ai-luxury-features-item-{{ ai_gen_id }}:nth-child(3) { animation-delay: 0.60s; }
+    .ai-luxury-features-{{ ai_gen_id }}.ai-animated-{{ ai_gen_id }} .ai-luxury-features-item-{{ ai_gen_id }}:nth-child(4) { animation-delay: 0.65s; }
+    .ai-luxury-features-{{ ai_gen_id }}.ai-animated-{{ ai_gen_id }} .ai-luxury-features-item-{{ ai_gen_id }}:nth-child(5) { animation-delay: 0.70s; }
+    .ai-luxury-features-{{ ai_gen_id }}.ai-animated-{{ ai_gen_id }} .ai-luxury-features-item-{{ ai_gen_id }}:nth-child(6) { animation-delay: 0.75s; }
+  {% endif %}
+{% endstyle %}
+
+<luxury-features-{{ ai_gen_id }} class="ai-luxury-features-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-luxury-features-container-{{ ai_gen_id }}">
+
+    {%- comment -%} ── LEFT: Images ── {%- endcomment -%}
+    <div class="ai-luxury-features-images-{{ ai_gen_id }}">
+      <div class="ai-luxury-features-image-wrapper-{{ ai_gen_id }}">
+        {% if block.settings.image_1 %}
+          <img
+            src="{{ block.settings.image_1 | image_url: width: 800 }}"
+            srcset="
+              {{ block.settings.image_1 | image_url: width: 400 }} 400w,
+              {{ block.settings.image_1 | image_url: width: 600 }} 600w,
+              {{ block.settings.image_1 | image_url: width: 800 }} 800w
+            "
+            sizes="(max-width: 749px) 100vw, (max-width: 989px) 50vw, 25vw"
+            alt="{{ block.settings.image_1.alt | escape }}"
+            class="ai-luxury-features-image-{{ ai_gen_id }}"
+            loading="lazy"
+            width="{{ block.settings.image_1.width }}"
+            height="{{ block.settings.image_1.height }}"
+          >
+        {% else %}
+          <div class="ai-luxury-features-image-placeholder-{{ ai_gen_id }}">
+            {{ 'product-1' | placeholder_svg_tag }}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="ai-luxury-features-image-wrapper-{{ ai_gen_id }}">
+        {% if block.settings.image_2 %}
+          <img
+            src="{{ block.settings.image_2 | image_url: width: 800 }}"
+            srcset="
+              {{ block.settings.image_2 | image_url: width: 400 }} 400w,
+              {{ block.settings.image_2 | image_url: width: 600 }} 600w,
+              {{ block.settings.image_2 | image_url: width: 800 }} 800w
+            "
+            sizes="(max-width: 749px) 100vw, (max-width: 989px) 50vw, 25vw"
+            alt="{{ block.settings.image_2.alt | escape }}"
+            class="ai-luxury-features-image-{{ ai_gen_id }}"
+            loading="lazy"
+            width="{{ block.settings.image_2.width }}"
+            height="{{ block.settings.image_2.height }}"
+          >
+        {% else %}
+          <div class="ai-luxury-features-image-placeholder-{{ ai_gen_id }}">
+            {{ 'product-2' | placeholder_svg_tag }}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    {%- comment -%} ── RIGHT: Content ── {%- endcomment -%}
+    <div class="ai-luxury-features-content-{{ ai_gen_id }}">
+      {% if block.settings.heading != blank %}
+        <h2 class="ai-luxury-features-heading-{{ ai_gen_id }}">
+          {{ block.settings.heading }}
+        </h2>
+      {% endif %}
+
+      {% if block.settings.description != blank %}
+        <div class="ai-luxury-features-description-{{ ai_gen_id }}">
+          {{ block.settings.description }}
+        </div>
+      {% endif %}
+
+      <ul class="ai-luxury-features-list-{{ ai_gen_id }}">
+        {% if block.settings.feature_1_enabled and block.settings.feature_1_text != blank %}
+          <li class="ai-luxury-features-item-{{ ai_gen_id }}">
+            <div class="ai-luxury-features-icon-{{ ai_gen_id }}" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <span class="ai-luxury-features-text-{{ ai_gen_id }}">{{ block.settings.feature_1_text }}</span>
+          </li>
+        {% endif %}
+
+        {% if block.settings.feature_2_enabled and block.settings.feature_2_text != blank %}
+          <li class="ai-luxury-features-item-{{ ai_gen_id }}">
+            <div class="ai-luxury-features-icon-{{ ai_gen_id }}" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <span class="ai-luxury-features-text-{{ ai_gen_id }}">{{ block.settings.feature_2_text }}</span>
+          </li>
+        {% endif %}
+
+        {% if block.settings.feature_3_enabled and block.settings.feature_3_text != blank %}
+          <li class="ai-luxury-features-item-{{ ai_gen_id }}">
+            <div class="ai-luxury-features-icon-{{ ai_gen_id }}" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <span class="ai-luxury-features-text-{{ ai_gen_id }}">{{ block.settings.feature_3_text }}</span>
+          </li>
+        {% endif %}
+
+        {% if block.settings.feature_4_enabled and block.settings.feature_4_text != blank %}
+          <li class="ai-luxury-features-item-{{ ai_gen_id }}">
+            <div class="ai-luxury-features-icon-{{ ai_gen_id }}" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <span class="ai-luxury-features-text-{{ ai_gen_id }}">{{ block.settings.feature_4_text }}</span>
+          </li>
+        {% endif %}
+
+        {% if block.settings.feature_5_enabled and block.settings.feature_5_text != blank %}
+          <li class="ai-luxury-features-item-{{ ai_gen_id }}">
+            <div class="ai-luxury-features-icon-{{ ai_gen_id }}" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <span class="ai-luxury-features-text-{{ ai_gen_id }}">{{ block.settings.feature_5_text }}</span>
+          </li>
+        {% endif %}
+
+        {% if block.settings.feature_6_enabled and block.settings.feature_6_text != blank %}
+          <li class="ai-luxury-features-item-{{ ai_gen_id }}">
+            <div class="ai-luxury-features-icon-{{ ai_gen_id }}" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <span class="ai-luxury-features-text-{{ ai_gen_id }}">{{ block.settings.feature_6_text }}</span>
+          </li>
+        {% endif %}
+      </ul>
+    </div>
+
+  </div>
+</luxury-features-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class LuxuryFeatures{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+        this.animationEnabled = {{ block.settings.enable_animations | json }};
+        this.parallaxEnabled  = {{ block.settings.enable_parallax | json }};
+      }
+
+      connectedCallback() {
+        if (this.animationEnabled) this.setupScrollAnimation();
+        if (this.parallaxEnabled)  this.setupParallax();
+      }
+
+      setupScrollAnimation() {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('ai-animated-{{ ai_gen_id }}');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
+        observer.observe(this);
+      }
+
+      setupParallax() {
+        let ticking = false;
+        const updateParallax = () => {
+          const scrolled    = window.pageYOffset;
+          const rect        = this.getBoundingClientRect();
+          const elementTop  = rect.top + scrolled;
+          const windowHeight = window.innerHeight;
+          if (scrolled + windowHeight > elementTop && scrolled < elementTop + rect.height) {
+            const yPos = (scrolled - elementTop) * 0.3;
+            this.style.setProperty('--parallax-y', yPos + 'px');
+          }
+          ticking = false;
+        };
+        window.addEventListener('scroll', () => {
+          if (!ticking) { window.requestAnimationFrame(updateParallax); ticking = true; }
+        }, { passive: true });
+      }
+    }
+
+    customElements.define('luxury-features-{{ ai_gen_id }}', LuxuryFeatures{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Image with features",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "label": "Container width",
+      "min": 1000,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "label": "Column gap",
+      "min": 40,
+      "max": 120,
+      "step": 10,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 150,
+      "step": 10,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 150,
+      "step": 10,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#F8F5EF"
+    },
+    {
+      "type": "header",
+      "content": "Background image"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_background_image",
+      "label": "Enable background image",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+    },
+    {
+      "type": "range",
+      "id": "background_image_opacity",
+      "label": "Background image opacity",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.3
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_parallax",
+      "label": "Enable parallax effect",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image 2"
+    },
+    {
+      "type": "range",
+      "id": "image_gap",
+      "label": "Image gap",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "image_offset",
+      "label": "Vertical offset",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "shadow_intensity",
+      "label": "Shadow intensity",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_hover_zoom",
+      "label": "Enable hover zoom",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_floating_animation",
+      "label": "Enable floating animation",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<p>Dryfruit Punch – Anjeer</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>A luxurious blend of premium dry fruits, handcrafted with traditional methods and the finest natural ingredients for an authentic gourmet experience.</p>"
+    },
+    {
+      "type": "range",
+      "id": "content_padding",
+      "label": "Content padding",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        { "value": "left",   "label": "Left"   },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "max_text_width",
+      "label": "Max text width",
+      "min": 400,
+      "max": 800,
+      "step": 20,
+      "unit": "px",
+      "default": 600
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "Heading font",
+      "default": "helvetica_n4"
+    },
+    {
+      "type": "font_picker",
+      "id": "body_font",
+      "label": "Body / feature font",
+      "default": "helvetica_n4"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 24,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 42
+    },
+    {
+      "type": "range",
+      "id": "heading_spacing",
+      "label": "Heading bottom spacing",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "label": "Description size",
+      "min": 14,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "description_spacing",
+      "label": "Description bottom spacing",
+      "min": 20,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "default": 35
+    },
+    {
+      "type": "range",
+      "id": "feature_text_size",
+      "label": "Feature text size",
+      "min": 13,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#2C2C2C"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Body / feature text color",
+      "default": "#666666"
+    },
+    {
+      "type": "header",
+      "content": "Feature icons"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Icon size",
+      "min": 20,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "color",
+      "id": "icon_background",
+      "label": "Icon background",
+      "default": "#8B9D7C"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "checkbox",
+      "id": "icon_shadow",
+      "label": "Icon shadow",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "feature_spacing",
+      "label": "Feature item spacing",
+      "min": 10,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "header",
+      "content": "Feature 1"
+    },
+    {
+      "type": "checkbox",
+      "id": "feature_1_enabled",
+      "label": "Enable",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "feature_1_text",
+      "label": "Text",
+      "default": "Naturally sweet with juicy Anjeer and Dates"
+    },
+    {
+      "type": "header",
+      "content": "Feature 2"
+    },
+    {
+      "type": "checkbox",
+      "id": "feature_2_enabled",
+      "label": "Enable",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "feature_2_text",
+      "label": "Text",
+      "default": "No added sugar or chemicals"
+    },
+    {
+      "type": "header",
+      "content": "Feature 3"
+    },
+    {
+      "type": "checkbox",
+      "id": "feature_3_enabled",
+      "label": "Enable",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "feature_3_text",
+      "label": "Text",
+      "default": "Made with A2 Gir Cow Ghee"
+    },
+    {
+      "type": "header",
+      "content": "Feature 4"
+    },
+    {
+      "type": "checkbox",
+      "id": "feature_4_enabled",
+      "label": "Enable",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "feature_4_text",
+      "label": "Text",
+      "default": "Ideal for fasting, gifting & festivals"
+    },
+    {
+      "type": "header",
+      "content": "Feature 5"
+    },
+    {
+      "type": "checkbox",
+      "id": "feature_5_enabled",
+      "label": "Enable",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "feature_5_text",
+      "label": "Text",
+      "default": "Packed with dry fruits & natural fiber"
+    },
+    {
+      "type": "header",
+      "content": "Feature 6"
+    },
+    {
+      "type": "checkbox",
+      "id": "feature_6_enabled",
+      "label": "Enable",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "feature_6_text",
+      "label": "Text",
+      "default": "Traditional handcrafted preparation"
+    },
+    {
+      "type": "header",
+      "content": "Animation"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_animations",
+      "label": "Enable scroll animations",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image with features"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,926 @@
+<section
+  id="ba-{{ section.id }}"
+  class="ba-section"
+  style="
+    background: {{ section.settings.bg_color }};
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    margin-top: {{ section.settings.margin_top }}px;
+    margin-bottom: {{ section.settings.margin_bottom }}px;
+  "
+>
+  <div class="ba-container" style="max-width: {{ section.settings.section_width }}px;">
+
+    {% if section.settings.heading != blank %}
+      <h2 class="ba-heading" style="color: {{ section.settings.heading_color }};">
+        {{ section.settings.heading }}
+      </h2>
+    {% endif %}
+
+    {% if section.settings.subheading != blank %}
+      <div class="ba-subheading" style="color: {{ section.settings.text_color }};">
+        {{ section.settings.subheading }}
+      </div>
+    {% endif %}
+
+    {% if section.blocks.size > 0 %}
+      <div
+        class="ba-slider"
+        style="
+          --ba-card-width: {{ section.settings.card_width }}px;
+          --ba-gap: {{ section.settings.card_gap }}px;
+          --ba-speed: {{ section.settings.scroll_speed }}s;
+        "
+      >
+        <div class="ba-track">
+
+          <div class="ba-set">
+            {% for block in section.blocks %}
+              <div
+                class="ba-card"
+                {{ block.shopify_attributes }}
+                style="
+                  background: {{ section.settings.card_bg }};
+                  border-color: {{ section.settings.card_border }};
+                  border-radius: {{ section.settings.card_radius }}px;
+                  padding: {{ section.settings.card_padding }}px;
+                "
+              >
+                {% if block.settings.title != blank %}
+                  <div
+                    class="ba-title"
+                    style="
+                      background: {{ section.settings.title_bg }};
+                      color: {{ section.settings.title_color }};
+                      border-radius: {{ section.settings.title_radius }}px;
+                      font-size: {{ section.settings.title_size }}px;
+                    "
+                  >
+                    {{ block.settings.title }}
+                  </div>
+                {% endif %}
+
+                <div
+                  class="ba-images"
+                  style="
+                    height: {{ section.settings.image_height }}px;
+                    border-radius: {{ section.settings.image_radius }}px;
+                  "
+                >
+                  <div class="ba-image-box">
+                    {% if block.settings.before_image != blank %}
+                      {{
+                        block.settings.before_image
+                        | image_url: width: 1000
+                        | image_tag: loading: 'lazy', class: 'ba-image'
+                      }}
+                    {% else %}
+                      <div class="ba-placeholder">Before Image</div>
+                    {% endif %}
+
+                    {% if block.settings.show_labels %}
+                      <span
+                        class="ba-label"
+                        style="
+                          background: {{ block.settings.label_bg }};
+                          color: {{ block.settings.label_color }};
+                        "
+                      >
+                        {{ block.settings.before_text }}
+                      </span>
+                    {% endif %}
+                  </div>
+
+                  <div class="ba-image-box">
+                    {% if block.settings.after_image != blank %}
+                      {{
+                        block.settings.after_image
+                        | image_url: width: 1000
+                        | image_tag: loading: 'lazy', class: 'ba-image'
+                      }}
+                    {% else %}
+                      <div class="ba-placeholder">After Image</div>
+                    {% endif %}
+
+                    {% if block.settings.show_labels %}
+                      <span
+                        class="ba-label"
+                        style="
+                          background: {{ block.settings.label_bg }};
+                          color: {{ block.settings.label_color }};
+                        "
+                      >
+                        {{ block.settings.after_text }}
+                      </span>
+                    {% endif %}
+                  </div>
+
+                  {% if block.settings.show_arrow %}
+                    <span
+                      class="ba-arrow"
+                      style="
+                        background: {{ block.settings.arrow_bg }};
+                        color: {{ block.settings.arrow_color }};
+                        width: {{ block.settings.arrow_size }}px;
+                        height: {{ block.settings.arrow_size }}px;
+                      "
+                      aria-hidden="true"
+                    >›</span>
+                  {% endif %}
+                </div>
+
+                {% if block.settings.description != blank %}
+                  <div class="ba-description" style="color: {{ section.settings.text_color }};">
+                    {{ block.settings.description }}
+                  </div>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+
+          <div class="ba-set" aria-hidden="true">
+            {% for block in section.blocks %}
+              <div
+                class="ba-card"
+                style="
+                  background: {{ section.settings.card_bg }};
+                  border-color: {{ section.settings.card_border }};
+                  border-radius: {{ section.settings.card_radius }}px;
+                  padding: {{ section.settings.card_padding }}px;
+                "
+              >
+                {% if block.settings.title != blank %}
+                  <div
+                    class="ba-title"
+                    style="
+                      background: {{ section.settings.title_bg }};
+                      color: {{ section.settings.title_color }};
+                      border-radius: {{ section.settings.title_radius }}px;
+                      font-size: {{ section.settings.title_size }}px;
+                    "
+                  >
+                    {{ block.settings.title }}
+                  </div>
+                {% endif %}
+
+                <div
+                  class="ba-images"
+                  style="
+                    height: {{ section.settings.image_height }}px;
+                    border-radius: {{ section.settings.image_radius }}px;
+                  "
+                >
+                  <div class="ba-image-box">
+                    {% if block.settings.before_image != blank %}
+                      {{
+                        block.settings.before_image
+                        | image_url: width: 1000
+                        | image_tag: loading: 'lazy', class: 'ba-image'
+                      }}
+                    {% else %}
+                      <div class="ba-placeholder">Before Image</div>
+                    {% endif %}
+
+                    {% if block.settings.show_labels %}
+                      <span
+                        class="ba-label"
+                        style="
+                          background: {{ block.settings.label_bg }};
+                          color: {{ block.settings.label_color }};
+                        "
+                      >
+                        {{ block.settings.before_text }}
+                      </span>
+                    {% endif %}
+                  </div>
+
+                  <div class="ba-image-box">
+                    {% if block.settings.after_image != blank %}
+                      {{
+                        block.settings.after_image
+                        | image_url: width: 1000
+                        | image_tag: loading: 'lazy', class: 'ba-image'
+                      }}
+                    {% else %}
+                      <div class="ba-placeholder">After Image</div>
+                    {% endif %}
+
+                    {% if block.settings.show_labels %}
+                      <span
+                        class="ba-label"
+                        style="
+                          background: {{ block.settings.label_bg }};
+                          color: {{ block.settings.label_color }};
+                        "
+                      >
+                        {{ block.settings.after_text }}
+                      </span>
+                    {% endif %}
+                  </div>
+
+                  {% if block.settings.show_arrow %}
+                    <span
+                      class="ba-arrow"
+                      style="
+                        background: {{ block.settings.arrow_bg }};
+                        color: {{ block.settings.arrow_color }};
+                        width: {{ block.settings.arrow_size }}px;
+                        height: {{ block.settings.arrow_size }}px;
+                      "
+                      aria-hidden="true"
+                    >›</span>
+                  {% endif %}
+                </div>
+
+                {% if block.settings.description != blank %}
+                  <div class="ba-description" style="color: {{ section.settings.text_color }};">
+                    {{ block.settings.description }}
+                  </div>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+
+        </div>
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<style>
+  #ba-{{ section.id }} {
+    width: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  #ba-{{ section.id }} *,
+  #ba-{{ section.id }} *::before,
+  #ba-{{ section.id }} *::after {
+    box-sizing: border-box;
+  }
+
+  #ba-{{ section.id }} .ba-container {
+    width: calc(100% - 30px);
+    margin: 0 auto;
+  }
+
+  #ba-{{ section.id }} .ba-heading {
+    margin: 0 0 8px;
+    text-align: center;
+    font-size: 36px;
+    line-height: 1.2;
+  }
+
+  #ba-{{ section.id }} .ba-subheading {
+    max-width: 700px;
+    margin: 0 auto 28px;
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  #ba-{{ section.id }} .ba-slider {
+    width: 100%;
+    overflow: hidden;
+    padding-top: 2px;
+    padding-bottom: 4px;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  #ba-{{ section.id }} .ba-slider.is-dragging {
+    cursor: grabbing;
+  }
+
+  #ba-{{ section.id }} .ba-track {
+    display: flex;
+    width: max-content;
+    gap: var(--ba-gap);
+    align-items: stretch;
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+    transition: none;
+  }
+
+  #ba-{{ section.id }} .ba-set {
+    display: flex;
+    flex: 0 0 auto;
+    gap: var(--ba-gap);
+  }
+
+  #ba-{{ section.id }} .ba-card {
+    width: var(--ba-card-width);
+    min-width: var(--ba-card-width);
+    flex: 0 0 var(--ba-card-width);
+    min-height: 0;
+    height: auto;
+    align-self: stretch;
+    overflow: hidden;
+    border: 1px solid;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #ba-{{ section.id }} .ba-slider:hover {
+    cursor: grab;
+  }
+
+  #ba-{{ section.id }} .ba-slider.is-dragging .ba-track {
+    pointer-events: none;
+  }
+
+  #ba-{{ section.id }} .ba-title {
+    width: 100%;
+    margin-bottom: 6px;
+    padding: 6px 8px;
+    text-align: center;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+
+  #ba-{{ section.id }} .ba-images {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  #ba-{{ section.id }} .ba-image-box {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  #ba-{{ section.id }} .ba-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #ba-{{ section.id }} .ba-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: #eeeeee;
+    color: #777777;
+    font-size: 13px;
+  }
+
+  #ba-{{ section.id }} .ba-label {
+    position: absolute;
+    left: 50%;
+    bottom: 7px;
+    z-index: 2;
+    transform: translateX(-50%);
+    padding: 4px 10px;
+    border-radius: 30px;
+    font-size: 12px;
+    line-height: 1;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  #ba-{{ section.id }} .ba-arrow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 4;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 20px;
+    line-height: 1;
+    font-weight: 700;
+  }
+
+  #ba-{{ section.id }} .ba-description {
+    margin-top: 8px;
+    padding-bottom: 2px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.4;
+    flex: 0 0 auto;
+  }
+
+  #ba-{{ section.id }} .ba-description p {
+    margin: 0;
+  }
+    to {
+      transform: translateX(calc(-50% - (var(--ba-gap) / 2)));
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    #ba-{{ section.id }} .ba-container {
+      width: calc(100% - 20px);
+    }
+
+    #ba-{{ section.id }} .ba-slider {
+      cursor: grab;
+      touch-action: pan-y;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #ba-{{ section.id }} .ba-card {
+      scroll-snap-align: start;
+    }
+
+    #ba-{{ section.id }} .ba-heading {
+      font-size: 28px;
+    }
+
+    #ba-{{ section.id }} .ba-subheading {
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    #ba-{{ section.id }} .ba-card {
+      width: min(var(--ba-card-width), calc(100vw - 20px));
+      min-width: min(var(--ba-card-width), calc(100vw - 20px));
+      flex-basis: min(var(--ba-card-width), calc(100vw - 20px));
+    }
+
+    #ba-{{ section.id }} .ba-title {
+      font-size: 18px !important;
+    }
+
+    #ba-{{ section.id }} .ba-description {
+      font-size: 13px;
+    }
+  }
+</style>
+
+
+<script>
+(function() {
+  var slider = document.querySelector('#ba-{{ section.id }} .ba-slider');
+  var track = document.querySelector('#ba-{{ section.id }} .ba-track');
+
+  if (!slider || !track) return;
+
+  var isDragging = false;
+  var isHovering = false;
+  var startX = 0;
+  var startTranslate = 0;
+  var currentTranslate = 0;
+  var setWidth = 0;
+  var lastTime = 0;
+
+  /* Slow automatic scrolling */
+  var autoDuration = {{ section.settings.scroll_speed | default: 40 }};
+  var autoSpeed = 0;
+
+  function getSetWidth() {
+    var firstSet = track.querySelector('.ba-set');
+
+    if (!firstSet) return 0;
+
+    return firstSet.getBoundingClientRect().width +
+      (parseFloat('{{ section.settings.card_gap }}') || 0);
+  }
+
+  function updateSpeed() {
+    setWidth = getSetWidth();
+
+    if (setWidth > 0) {
+      /*
+       * One complete set takes the configured number of seconds.
+       * This keeps the auto-scroll slow and consistent.
+       */
+      autoSpeed = setWidth / (autoDuration * 1000);
+    }
+  }
+
+  function normalize(value) {
+    if (!setWidth) {
+      updateSpeed();
+    }
+
+    if (!setWidth) return value;
+
+    while (value <= -setWidth) {
+      value += setWidth;
+    }
+
+    while (value > 0) {
+      value -= setWidth;
+    }
+
+    return value;
+  }
+
+  function setPosition(value) {
+    currentTranslate = normalize(value);
+
+    track.style.transform =
+      'translate3d(' + currentTranslate + 'px, 0, 0)';
+  }
+
+  function getX(event) {
+    if (event.touches && event.touches.length) {
+      return event.touches[0].clientX;
+    }
+
+    if (event.changedTouches && event.changedTouches.length) {
+      return event.changedTouches[0].clientX;
+    }
+
+    return event.clientX;
+  }
+
+  function startDrag(event) {
+    if (event.type === 'mousedown' && event.button !== 0) return;
+
+    isDragging = true;
+    startX = getX(event);
+    startTranslate = currentTranslate;
+
+    slider.classList.add('is-dragging');
+
+    if (event.type === 'mousedown') {
+      event.preventDefault();
+    }
+  }
+
+  function moveDrag(event) {
+    if (!isDragging) return;
+
+    var distance = getX(event) - startX;
+
+    setPosition(startTranslate + distance);
+
+    if (event.type === 'touchmove') {
+      event.preventDefault();
+    }
+  }
+
+  function stopDrag() {
+    if (!isDragging) return;
+
+    isDragging = false;
+    slider.classList.remove('is-dragging');
+
+    /* Continue automatic scrolling after drag */
+    lastTime = performance.now();
+  }
+
+  function animate(timestamp) {
+    if (!lastTime) {
+      lastTime = timestamp;
+    }
+
+    var delta = Math.min(timestamp - lastTime, 50);
+    lastTime = timestamp;
+
+    /*
+     * Auto-scroll pauses while the user is dragging.
+     * It also pauses while hovering on desktop so mouse interaction
+     * feels controlled instead of fighting the cursor.
+     */
+    if (!isDragging && !isHovering) {
+      setPosition(currentTranslate - (autoSpeed * delta));
+    }
+
+    requestAnimationFrame(animate);
+  }
+
+  slider.addEventListener('mousedown', startDrag);
+  window.addEventListener('mousemove', moveDrag);
+  window.addEventListener('mouseup', stopDrag);
+
+  slider.addEventListener('touchstart', startDrag, {
+    passive: true
+  });
+
+  slider.addEventListener('touchmove', moveDrag, {
+    passive: false
+  });
+
+  slider.addEventListener('touchend', stopDrag, {
+    passive: true
+  });
+
+  slider.addEventListener('touchcancel', stopDrag, {
+    passive: true
+  });
+
+  slider.addEventListener('mouseenter', function() {
+    isHovering = true;
+  });
+
+  slider.addEventListener('mouseleave', function() {
+    isHovering = false;
+
+    if (isDragging) {
+      stopDrag();
+    }
+  });
+
+  slider.addEventListener('dragstart', function(event) {
+    event.preventDefault();
+  });
+
+  window.addEventListener('resize', function() {
+    updateSpeed();
+    setPosition(currentTranslate);
+  });
+
+  updateSpeed();
+  setPosition(0);
+
+  /* Start slow automatic scrolling */
+  requestAnimationFrame(animate);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Before After Results",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Real Results"
+    },
+    {
+      "type": "richtext",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "<p>See the difference before and after.</p>"
+    },
+    {
+      "type": "range",
+      "id": "section_width",
+      "label": "Section width",
+      "min": 600,
+      "max": 1800,
+      "step": 20,
+      "default": 1400
+    },
+    {
+      "type": "range",
+      "id": "card_width",
+      "label": "Card width",
+      "min": 180,
+      "max": 500,
+      "step": 5,
+      "default": 330
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "label": "Card gap",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "scroll_speed",
+      "label": "Auto scroll duration (seconds)",
+      "min": 10,
+      "max": 120,
+      "step": 5,
+      "default": 40,
+      "info": "Lower seconds = faster scrolling. Higher seconds = slower scrolling."
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "label": "Image height",
+      "min": 100,
+      "max": 500,
+      "step": 5,
+      "default": 260
+    },
+    {
+      "type": "range",
+      "id": "card_padding",
+      "label": "Card padding",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card radius",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "title_radius",
+      "label": "Title radius",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 7
+    },
+    {
+      "type": "range",
+      "id": "image_radius",
+      "label": "Image radius",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Title size",
+      "min": 14,
+      "max": 36,
+      "step": 1,
+      "default": 23
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Top margin",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Bottom margin",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#3A2A4F"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#5E5070"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Card background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "card_border",
+      "label": "Card border",
+      "default": "#D8CDE5"
+    },
+    {
+      "type": "color",
+      "id": "title_bg",
+      "label": "Title background",
+      "default": "#765596"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#FFFFFF"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Before After Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card title",
+          "default": "Pimple"
+        },
+        {
+          "type": "image_picker",
+          "id": "before_image",
+          "label": "Before image"
+        },
+        {
+          "type": "image_picker",
+          "id": "after_image",
+          "label": "After image"
+        },
+        {
+          "type": "text",
+          "id": "before_text",
+          "label": "Before text",
+          "default": "Before"
+        },
+        {
+          "type": "text",
+          "id": "after_text",
+          "label": "After text",
+          "default": "After"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description",
+          "default": "<p>Reduces acne, prevents new breakouts, clears skin.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_labels",
+          "label": "Show Before After labels",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_arrow",
+          "label": "Show arrow",
+          "default": true
+        },
+        {
+          "type": "color",
+          "id": "label_bg",
+          "label": "Label background",
+          "default": "#765596"
+        },
+        {
+          "type": "color",
+          "id": "label_color",
+          "label": "Label text color",
+          "default": "#FFFFFF"
+        },
+        {
+          "type": "color",
+          "id": "arrow_bg",
+          "label": "Arrow background",
+          "default": "#765596"
+        },
+        {
+          "type": "color",
+          "id": "arrow_color",
+          "label": "Arrow color",
+          "default": "#FFFFFF"
+        },
+        {
+          "type": "range",
+          "id": "arrow_size",
+          "label": "Arrow size",
+          "min": 20,
+          "max": 60,
+          "step": 2,
+          "default": 34
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Before After Results"
+    }
+  ]
+}
+{% endschema %}

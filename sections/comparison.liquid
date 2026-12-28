@@ -1,0 +1,1248 @@
+{% schema %}
+{
+  "name": "Product Effect",
+  "settings": [
+    {
+      "type": "text",
+      "id": "number",
+      "label": "Number",
+      "default": "15"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your skin looks brighter and feels softer"
+    },
+    {
+      "type": "image_picker",
+      "id": "before_image",
+      "label": "Light Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image",
+      "label": "Dark Image"
+    },
+    {
+      "type": "product",
+      "id": "handle_product",
+      "label": "Slider Product"
+    },
+    {
+      "type": "image_picker",
+      "id": "handle_image",
+      "label": "Slider Product Image",
+      "info": "Optional. If empty, selected product image will be used."
+    },
+    {
+      "type": "text",
+      "id": "left_label",
+      "label": "Left Label",
+      "default": "Day 1"
+    },
+    {
+      "type": "text",
+      "id": "right_label",
+      "label": "Right Label",
+      "default": "Day 30"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#FF3B91"
+    },
+    {
+      "type": "color",
+      "id": "header_background",
+      "label": "Header Background",
+      "default": "#FBF7F2"
+    },
+    {
+      "type": "range",
+      "id": "initial_position",
+      "label": "Initial Slider Position",
+      "min": 10,
+      "max": 90,
+      "step": 1,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "dark_opacity",
+      "label": "Dark Image Opacity",
+      "min": 0.1,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.6
+    }
+  ],
+
+  "presets": [
+    {
+      "name": "Interactive Product Effect"
+    }
+  ]
+}
+{% endschema %}
+
+
+{% liquid
+
+  assign slider_product_image = section.settings.handle_image
+
+  if slider_product_image == blank and section.settings.handle_product != blank
+    assign slider_product_image = section.settings.handle_product.featured_image
+  endif
+
+%}
+
+
+<section
+  id="InteractiveEffect-{{ section.id }}"
+  class="interactive-effect"
+  style="
+    --effect-accent: {{ section.settings.accent_color }};
+    --effect-header-bg: {{ section.settings.header_background }};
+    --dark-opacity: {{ section.settings.dark_opacity }};
+  "
+>
+
+  <div class="interactive-effect__container">
+
+
+    <!-- ==============================
+         HEADER
+    =============================== -->
+
+    <div class="interactive-effect__header">
+
+      <div class="interactive-effect__number">
+        {{ section.settings.number }}
+      </div>
+
+      <div class="interactive-effect__heading">
+        {{ section.settings.heading }}
+      </div>
+
+    </div>
+
+
+    <!-- ==============================
+         COMPARISON
+    =============================== -->
+
+    <div
+      class="interactive-effect__comparison"
+      data-comparison
+    >
+
+
+      <!-- ============================
+           LIGHT IMAGE
+      ============================= -->
+
+      <div class="comparison-layer comparison-layer--light">
+
+        {% if section.settings.before_image != blank %}
+
+          <img
+            src="{{ section.settings.before_image | image_url: width: 2400 }}"
+            srcset="
+              {{ section.settings.before_image | image_url: width: 800 }} 800w,
+              {{ section.settings.before_image | image_url: width: 1200 }} 1200w,
+              {{ section.settings.before_image | image_url: width: 1600 }} 1600w,
+              {{ section.settings.before_image | image_url: width: 2000 }} 2000w,
+              {{ section.settings.before_image | image_url: width: 2400 }} 2400w
+            "
+            sizes="100vw"
+            alt="{{ section.settings.left_label | escape }}"
+            loading="eager"
+          >
+
+        {% else %}
+
+          <div class="comparison-placeholder">
+            Add Light Image
+          </div>
+
+        {% endif %}
+
+      </div>
+
+
+      <!-- ============================
+           DARK IMAGE
+      ============================= -->
+
+      <div
+        class="comparison-layer comparison-layer--dark"
+        data-dark-layer
+      >
+
+        {% if section.settings.after_image != blank %}
+
+          <img
+            src="{{ section.settings.after_image | image_url: width: 2400 }}"
+            srcset="
+              {{ section.settings.after_image | image_url: width: 800 }} 800w,
+              {{ section.settings.after_image | image_url: width: 1200 }} 1200w,
+              {{ section.settings.after_image | image_url: width: 1600 }} 1600w,
+              {{ section.settings.after_image | image_url: width: 2000 }} 2000w,
+              {{ section.settings.after_image | image_url: width: 2400 }} 2400w
+            "
+            sizes="100vw"
+            alt="{{ section.settings.right_label | escape }}"
+            loading="eager"
+          >
+
+        {% else %}
+
+          <div class="comparison-placeholder">
+            Add Dark Image
+          </div>
+
+        {% endif %}
+
+      </div>
+
+
+      <!-- ============================
+           DRAG DIVIDER
+      ============================= -->
+
+      <div
+        class="comparison-divider"
+        data-divider
+        style="left: {{ section.settings.initial_position }}%;"
+      >
+
+        <div class="comparison-divider__line"></div>
+
+
+        <!-- ==========================
+             PRODUCT HANDLE
+        =========================== -->
+
+        <div
+          class="comparison-handle"
+          data-handle
+          tabindex="0"
+          role="slider"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="{{ section.settings.initial_position }}"
+          aria-label="Compare product effect"
+        >
+
+          {% if slider_product_image != blank %}
+
+            <img
+              src="{{ slider_product_image | image_url: width: 300 }}"
+              alt="{{ section.settings.handle_product.title | default: 'Product' | escape }}"
+              loading="eager"
+            >
+
+          {% else %}
+
+            <div class="comparison-handle__fallback">
+              ✦
+            </div>
+
+          {% endif %}
+
+        </div>
+
+      </div>
+
+
+      <!-- ============================
+           LABELS
+      ============================= -->
+
+      <div class="comparison-label comparison-label--left">
+        {{ section.settings.left_label }}
+      </div>
+
+      <div class="comparison-label comparison-label--right">
+        {{ section.settings.right_label }}
+      </div>
+
+
+      <!-- ============================
+           DRAG AREA
+      ============================= -->
+
+      <div
+        class="comparison-drag-area"
+        data-drag-area
+      ></div>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<style>
+
+/* =========================================================
+   MAIN SECTION
+========================================================= */
+
+#InteractiveEffect-{{ section.id }} {
+
+  width: 100%;
+
+  margin: 0;
+
+  padding: 20px 20px 50px;
+
+  background: #ffffff;
+
+  box-sizing: border-box;
+
+}
+
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+#InteractiveEffect-{{ section.id }}
+.interactive-effect__container {
+
+  width: 100%;
+
+  max-width: 1200px;
+
+  margin: 0 auto;
+
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+#InteractiveEffect-{{ section.id }}
+.interactive-effect__header {
+
+  width: 100%;
+
+  min-height: 105px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  padding: 15px 20px;
+
+  background: var(--effect-header-bg);
+
+  border-radius: 22px 22px 0 0;
+
+  box-sizing: border-box;
+
+}
+
+
+/* =========================================================
+   NUMBER
+========================================================= */
+
+#InteractiveEffect-{{ section.id }}
+.interactive-effect__number {
+
+  width: 64px;
+
+  height: 64px;
+
+  min-width: 64px;
+
+  border-radius: 50%;
+
+  border: 1px solid #dedede;
+
+  background: #ffffff;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  color: var(--effect-accent);
+
+  font-size: 31px;
+
+  font-weight: 700;
+
+  line-height: 1;
+
+}
+
+
+/* =========================================================
+   HEADING
+========================================================= */
+
+#InteractiveEffect-{{ section.id }}
+.interactive-effect__heading {
+
+  color: #111111;
+
+  font-size: 21px;
+
+  line-height: 1.35;
+
+  font-weight: 600;
+
+}
+
+
+/* =========================================================
+   COMPARISON AREA
+========================================================= */
+
+#InteractiveEffect-{{ section.id }}
+.interactive-effect__comparison {
+
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 16 / 9;
+
+  overflow: hidden;
+
+  background: #eeeeee;
+
+  user-select: none;
+
+  -webkit-user-select: none;
+
+  touch-action: none;
+
+}
+
+
+/* =========================================================
+   IMAGE LAYERS
+========================================================= */
+
+#InteractiveEffect-{{ section.id }}
+.comparison-layer {
+
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+
+  height: 100%;
+
+  overflow: hidden;
+
+}
+
+
+/* =========================================================
+   IMAGE
+========================================================= */
+
+#InteractiveEffect-{{ section.id }}
+.comparison-layer img {
+
+  display: block;
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  object-position: center center;
+
+  pointer-events: none;
+
+}
+
+
+/* =========================================================
+   LIGHT IMAGE
+========================================================= */
+
+#InteractiveEffect-{{ section.id }}
+.comparison-layer--light img {
+
+  opacity: 1;
+
+  filter: none;
+
+}
+
+
+/* =========================================================
+   DARK IMAGE
+========================================================= */
+
+#InteractiveEffect-{{ section.id }}
+.comparison-layer--dark {
+
+  clip-path:
+    inset(
+      0 0 0 {{ section.settings.initial_position }}%
+    );
+
+}
+
+
+/* =========================================================
+   DARK IMAGE EFFECT
+========================================================= */
+
+#InteractiveEffect-{{ section.id }}
+.comparison-layer--dark img {
+
+  opacity: var(--dark-opacity);
+
+  /*
+    Slightly darkens the image
+    while keeping skin realistic.
+  */
+
+  filter:
+    brightness(0.78)
+    saturate(0.92);
+
+  transition:
+    opacity 0.25s ease,
+    filter 0.25s ease;
+
+}
+
+
+/* =========================================================
+   PLACEHOLDER
+========================================================= */
+
+#InteractiveEffect-{{ section.id }}
+.comparison-placeholder {
+
+  width: 100%;
+
+  height: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  background: #eeeeee;
+
+  color: #777777;
+
+  font-size: 16px;
+
+}
+
+
+/* =========================================================
+   DIVIDER
+========================================================= */
+
+#InteractiveEffect-{{ section.id }}
+.comparison-divider {
+
+  position: absolute;
+
+  top: 0;
+
+  bottom: 0;
+
+  width: 0;
+
+  z-index: 20;
+
+  transform: translateX(-50%);
+
+  pointer-events: none;
+
+}
+
+
+/* =========================================================
+   DIVIDER LINE
+========================================================= */
+
+#InteractiveEffect-{{ section.id }}
+.comparison-divider__line {
+
+  position: absolute;
+
+  top: 0;
+
+  bottom: 0;
+
+  left: 0;
+
+  width: 2px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 0 5px rgba(0,0,0,0.28);
+
+}
+
+
+/* =========================================================
+   PRODUCT HANDLE
+========================================================= */
+
+#InteractiveEffect-{{ section.id }}
+.comparison-handle {
+
+  position: absolute;
+
+  left: 50%;
+
+  top: 50%;
+
+  width: 60px;
+
+  height: 60px;
+
+  transform:
+    translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  border: 3px solid var(--effect-accent);
+
+  box-shadow:
+    0 4px 16px rgba(0,0,0,0.22);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  overflow: hidden;
+
+  cursor: ew-resize;
+
+  pointer-events: auto;
+
+  box-sizing: border-box;
+
+  transition:
+    transform 0.15s ease;
+
+}
+
+
+/* =========================================================
+   PRODUCT IMAGE
+========================================================= */
+
+#InteractiveEffect-{{ section.id }}
+.comparison-handle img {
+
+  display: block;
+
+  width: 100%;
+
+  height: 100%;
+
+  padding: 4px;
+
+  object-fit: contain;
+
+  box-sizing: border-box;
+
+}
+
+
+/* =========================================================
+   HANDLE HOVER
+========================================================= */
+
+#InteractiveEffect-{{ section.id }}
+.comparison-handle:hover {
+
+  transform:
+    translate(-50%, -50%)
+    scale(1.08);
+
+}
+
+
+/* =========================================================
+   FALLBACK HANDLE
+========================================================= */
+
+#InteractiveEffect-{{ section.id }}
+.comparison-handle__fallback {
+
+  width: 100%;
+
+  height: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  color: var(--effect-accent);
+
+  font-size: 24px;
+
+}
+
+
+/* =========================================================
+   DRAG AREA
+========================================================= */
+
+#InteractiveEffect-{{ section.id }}
+.comparison-drag-area {
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 15;
+
+  cursor: ew-resize;
+
+}
+
+
+/* =========================================================
+   LABELS
+========================================================= */
+
+#InteractiveEffect-{{ section.id }}
+.comparison-label {
+
+  position: absolute;
+
+  bottom: 0;
+
+  z-index: 30;
+
+  height: 52px;
+
+  display: flex;
+
+  align-items: center;
+
+  padding: 0 20px;
+
+  color: #ffffff;
+
+  font-size: 17px;
+
+  font-weight: 700;
+
+  line-height: 1;
+
+  pointer-events: none;
+
+  box-sizing: border-box;
+
+  text-shadow:
+    0 1px 3px rgba(0,0,0,0.25);
+
+}
+
+
+/* LEFT */
+
+#InteractiveEffect-{{ section.id }}
+.comparison-label--left {
+
+  left: 0;
+
+  width: 50%;
+
+  justify-content: flex-start;
+
+}
+
+
+/* RIGHT */
+
+#InteractiveEffect-{{ section.id }}
+.comparison-label--right {
+
+  right: 0;
+
+  width: 50%;
+
+  justify-content: flex-end;
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 767px) {
+
+  #InteractiveEffect-{{ section.id }} {
+
+    padding:
+      10px
+      10px
+      35px;
+
+  }
+
+
+  #InteractiveEffect-{{ section.id }}
+  .interactive-effect__header {
+
+    min-height: 78px;
+
+    padding:
+      10px
+      14px;
+
+    gap: 11px;
+
+    border-radius:
+      15px
+      15px
+      0
+      0;
+
+  }
+
+
+  #InteractiveEffect-{{ section.id }}
+  .interactive-effect__number {
+
+    width: 48px;
+
+    height: 48px;
+
+    min-width: 48px;
+
+    font-size: 23px;
+
+  }
+
+
+  #InteractiveEffect-{{ section.id }}
+  .interactive-effect__heading {
+
+    font-size: 16px;
+
+    line-height: 1.3;
+
+  }
+
+
+  #InteractiveEffect-{{ section.id }}
+  .interactive-effect__comparison {
+
+    aspect-ratio: 4 / 5;
+
+  }
+
+
+  #InteractiveEffect-{{ section.id }}
+  .comparison-handle {
+
+    width: 50px;
+
+    height: 50px;
+
+    border-width: 2px;
+
+  }
+
+
+  #InteractiveEffect-{{ section.id }}
+  .comparison-divider__line {
+
+    width: 2px;
+
+  }
+
+
+  #InteractiveEffect-{{ section.id }}
+  .comparison-label {
+
+    height: 42px;
+
+    padding:
+      0
+      12px;
+
+    font-size: 14px;
+
+  }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 420px) {
+
+  #InteractiveEffect-{{ section.id }}
+  .interactive-effect__heading {
+
+    font-size: 14px;
+
+  }
+
+
+  #InteractiveEffect-{{ section.id }}
+  .comparison-handle {
+
+    width: 46px;
+
+    height: 46px;
+
+  }
+
+}
+
+</style>
+
+
+<script>
+
+(function () {
+
+  var section =
+    document.getElementById(
+      'InteractiveEffect-{{ section.id }}'
+    );
+
+  if (!section) return;
+
+
+  var comparison =
+    section.querySelector(
+      '[data-comparison]'
+    );
+
+
+  var darkLayer =
+    section.querySelector(
+      '[data-dark-layer]'
+    );
+
+
+  var divider =
+    section.querySelector(
+      '[data-divider]'
+    );
+
+
+  var handle =
+    section.querySelector(
+      '[data-handle]'
+    );
+
+
+  var dragArea =
+    section.querySelector(
+      '[data-drag-area]'
+    );
+
+
+  if (
+    !comparison ||
+    !darkLayer ||
+    !divider ||
+    !handle ||
+    !dragArea
+  ) {
+    return;
+  }
+
+
+  var dragging = false;
+
+
+  var currentPosition =
+    {{ section.settings.initial_position }};
+
+
+  /* ==========================================
+     UPDATE SLIDER
+  ========================================== */
+
+  function updateSlider(position) {
+
+    position = Math.max(
+      0,
+      Math.min(
+        100,
+        position
+      )
+    );
+
+
+    currentPosition =
+      position;
+
+
+    divider.style.left =
+      position + '%';
+
+
+    darkLayer.style.clipPath =
+      'inset(0 0 0 ' +
+      position +
+      '%)';
+
+
+    handle.setAttribute(
+      'aria-valuenow',
+      Math.round(position)
+    );
+
+  }
+
+
+  /* ==========================================
+     GET POSITION
+  ========================================== */
+
+  function getPosition(clientX) {
+
+    var rect =
+      comparison.getBoundingClientRect();
+
+
+    var position =
+      (
+        (clientX - rect.left) /
+        rect.width
+      ) * 100;
+
+
+    return position;
+
+  }
+
+
+  /* ==========================================
+     START DRAG
+  ========================================== */
+
+  function startDrag(event) {
+
+    dragging = true;
+
+
+    var clientX;
+
+
+    if (
+      event.touches &&
+      event.touches.length
+    ) {
+
+      clientX =
+        event.touches[0].clientX;
+
+    } else {
+
+      clientX =
+        event.clientX;
+
+    }
+
+
+    updateSlider(
+      getPosition(clientX)
+    );
+
+
+    if (
+      event.cancelable
+    ) {
+
+      event.preventDefault();
+
+    }
+
+  }
+
+
+  /* ==========================================
+     MOVE DRAG
+  ========================================== */
+
+  function moveDrag(event) {
+
+    if (!dragging) return;
+
+
+    var clientX;
+
+
+    if (
+      event.touches &&
+      event.touches.length
+    ) {
+
+      clientX =
+        event.touches[0].clientX;
+
+    } else {
+
+      clientX =
+        event.clientX;
+
+    }
+
+
+    updateSlider(
+      getPosition(clientX)
+    );
+
+
+    if (
+      event.cancelable
+    ) {
+
+      event.preventDefault();
+
+    }
+
+  }
+
+
+  /* ==========================================
+     STOP DRAG
+  ========================================== */
+
+  function stopDrag() {
+
+    dragging = false;
+
+  }
+
+
+  /* ==========================================
+     MOUSE EVENTS
+  ========================================== */
+
+  dragArea.addEventListener(
+    'mousedown',
+    startDrag
+  );
+
+
+  document.addEventListener(
+    'mousemove',
+    moveDrag
+  );
+
+
+  document.addEventListener(
+    'mouseup',
+    stopDrag
+  );
+
+
+  /* ==========================================
+     TOUCH EVENTS
+  ========================================== */
+
+  dragArea.addEventListener(
+    'touchstart',
+    startDrag,
+    {
+      passive: false
+    }
+  );
+
+
+  document.addEventListener(
+    'touchmove',
+    moveDrag,
+    {
+      passive: false
+    }
+  );
+
+
+  document.addEventListener(
+    'touchend',
+    stopDrag
+  );
+
+
+  /* ==========================================
+     KEYBOARD
+  ========================================== */
+
+  handle.addEventListener(
+    'keydown',
+    function (event) {
+
+      if (
+        event.key === 'ArrowLeft'
+      ) {
+
+        event.preventDefault();
+
+        updateSlider(
+          currentPosition - 5
+        );
+
+      }
+
+
+      if (
+        event.key === 'ArrowRight'
+      ) {
+
+        event.preventDefault();
+
+        updateSlider(
+          currentPosition + 5
+        );
+
+      }
+
+    }
+  );
+
+
+  /* ==========================================
+     INITIALIZE
+  ========================================== */
+
+  updateSlider(
+    currentPosition
+  );
+
+
+})();
+</script>

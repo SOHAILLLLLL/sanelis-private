@@ -1,0 +1,1198 @@
+<section
+  id="dual-scroll-{{ section.id }}"
+  class="dual-scroll"
+>
+
+  <div class="dual-scroll__inner">
+
+    {% if section.settings.heading != blank or section.settings.subheading != blank %}
+      <div class="dual-scroll__header">
+
+        {% if section.settings.heading != blank %}
+          <h2>{{ section.settings.heading | escape }}</h2>
+        {% endif %}
+
+        {% if section.settings.subheading != blank %}
+          <p>{{ section.settings.subheading | escape }}</p>
+        {% endif %}
+
+      </div>
+    {% endif %}
+
+
+    <!-- ==================================================
+         LEFT ROW
+    =================================================== -->
+
+    <div
+      class="dual-scroll__row"
+      data-direction="left"
+    >
+
+      <div class="dual-scroll__track">
+
+        {% for block in section.blocks %}
+
+          {% if block.settings.scroll_direction == 'left' and block.settings.image != blank %}
+
+            <div
+              class="dual-scroll__item"
+              data-item
+              {{ block.shopify_attributes }}
+            >
+
+              {% if block.settings.link != blank %}
+                <a
+                  href="{{ block.settings.link }}"
+                  class="dual-scroll__link"
+                >
+              {% endif %}
+
+                <img
+                  src="{{ block.settings.image | image_url: width: 700 }}"
+                  srcset="
+                    {{ block.settings.image | image_url: width: 400 }} 400w,
+                    {{ block.settings.image | image_url: width: 550 }} 550w,
+                    {{ block.settings.image | image_url: width: 700 }} 700w
+                  "
+                  sizes="(max-width: 749px) 150px, 250px"
+                  width="{{ block.settings.image.width }}"
+                  height="{{ block.settings.image.height }}"
+                  alt="{{ block.settings.image.alt | default: 'Beauty image' | escape }}"
+                  loading="eager"
+                  decoding="async"
+                  fetchpriority="high"
+                >
+
+              {% if block.settings.link != blank %}
+                </a>
+              {% endif %}
+
+            </div>
+
+          {% endif %}
+
+        {% endfor %}
+
+      </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         RIGHT ROW
+    =================================================== -->
+
+    <div
+      class="dual-scroll__row"
+      data-direction="right"
+    >
+
+      <div class="dual-scroll__track">
+
+        {% for block in section.blocks %}
+
+          {% if block.settings.scroll_direction == 'right' and block.settings.image != blank %}
+
+            <div
+              class="dual-scroll__item"
+              data-item
+              {{ block.shopify_attributes }}
+            >
+
+              {% if block.settings.link != blank %}
+                <a
+                  href="{{ block.settings.link }}"
+                  class="dual-scroll__link"
+                >
+              {% endif %}
+
+                <img
+                  src="{{ block.settings.image | image_url: width: 700 }}"
+                  srcset="
+                    {{ block.settings.image | image_url: width: 400 }} 400w,
+                    {{ block.settings.image | image_url: width: 550 }} 550w,
+                    {{ block.settings.image | image_url: width: 700 }} 700w
+                  "
+                  sizes="(max-width: 749px) 150px, 250px"
+                  width="{{ block.settings.image.width }}"
+                  height="{{ block.settings.image.height }}"
+                  alt="{{ block.settings.image.alt | default: 'Beauty image' | escape }}"
+                  loading="eager"
+                  decoding="async"
+                  fetchpriority="high"
+                >
+
+              {% if block.settings.link != blank %}
+                </a>
+              {% endif %}
+
+            </div>
+
+          {% endif %}
+
+        {% endfor %}
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<style>
+
+/* ==================================================
+   SECTION
+================================================== */
+
+#dual-scroll-{{ section.id }} {
+
+  width: 100%;
+
+  background: {{ section.settings.background }};
+
+  padding-top: {{ section.settings.padding_top }}px;
+
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+
+  overflow: hidden;
+
+  position: relative;
+}
+
+
+/* ==================================================
+   INNER
+================================================== */
+
+#dual-scroll-{{ section.id }}
+.dual-scroll__inner {
+
+  width: 100%;
+
+  max-width: {{ section.settings.max_width }}px;
+
+  margin: 0 auto;
+
+  overflow: hidden;
+}
+
+
+/* ==================================================
+   HEADER
+================================================== */
+
+#dual-scroll-{{ section.id }}
+.dual-scroll__header {
+
+  text-align: center;
+
+  padding: 0 20px;
+
+  margin-bottom: 28px;
+}
+
+
+#dual-scroll-{{ section.id }}
+.dual-scroll__header h2 {
+
+  margin: 0;
+
+  color: {{ section.settings.heading_color }};
+
+  font-size: {{ section.settings.heading_size }}px;
+
+  line-height: 1.2;
+
+  font-weight: 700;
+}
+
+
+#dual-scroll-{{ section.id }}
+.dual-scroll__header p {
+
+  margin: 10px 0 0;
+
+  color: {{ section.settings.text_color }};
+
+  font-size: 14px;
+
+  line-height: 1.5;
+}
+
+
+/* ==================================================
+   ROW
+================================================== */
+
+#dual-scroll-{{ section.id }}
+.dual-scroll__row {
+
+  width: 100%;
+
+  overflow: hidden;
+
+  margin-bottom: {{ section.settings.gap }}px;
+
+  position: relative;
+}
+
+
+#dual-scroll-{{ section.id }}
+.dual-scroll__row:last-child {
+
+  margin-bottom: 0;
+}
+
+
+/* ==================================================
+   TRACK
+================================================== */
+
+#dual-scroll-{{ section.id }}
+.dual-scroll__track {
+
+  display: flex;
+
+  flex-wrap: nowrap;
+
+  align-items: stretch;
+
+  width: max-content;
+
+  gap: {{ section.settings.gap }}px;
+
+  transform: translate3d(0,0,0);
+
+  will-change: transform;
+
+  backface-visibility: hidden;
+
+  perspective: 1000px;
+}
+
+
+/* ==================================================
+   ITEM
+================================================== */
+
+#dual-scroll-{{ section.id }}
+.dual-scroll__item {
+
+  width: {{ section.settings.card_width }}px;
+
+  height: {{ section.settings.card_height }}px;
+
+  flex: 0 0 {{ section.settings.card_width }}px;
+
+  overflow: hidden;
+
+  border-radius: {{ section.settings.radius }}px;
+
+  background: #f4f4f4;
+
+  position: relative;
+
+  contain: layout paint;
+
+}
+
+
+/* ==================================================
+   LINK
+================================================== */
+
+#dual-scroll-{{ section.id }}
+.dual-scroll__link {
+
+  width: 100%;
+
+  height: 100%;
+
+  display: block;
+
+  text-decoration: none;
+}
+
+
+/* ==================================================
+   IMAGE
+================================================== */
+
+#dual-scroll-{{ section.id }}
+.dual-scroll__item img {
+
+  display: block;
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  object-position: center;
+
+  user-select: none;
+
+  -webkit-user-drag: none;
+
+  transition: transform .45s ease;
+}
+
+
+/* ==================================================
+   HOVER
+================================================== */
+
+@media (hover: hover) {
+
+  #dual-scroll-{{ section.id }}
+  .dual-scroll__item:hover img {
+
+    transform: scale(1.04);
+  }
+
+}
+
+
+/* ==================================================
+   TABLET
+================================================== */
+
+@media screen and (max-width: 990px) {
+
+  #dual-scroll-{{ section.id }}
+  .dual-scroll__item {
+
+    width: {{ section.settings.tablet_card_width }}px;
+
+    height: {{ section.settings.tablet_card_height }}px;
+
+    flex-basis: {{ section.settings.tablet_card_width }}px;
+  }
+
+}
+
+
+/* ==================================================
+   MOBILE
+================================================== */
+
+@media screen and (max-width: 749px) {
+
+  #dual-scroll-{{ section.id }} {
+
+    padding-top: {{ section.settings.mobile_padding_top }}px;
+
+    padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+  }
+
+
+  #dual-scroll-{{ section.id }}
+  .dual-scroll__header {
+
+    margin-bottom: 20px;
+  }
+
+
+  #dual-scroll-{{ section.id }}
+  .dual-scroll__header h2 {
+
+    font-size: {{ section.settings.mobile_heading_size }}px;
+  }
+
+
+  #dual-scroll-{{ section.id }}
+  .dual-scroll__header p {
+
+    font-size: 12px;
+  }
+
+
+  #dual-scroll-{{ section.id }}
+  .dual-scroll__row {
+
+    margin-bottom: {{ section.settings.mobile_gap }}px;
+  }
+
+
+  #dual-scroll-{{ section.id }}
+  .dual-scroll__track {
+
+    gap: {{ section.settings.mobile_gap }}px;
+  }
+
+
+  #dual-scroll-{{ section.id }}
+  .dual-scroll__item {
+
+    width: {{ section.settings.mobile_card_width }}px;
+
+    height: {{ section.settings.mobile_card_height }}px;
+
+    flex-basis: {{ section.settings.mobile_card_width }}px;
+
+    border-radius: {{ section.settings.mobile_radius }}px;
+  }
+
+}
+
+</style>
+
+
+<script>
+
+(function() {
+
+  function initDualScroll() {
+
+    var section =
+      document.getElementById(
+        'dual-scroll-{{ section.id }}'
+      );
+
+    if (!section) {
+      return;
+    }
+
+
+    var rows =
+      section.querySelectorAll(
+        '.dual-scroll__row'
+      );
+
+
+    rows.forEach(function(row) {
+
+      if (row.dataset.ready === 'true') {
+        return;
+      }
+
+      row.dataset.ready = 'true';
+
+
+      var track =
+        row.querySelector(
+          '.dual-scroll__track'
+        );
+
+
+      if (!track) {
+        return;
+      }
+
+
+      var direction =
+        row.getAttribute(
+          'data-direction'
+        );
+
+
+      var speed =
+        {{ section.settings.speed }};
+
+
+      var items =
+        Array.from(
+          track.querySelectorAll(
+            '[data-item]'
+          )
+        );
+
+
+      if (items.length < 2) {
+        return;
+      }
+
+
+      var position = 0;
+
+      var lastTime = performance.now();
+
+      var paused = false;
+
+      var dragging = false;
+
+      var touchStart = 0;
+
+      var startPosition = 0;
+
+
+      /* ============================================
+         GET GAP
+      ============================================ */
+
+      function getGap() {
+
+        var style =
+          window.getComputedStyle(
+            track
+          );
+
+        var gap =
+          parseFloat(
+            style.gap
+          );
+
+        return isNaN(gap) ? 0 : gap;
+      }
+
+
+      /* ============================================
+         ITEM WIDTH
+      ============================================ */
+
+      function itemWidth(item) {
+
+        return (
+          item.getBoundingClientRect().width +
+          getGap()
+        );
+
+      }
+
+
+      /* ============================================
+         POSITION
+      ============================================ */
+
+      function render() {
+
+        track.style.transform =
+          'translate3d(' +
+          position +
+          'px,0,0)';
+
+      }
+
+
+      /* ============================================
+         LEFT
+      ============================================ */
+
+      function moveLeft(distance) {
+
+        position -= distance;
+
+
+        var first =
+          track.firstElementChild;
+
+
+        if (!first) {
+          return;
+        }
+
+
+        var width =
+          itemWidth(first);
+
+
+        if (
+          width > 0 &&
+          Math.abs(position) >= width
+        ) {
+
+          position += width;
+
+          track.appendChild(first);
+
+        }
+
+      }
+
+
+      /* ============================================
+         RIGHT
+      ============================================ */
+
+      function moveRight(distance) {
+
+        position += distance;
+
+
+        var last =
+          track.lastElementChild;
+
+
+        if (!last) {
+          return;
+        }
+
+
+        var width =
+          itemWidth(last);
+
+
+        if (
+          width > 0 &&
+          position >= width
+        ) {
+
+          position -= width;
+
+          track.insertBefore(
+            last,
+            track.firstElementChild
+          );
+
+        }
+
+      }
+
+
+      /* ============================================
+         ANIMATION
+      ============================================ */
+
+      function animate(now) {
+
+        var delta =
+          now - lastTime;
+
+        lastTime = now;
+
+
+        if (
+          !paused &&
+          !dragging
+        ) {
+
+          var pixels =
+            (120 / speed) *
+            (delta / 1000);
+
+
+          if (direction === 'left') {
+
+            moveLeft(pixels);
+
+          } else {
+
+            moveRight(pixels);
+
+          }
+
+
+          render();
+
+        }
+
+
+        requestAnimationFrame(
+          animate
+        );
+
+      }
+
+
+      /* ============================================
+         DESKTOP HOVER
+      ============================================ */
+
+      row.addEventListener(
+        'mouseenter',
+        function() {
+
+          paused = true;
+
+        }
+      );
+
+
+      row.addEventListener(
+        'mouseleave',
+        function() {
+
+          paused = false;
+
+        }
+      );
+
+
+      /* ============================================
+         MOBILE TOUCH
+      ============================================ */
+
+      row.addEventListener(
+        'touchstart',
+        function(event) {
+
+          if (
+            !event.touches ||
+            !event.touches.length
+          ) {
+            return;
+          }
+
+
+          dragging = true;
+
+          paused = true;
+
+
+          touchStart =
+            event.touches[0].clientX;
+
+
+          startPosition =
+            position;
+
+        },
+        {
+          passive: true
+        }
+      );
+
+
+      row.addEventListener(
+        'touchmove',
+        function(event) {
+
+          if (
+            !dragging ||
+            !event.touches ||
+            !event.touches.length
+          ) {
+            return;
+          }
+
+
+          var current =
+            event.touches[0].clientX;
+
+
+          position =
+            startPosition +
+            (
+              current -
+              touchStart
+            );
+
+
+          render();
+
+        },
+        {
+          passive: true
+        }
+      );
+
+
+      row.addEventListener(
+        'touchend',
+        function() {
+
+          dragging = false;
+
+          paused = false;
+
+        }
+      );
+
+
+      row.addEventListener(
+        'touchcancel',
+        function() {
+
+          dragging = false;
+
+          paused = false;
+
+        }
+      );
+
+
+      requestAnimationFrame(
+        animate
+      );
+
+    });
+
+  }
+
+
+  /*
+    Start immediately
+  */
+
+  if (
+    document.readyState ===
+    'loading'
+  ) {
+
+    document.addEventListener(
+      'DOMContentLoaded',
+      initDualScroll
+    );
+
+  } else {
+
+    initDualScroll();
+
+  }
+
+
+  /*
+    Shopify Theme Editor
+  */
+
+  document.addEventListener(
+    'shopify:section:load',
+    function(event) {
+
+      if (
+        event.detail &&
+        event.detail.sectionId ===
+        '{{ section.id }}'
+      ) {
+
+        initDualScroll();
+
+      }
+
+    }
+  );
+
+
+})();
+
+</script>
+
+
+{% schema %}
+
+{
+  "name": "Dual Image Scroll",
+
+  "settings": [
+
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Explore Our World"
+    },
+
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Discover our latest beauty inspiration."
+    },
+
+
+    {
+      "type": "header",
+      "content": "Desktop Layout"
+    },
+
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Maximum Width",
+      "min": 1000,
+      "max": 1800,
+      "step": 10,
+      "default": 1500,
+      "unit": "px"
+    },
+
+    {
+      "type": "range",
+      "id": "card_width",
+      "label": "Image Width",
+      "min": 150,
+      "max": 400,
+      "step": 5,
+      "default": 250,
+      "unit": "px"
+    },
+
+    {
+      "type": "range",
+      "id": "card_height",
+      "label": "Image Height",
+      "min": 150,
+      "max": 450,
+      "step": 5,
+      "default": 300,
+      "unit": "px"
+    },
+
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Image Gap",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Image Radius",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Scroll Speed",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "default": 60,
+      "unit": "sec"
+    },
+
+
+    {
+      "type": "header",
+      "content": "Tablet Layout"
+    },
+
+    {
+      "type": "range",
+      "id": "tablet_card_width",
+      "label": "Tablet Image Width",
+      "min": 120,
+      "max": 350,
+      "step": 5,
+      "default": 210,
+      "unit": "px"
+    },
+
+    {
+      "type": "range",
+      "id": "tablet_card_height",
+      "label": "Tablet Image Height",
+      "min": 120,
+      "max": 400,
+      "step": 5,
+      "default": 250,
+      "unit": "px"
+    },
+
+
+    {
+      "type": "header",
+      "content": "Mobile Layout"
+    },
+
+    {
+      "type": "range",
+      "id": "mobile_card_width",
+      "label": "Mobile Image Width",
+      "min": 90,
+      "max": 250,
+      "step": 5,
+      "default": 150,
+      "unit": "px"
+    },
+
+    {
+      "type": "range",
+      "id": "mobile_card_height",
+      "label": "Mobile Image Height",
+      "min": 100,
+      "max": 300,
+      "step": 5,
+      "default": 190,
+      "unit": "px"
+    },
+
+    {
+      "type": "range",
+      "id": "mobile_gap",
+      "label": "Mobile Gap",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 8,
+      "unit": "px"
+    },
+
+    {
+      "type": "range",
+      "id": "mobile_radius",
+      "label": "Mobile Radius",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+
+    {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "label": "Mobile Heading Size",
+      "min": 16,
+      "max": 40,
+      "step": 1,
+      "default": 26,
+      "unit": "px"
+    },
+
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Mobile Top Padding",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 30,
+      "unit": "px"
+    },
+
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Mobile Bottom Padding",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 30,
+      "unit": "px"
+    },
+
+
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading Size",
+      "min": 20,
+      "max": 60,
+      "step": 1,
+      "default": 36,
+      "unit": "px"
+    },
+
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#111111"
+    },
+
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#666666"
+    },
+
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#FFFFFF"
+    },
+
+
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top Padding",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 50,
+      "unit": "px"
+    },
+
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom Padding",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 50,
+      "unit": "px"
+    }
+
+  ],
+
+
+  "blocks": [
+
+    {
+      "type": "image",
+
+      "name": "Image",
+
+      "settings": [
+
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Select Image"
+        },
+
+        {
+          "type": "select",
+          "id": "scroll_direction",
+          "label": "Scrolling Direction",
+
+          "options": [
+
+            {
+              "value": "left",
+              "label": "Left Scrolling ←"
+            },
+
+            {
+              "value": "right",
+              "label": "Right Scrolling →"
+            }
+
+          ],
+
+          "default": "left"
+        },
+
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Image Link"
+        }
+
+      ]
+    }
+
+  ],
+
+
+  "presets": [
+
+    {
+      "name": "Dual Image Scroll"
+    }
+
+  ]
+
+}
+
+{% endschema %}

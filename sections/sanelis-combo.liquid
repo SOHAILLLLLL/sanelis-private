@@ -1,0 +1,307 @@
+<div class="sanelis-combo-section">
+  <div class="combo-container">
+    <!-- Left: Animated Image Column -->
+    <div class="combo-image-col">
+      <div class="badge-new">NEW LAUNCH</div>
+      <div class="image-wrapper">
+        <img src="{{ 'image_c6a466.png' | asset_url }}" alt="Clarabright Serum + Facewash Combo" class="floating-img" loading="lazy">
+      </div>
+      <div class="glow-effect"></div>
+    </div>
+
+    <!-- Right: Content & Action Column -->
+    <div class="combo-content-col">
+      <div class="rating-box">
+        <span class="stars">★★★★★</span>
+        <span class="rating-text">5.0 <a href="#reviews">See Reviews</a></span>
+      </div>
+      
+      <h2 class="combo-title">Clarabright Serum + Facewash</h2>
+      <p class="combo-desc">Experience a complete skincare routine with the Sanelis advanced brightening & clarifying formula enriched with Niacinamide, Vitamin C, AHA-BHA & Tea Tree.</p>
+
+      <div class="combo-items-list">
+        <div class="item-tag">✨ Clarabright Face Serum (50ml)</div>
+        <div class="item-tag">🌿 Clarabright Facewash (100ml)</div>
+      </div>
+
+      <div class="price-box">
+        <span class="current-price">₹ 1,280.00</span>
+        <span class="original-price">₹ 1,599.00</span>
+        <span class="discount-badge">Save 20%</span>
+      </div>
+
+      <div class="action-wrapper">
+        <button type="button" class="add-to-cart-combo-btn pulse-anim" onclick="addComboToCart()">
+          <span>Add Combo to Cart</span>
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <div class="trust-badges">
+        <span>🔒 Secure Checkout</span>
+        <span>🚚 Fast Delivery</span>
+        <span>💯 100% Original</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .sanelis-combo-section {
+    background: linear-gradient(135deg, #f8f5fc 0%, #ede4f7 100%);
+    padding: 50px 20px;
+    font-family: inherit;
+    border-radius: 16px;
+    margin: 30px auto;
+    max-width: 1200px;
+  }
+
+  .combo-container {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .combo-image-col {
+    flex: 1;
+    position: relative;
+    text-align: center;
+  }
+
+  .badge-new {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #6b4fa2;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 30px;
+    letter-spacing: 0.5px;
+    z-index: 2;
+    box-shadow: 0 4px 10px rgba(107, 79, 162, 0.3);
+  }
+
+  .image-wrapper {
+    position: relative;
+    z-index: 1;
+  }
+
+  .floating-img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    animation: floatAnim 4s ease-in-out infinite;
+  }
+
+  @keyframes floatAnim {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .glow-effect {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    height: 30px;
+    background: rgba(107, 79, 162, 0.2);
+    filter: blur(15px);
+    border-radius: 50%;
+  }
+
+  .combo-content-col {
+    flex: 1.1;
+  }
+
+  .rating-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .stars {
+    color: #f59e0b;
+    font-size: 14px;
+  }
+
+  .rating-text {
+    font-size: 13px;
+    color: #4b5563;
+    font-weight: 500;
+  }
+
+  .rating-text a {
+    color: #6b4fa2;
+    text-decoration: underline;
+    margin-left: 4px;
+  }
+
+  .combo-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .combo-desc {
+    font-size: 15px;
+    color: #4b5563;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .combo-items-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .item-tag {
+    background: #ffffff;
+    border: 1px solid #dcd0ef;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: #5a3e8c;
+    font-weight: 500;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+  }
+
+  .price-box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+  }
+
+  .current-price {
+    font-size: 26px;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  .original-price {
+    font-size: 16px;
+    color: #9ca3af;
+    text-decoration: line-through;
+  }
+
+  .discount-badge {
+    background: #10b981;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+
+  .action-wrapper {
+    margin-bottom: 20px;
+  }
+
+  .add-to-cart-combo-btn {
+    background: #5a3e8c;
+    color: #fff;
+    border: none;
+    width: 100%;
+    max-width: 320px;
+    padding: 16px 28px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 6px 20px rgba(90, 62, 140, 0.3);
+  }
+
+  .add-to-cart-combo-btn:hover {
+    background: #4a3173;
+    transform: translateY(-2px);
+  }
+
+  .pulse-anim {
+    animation: pulseGlow 2s infinite;
+  }
+
+  @keyframes pulseGlow {
+    0% { box-shadow: 0 0 0 0 rgba(90, 62, 140, 0.4); }
+    70% { box-shadow: 0 0 0 12px rgba(90, 62, 140, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(90, 62, 140, 0); }
+  }
+
+  .trust-badges {
+    display: flex;
+    gap: 20px;
+    font-size: 12px;
+    color: #6b7280;
+    font-weight: 500;
+  }
+
+  /* Mobile Responsive Design */
+  @media (max-width: 768px) {
+    .combo-container {
+      flex-direction: column;
+      gap: 25px;
+    }
+    .sanelis-combo-section {
+      padding: 30px 15px;
+      margin: 15px;
+      border-radius: 12px;
+    }
+    .combo-title {
+      font-size: 22px;
+    }
+    .current-price {
+      font-size: 22px;
+    }
+    .add-to-cart-combo-btn {
+      max-width: 100%;
+    }
+    .trust-badges {
+      justify-content: space-between;
+      gap: 5px;
+      font-size: 11px;
+    }
+  }
+</style>
+
+<script>
+  function addComboToCart() {
+    let variantId = 41234567890123; // Tamaro actual combo product variant ID ahiya muko
+    
+    let formData = {
+      items: [{
+        id: variantId,
+        quantity: 1
+      }]
+    };
+
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(formData)
+    })
+    .then(response => response.json())
+    .then(data => {
+      window.location.href = '/cart';
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+      alert('Product add thavama error aavi che. Please try again.');
+    });
+  }
+</script>

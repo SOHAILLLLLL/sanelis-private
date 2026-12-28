@@ -1,0 +1,840 @@
+{%- liquid
+  assign section_id = section.id
+  assign bg_color = section.settings.section_bg_color
+  assign top_bar_bg = section.settings.top_bar_bg
+  assign top_bar_text = section.settings.top_bar_text_color
+  assign card_bg = section.settings.card_bg
+  assign badge_bg = section.settings.badge_bg
+  assign badge_text_color = section.settings.badge_text_color
+  assign badge_border_color = section.settings.badge_border_color
+  assign star_color = section.settings.star_color
+  assign price_color = section.settings.price_color
+  assign compare_price_color = section.settings.compare_price_color
+  assign button_bg = section.settings.button_bg
+  assign button_text_color = section.settings.button_text_color
+  assign button_added_bg = section.settings.button_added_bg
+  assign checkout_bg = section.settings.checkout_button_bg
+  assign checkout_text = section.settings.checkout_button_text_color
+  assign border_radius = section.settings.border_radius
+  assign columns_desktop = section.settings.columns_desktop
+  assign columns_mobile = section.settings.columns_mobile
+  assign grid_gap = section.settings.grid_gap
+  assign heading_font_size = section.settings.heading_font_size
+  assign heading_font_size_mobile = section.settings.heading_font_size_mobile
+  assign product_title_font_size = section.settings.product_title_font_size
+  assign price_font_size = section.settings.price_font_size
+  assign card_padding = section.settings.card_padding
+  assign section_padding_top = section.settings.section_padding_top
+  assign section_padding_bottom = section.settings.section_padding_bottom
+  assign section_padding_top_mobile = section.settings.section_padding_top_mobile
+  assign section_padding_bottom_mobile = section.settings.section_padding_bottom_mobile
+  assign button_padding_v = section.settings.button_padding_v
+  assign button_padding_h = section.settings.button_padding_h
+  assign button_margin_top = section.settings.button_margin_top
+  assign button_border_radius = section.settings.button_border_radius
+  assign image_width_desktop = section.settings.image_width_desktop
+  assign image_height_desktop = section.settings.image_height_desktop
+  assign image_height_mobile = section.settings.image_height_mobile
+  assign card_content_gap = section.settings.card_content_gap
+  assign section_padding_left = section.settings.section_padding_left
+  assign section_padding_right = section.settings.section_padding_right
+  assign section_padding_left_mobile = section.settings.section_padding_left_mobile
+  assign section_padding_right_mobile = section.settings.section_padding_right_mobile
+  assign fragrance_badge_bg = section.settings.fragrance_badge_bg
+  assign fragrance_badge_text_color = section.settings.fragrance_badge_text_color
+-%}
+
+<div class="bundle-builder-{{ section_id }}">
+
+  {%- comment -%} ===================== TOP STICKY BAR ===================== {%- endcomment -%}
+  <div class="bb-top-bar" id="bb-top-bar-{{ section_id }}">
+    <div class="bb-top-bar__thumbs" id="bb-selected-thumbs-{{ section_id }}"></div>
+
+    <div class="bb-top-bar__right">
+      <div class="bb-top-bar__prices">
+        <div class="bb-top-bar__price-row">
+          <span class="bb-top-bar__price-label">{{ section.settings.actual_price_label }}</span>
+          <span class="bb-top-bar__price-value bb-actual-price" id="bb-actual-price-{{ section_id }}">{{ 0 | money }}</span>
+        </div>
+        <div class="bb-top-bar__price-row">
+          <span class="bb-top-bar__price-label">{{ section.settings.bundle_price_label }}</span>
+          <span class="bb-top-bar__price-value bb-bundle-price" id="bb-bundle-price-{{ section_id }}">{{ 0 | money }}</span>
+        </div>
+      </div>
+
+      <button type="button" class="bb-search-toggle" id="bb-search-toggle-{{ section_id }}" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+
+      <button type="button" class="bb-checkout-btn" id="bb-checkout-btn-{{ section_id }}" disabled>
+        {{ section.settings.checkout_button_text }}
+      </button>
+    </div>
+
+    <div class="bb-search-box" id="bb-search-box-{{ section_id }}">
+      <input type="text" id="bb-search-input-{{ section_id }}" placeholder="{{ section.settings.search_placeholder }}">
+    </div>
+  </div>
+
+  {%- comment -%} ===================== HEADING ===================== {%- endcomment -%}
+  {%- if section.settings.heading != blank -%}
+    <h2 class="bb-heading">{{ section.settings.heading }}</h2>
+  {%- endif -%}
+
+  {%- comment -%} ===================== PRODUCT GRID ===================== {%- endcomment -%}
+  <div class="bb-grid">
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'product' -%}
+        {%- liquid
+          assign p = block.settings.product
+          if p == blank
+            continue
+          endif
+          assign variant = p.selected_or_first_available_variant
+          assign price = variant.price
+          assign compare_price = variant.compare_at_price
+          assign default_qty = 0
+          if block.settings.default_selected
+            assign default_qty = 1
+          endif
+
+          assign fragrance_list = blank
+          if block.settings.fragrance_override != blank
+            assign fragrance_list = block.settings.fragrance_override | split: '|'
+          elsif p.metafields.shopify.fragrance.value != blank
+            assign fragrance_list = p.metafields.shopify.fragrance.value
+          endif
+        -%}
+        <div
+          class="bb-card"
+          id="bb-card-{{ section_id }}-{{ block.id }}"
+          data-block-id="{{ block.id }}"
+          data-variant-id="{{ variant.id }}"
+          data-price="{{ price }}"
+          data-compare-price="{{ compare_price | default: price }}"
+          data-title="{{ p.title | escape }}"
+          data-image="{{ p.featured_image | image_url: width: 200 }}"
+          data-default-selected="{{ block.settings.default_selected }}"
+          {{ block.shopify_attributes }}
+        >
+          <div class="bb-card__image">
+            {%- if p.featured_image != blank -%}
+              <img
+                src="{{ p.featured_image | image_url: width: 600 }}"
+                alt="{{ p.featured_image.alt | escape }}"
+                loading="lazy"
+                width="600"
+                height="{{ 600 | divided_by: p.featured_image.aspect_ratio }}"
+              >
+            {%- endif -%}
+          </div>
+
+          <div class="bb-card__info">
+            {%- if block.settings.review_count > 0 -%}
+              <div class="bb-card__rating">
+                <span class="bb-stars" style="--rating: {{ block.settings.rating }};">★★★★★</span>
+                <span class="bb-review-count">{{ block.settings.review_count }} {{ section.settings.reviews_label }}</span>
+              </div>
+            {%- endif -%}
+
+            <h3 class="bb-card__title">{{ block.settings.custom_title | default: p.title }}</h3>
+
+            {%- if fragrance_list != blank -%}
+              <div class="bb-card__fragrance">
+                {%- for note in fragrance_list -%}
+                  {%- if note.label -%}
+                    <span class="bb-fragrance-badge">{{ note.label | strip }}</span>
+                  {%- elsif note != blank -%}
+                    <span class="bb-fragrance-badge">{{ note | strip }}</span>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            {%- elsif block.settings.subtitle != blank -%}
+              <p class="bb-card__subtitle">{{ block.settings.subtitle }}</p>
+            {%- endif -%}
+
+            {%- if block.settings.badge_1 != blank or block.settings.badge_2 != blank or block.settings.badge_3 != blank -%}
+              <div class="bb-card__badges">
+                {%- if block.settings.badge_1 != blank -%}<span class="bb-badge">{{ block.settings.badge_1 }}</span>{%- endif -%}
+                {%- if block.settings.badge_2 != blank -%}<span class="bb-badge">{{ block.settings.badge_2 }}</span>{%- endif -%}
+                {%- if block.settings.badge_3 != blank -%}<span class="bb-badge">{{ block.settings.badge_3 }}</span>{%- endif -%}
+              </div>
+            {%- endif -%}
+
+            <div class="bb-card__action">
+              <button type="button" class="bb-add-btn" data-role="add-btn">
+                {{ section.settings.add_button_text }}
+              </button>
+              <div class="bb-qty-stepper" data-role="qty-stepper">
+                <button type="button" class="bb-qty-btn" data-action="minus" aria-label="Decrease">−</button>
+                <span class="bb-qty-value" data-role="qty-value">1</span>
+                <button type="button" class="bb-qty-btn" data-action="plus" aria-label="Increase">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+{%- style -%}
+  .bundle-builder-{{ section_id }} {
+    --bb-bg: {{ bg_color }};
+    --bb-top-bar-bg: {{ top_bar_bg }};
+    --bb-top-bar-text: {{ top_bar_text }};
+    --bb-card-bg: {{ card_bg }};
+    --bb-badge-bg: {{ badge_bg }};
+    --bb-badge-text: {{ badge_text_color }};
+    --bb-badge-border: {{ badge_border_color }};
+    --bb-star-color: {{ star_color }};
+    --bb-price-color: {{ price_color }};
+    --bb-compare-price-color: {{ compare_price_color }};
+    --bb-button-bg: {{ button_bg }};
+    --bb-button-text: {{ button_text_color }};
+    --bb-button-added-bg: {{ button_added_bg }};
+    --bb-checkout-bg: {{ checkout_bg }};
+    --bb-checkout-text: {{ checkout_text }};
+    --bb-radius: {{ border_radius }}px;
+    --bb-columns: {{ columns_desktop }};
+    --bb-columns-mobile: {{ columns_mobile }};
+    --bb-gap: {{ grid_gap }}px;
+    --bb-heading-size: {{ heading_font_size }}px;
+    --bb-heading-size-mobile: {{ heading_font_size_mobile }}px;
+    --bb-title-size: {{ product_title_font_size }}px;
+    --bb-price-size: {{ price_font_size }}px;
+    --bb-card-padding: {{ card_padding }}px;
+    --bb-button-padding-v: {{ button_padding_v }}px;
+    --bb-button-padding-h: {{ button_padding_h }}px;
+    --bb-button-margin-top: {{ button_margin_top }}px;
+    --bb-button-radius: {{ button_border_radius }}px;
+    --bb-image-width: {{ image_width_desktop }}%;
+    --bb-image-height: {{ image_height_desktop }}px;
+    --bb-image-height-mobile: {{ image_height_mobile }}px;
+    --bb-card-gap: {{ card_content_gap }}px;
+    --bb-fragrance-badge-bg: {{ fragrance_badge_bg }};
+    --bb-fragrance-badge-text: {{ fragrance_badge_text_color }};
+
+    background: var(--bb-bg);
+    padding-top: {{ section_padding_top }}px;
+    padding-bottom: {{ section_padding_bottom }}px;
+    padding-left: {{ section_padding_left }}px;
+    padding-right: {{ section_padding_right }}px;
+  }
+
+  .bundle-builder-{{ section_id }} * { box-sizing: border-box; }
+
+  .bundle-builder-{{ section_id }} .bb-top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    background: var(--bb-top-bar-bg);
+    color: var(--bb-top-bar-text);
+    padding: 16px 24px;
+    border-radius: var(--bb-radius);
+    margin-bottom: 24px;
+  }
+
+  .bundle-builder-{{ section_id }} .bb-top-bar__thumbs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    min-height: 60px;
+    align-items: center;
+  }
+
+  .bundle-builder-{{ section_id }} .bb-thumb {
+    position: relative;
+    width: var(--bb-thumb-size, 60px);
+    height: var(--bb-thumb-size, 60px);
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fff;
+    flex-shrink: 0;
+    transition: width 0.15s ease, height 0.15s ease;
+  }
+  .bundle-builder-{{ section_id }} .bb-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .bundle-builder-{{ section_id }} .bb-thumb__remove {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.7);
+    color: #fff;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .bundle-builder-{{ section_id }} .bb-top-bar__right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-left: auto;
+  }
+
+  .bundle-builder-{{ section_id }} .bb-top-bar__prices {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: rgba(255,255,255,0.08);
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+  .bundle-builder-{{ section_id }} .bb-top-bar__price-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .bundle-builder-{{ section_id }} .bb-top-bar__price-value {
+    font-weight: 600;
+  }
+
+  .bundle-builder-{{ section_id }} .bb-search-toggle,
+  .bundle-builder-{{ section_id }} .bb-checkout-btn {
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .bundle-builder-{{ section_id }} .bb-search-toggle {
+    width: 40px;
+    height: 40px;
+    background: #fff;
+    color: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .bundle-builder-{{ section_id }} .bb-checkout-btn {
+    background: var(--bb-checkout-bg);
+    color: var(--bb-checkout-text);
+    padding: 0 24px;
+    height: 40px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 13px;
+  }
+  .bundle-builder-{{ section_id }} .bb-checkout-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .bundle-builder-{{ section_id }} .bb-search-box {
+    flex-basis: 100%;
+    display: none;
+  }
+  .bundle-builder-{{ section_id }} .bb-search-box.active {
+    display: block;
+  }
+  .bundle-builder-{{ section_id }} .bb-search-box input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 6px;
+    border: none;
+    font-size: 14px;
+  }
+
+  .bundle-builder-{{ section_id }} .bb-heading {
+    font-size: var(--bb-heading-size);
+    text-align: center;
+    margin: 0 0 24px;
+  }
+
+  .bundle-builder-{{ section_id }} .bb-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--bb-columns), 1fr);
+    gap: var(--bb-gap);
+  }
+
+  .bundle-builder-{{ section_id }} .bb-card {
+    background: var(--bb-card-bg);
+    border-radius: var(--bb-radius);
+    overflow: hidden;
+    display: flex;
+    gap: var(--bb-card-gap);
+    transition: box-shadow 0.2s ease;
+  }
+  .bundle-builder-{{ section_id }} .bb-card.is-selected {
+    box-shadow: 0 0 0 2px var(--bb-button-added-bg);
+  }
+
+  .bundle-builder-{{ section_id }} .bb-card__image {
+    width: var(--bb-image-width);
+    height: var(--bb-image-height);
+    flex-shrink: 0;
+  }
+  .bundle-builder-{{ section_id }} .bb-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .bundle-builder-{{ section_id }} .bb-card__info {
+    padding: var(--bb-card-padding);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+
+  .bundle-builder-{{ section_id }} .bb-card__rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .bundle-builder-{{ section_id }} .bb-stars {
+    position: relative;
+    display: inline-block;
+    color: #d9d9d9;
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+  .bundle-builder-{{ section_id }} .bb-stars::before {
+    content: "★★★★★";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(var(--rating) / 5 * 100%);
+    overflow: hidden;
+    color: var(--bb-star-color);
+    white-space: nowrap;
+  }
+
+  .bundle-builder-{{ section_id }} .bb-card__title {
+    font-size: var(--bb-title-size);
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  .bundle-builder-{{ section_id }} .bb-card__subtitle {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.7;
+  }
+
+  .bundle-builder-{{ section_id }} .bb-card__fragrance {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 2px 0;
+  }
+  .bundle-builder-{{ section_id }} .bb-fragrance-badge {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    background: var(--bb-fragrance-badge-bg);
+    color: var(--bb-fragrance-badge-text);
+    font-weight: 500;
+  }
+
+  .bundle-builder-{{ section_id }} .bb-card__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+  }
+  .bundle-builder-{{ section_id }} .bb-badge {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--bb-badge-border);
+    background: var(--bb-badge-bg);
+    color: var(--bb-badge-text);
+  }
+
+  .bundle-builder-{{ section_id }} .bb-card__action {
+    margin-top: auto;
+    padding-top: 10px;
+  }
+
+  .bundle-builder-{{ section_id }} .bb-add-btn {
+    display: block;
+    width: 100%;
+    padding: var(--bb-button-padding-v) var(--bb-button-padding-h);
+    margin-top: var(--bb-button-margin-top);
+    border: none;
+    border-radius: var(--bb-button-radius);
+    background: var(--bb-button-bg);
+    color: var(--bb-button-text);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .bundle-builder-{{ section_id }} .bb-qty-stepper {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--bb-button-bg);
+    border-radius: var(--bb-button-radius);
+    padding: calc(var(--bb-button-padding-v) / 2) calc(var(--bb-button-padding-h) / 2);
+    margin-top: var(--bb-button-margin-top);
+  }
+
+  /* Only one of the two (button / stepper) is ever visible, driven by .is-selected */
+  .bundle-builder-{{ section_id }} .bb-card.is-selected .bb-add-btn {
+    display: none;
+  }
+  .bundle-builder-{{ section_id }} .bb-card.is-selected .bb-qty-stepper {
+    display: flex;
+  }
+  .bundle-builder-{{ section_id }} .bb-qty-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+  }
+  .bundle-builder-{{ section_id }} .bb-qty-value {
+    font-weight: 600;
+  }
+
+  /* ================= MOBILE RESPONSIVE ================= */
+  @media screen and (max-width: 749px) {
+    .bundle-builder-{{ section_id }} {
+      padding-top: {{ section_padding_top_mobile }}px;
+      padding-bottom: {{ section_padding_bottom_mobile }}px;
+      padding-left: {{ section_padding_left_mobile }}px;
+      padding-right: {{ section_padding_right_mobile }}px;
+    }
+    .bundle-builder-{{ section_id }} .bb-grid {
+      grid-template-columns: repeat(var(--bb-columns-mobile), 1fr);
+    }
+    .bundle-builder-{{ section_id }} .bb-heading {
+      font-size: var(--bb-heading-size-mobile);
+    }
+    .bundle-builder-{{ section_id }} .bb-top-bar {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .bundle-builder-{{ section_id }} .bb-top-bar__right {
+      margin-left: 0;
+      justify-content: space-between;
+    }
+    .bundle-builder-{{ section_id }} .bb-card {
+      flex-direction: column;
+    }
+    .bundle-builder-{{ section_id }} .bb-card__image {
+      width: 100%;
+      height: var(--bb-image-height-mobile);
+    }
+  }
+{%- endstyle -%}
+
+<script>
+(function () {
+  var sectionId = {{ section_id | json }};
+  var root = document.querySelector('.bundle-builder-' + sectionId);
+  if (!root) return;
+
+  var cards = Array.prototype.slice.call(root.querySelectorAll('.bb-card'));
+  var selected = {}; // variantId -> { qty, price, comparePrice, title, image, cardEl }
+
+  var thumbsEl = document.getElementById('bb-selected-thumbs-' + sectionId);
+  var actualPriceEl = document.getElementById('bb-actual-price-' + sectionId);
+  var bundlePriceEl = document.getElementById('bb-bundle-price-' + sectionId);
+  var checkoutBtn = document.getElementById('bb-checkout-btn-' + sectionId);
+  var searchToggle = document.getElementById('bb-search-toggle-' + sectionId);
+  var searchBox = document.getElementById('bb-search-box-' + sectionId);
+  var searchInput = document.getElementById('bb-search-input-' + sectionId);
+
+  function formatMoney(cents) {
+    if (window.Shopify && Shopify.formatMoney) {
+      return Shopify.formatMoney(cents, {{ shop.money_format | json }});
+    }
+    return (cents / 100).toFixed(2);
+  }
+
+  function updateCardUI(card) {
+    var variantId = card.dataset.variantId;
+    var qtyValue = card.querySelector('[data-role="qty-value"]');
+
+    if (selected[variantId]) {
+      qtyValue.textContent = selected[variantId].qty;
+      card.classList.add('is-selected');
+    } else {
+      card.classList.remove('is-selected');
+    }
+  }
+
+  function renderTopBar() {
+    thumbsEl.innerHTML = '';
+    var actualTotal = 0;
+    var bundleTotal = 0;
+    var variantIds = Object.keys(selected);
+
+    // Shrink thumbnails as more products are added to the bundle
+    var thumbSize = variantIds.length > 4 ? Math.max(36, 60 - (variantIds.length - 4) * 8) : 60;
+    thumbsEl.style.setProperty('--bb-thumb-size', thumbSize + 'px');
+
+    variantIds.forEach(function (variantId) {
+      var item = selected[variantId];
+      actualTotal += item.comparePrice * item.qty;
+      bundleTotal += item.price * item.qty;
+
+      var thumb = document.createElement('div');
+      thumb.className = 'bb-thumb';
+
+      var img = document.createElement('img');
+      img.src = item.image;
+      img.alt = item.title;
+      thumb.appendChild(img);
+
+      var removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'bb-thumb__remove';
+      removeBtn.setAttribute('aria-label', 'Remove ' + item.title);
+      removeBtn.textContent = '\u00D7';
+      removeBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var card = root.querySelector('[data-variant-id="' + variantId + '"]');
+        if (card) removeItem(card);
+      });
+      thumb.appendChild(removeBtn);
+
+      thumbsEl.appendChild(thumb);
+    });
+
+    actualPriceEl.textContent = formatMoney(actualTotal);
+    bundlePriceEl.textContent = formatMoney(bundleTotal);
+    checkoutBtn.disabled = variantIds.length === 0;
+  }
+
+  function addItem(card) {
+    var variantId = card.dataset.variantId;
+    selected[variantId] = {
+      qty: 1,
+      price: parseInt(card.dataset.price, 10),
+      comparePrice: parseInt(card.dataset.comparePrice, 10),
+      title: card.dataset.title,
+      image: card.dataset.image
+    };
+    updateCardUI(card);
+    renderTopBar();
+  }
+
+  function removeItem(card) {
+    var variantId = card.dataset.variantId;
+    delete selected[variantId];
+    updateCardUI(card);
+    renderTopBar();
+  }
+
+  function changeQty(card, delta) {
+    var variantId = card.dataset.variantId;
+    if (!selected[variantId]) return;
+    selected[variantId].qty += delta;
+    if (selected[variantId].qty <= 0) {
+      removeItem(card);
+      return;
+    }
+    updateCardUI(card);
+    renderTopBar();
+  }
+
+  cards.forEach(function (card) {
+    var addBtn = card.querySelector('[data-role="add-btn"]');
+    var stepper = card.querySelector('[data-role="qty-stepper"]');
+
+    addBtn.addEventListener('click', function () {
+      addItem(card);
+    });
+
+    stepper.querySelectorAll('.bb-qty-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var action = btn.dataset.action;
+        changeQty(card, action === 'plus' ? 1 : -1);
+      });
+    });
+
+    if (card.dataset.defaultSelected === 'true') {
+      addItem(card);
+    }
+  });
+
+  searchToggle.addEventListener('click', function () {
+    searchBox.classList.toggle('active');
+    if (searchBox.classList.contains('active')) searchInput.focus();
+  });
+
+  searchInput.addEventListener('input', function () {
+    var query = searchInput.value.trim().toLowerCase();
+    cards.forEach(function (card) {
+      var title = card.dataset.title.toLowerCase();
+      card.style.display = title.indexOf(query) !== -1 ? '' : 'none';
+    });
+  });
+
+  checkoutBtn.addEventListener('click', function () {
+    var variantIds = Object.keys(selected);
+    if (variantIds.length === 0) return;
+
+    checkoutBtn.disabled = true;
+    checkoutBtn.textContent = '{{ section.settings.checkout_loading_text }}';
+
+    var items = variantIds.map(function (variantId) {
+      return { id: parseInt(variantId, 10), quantity: selected[variantId].qty };
+    });
+
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items: items })
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('Add to cart failed');
+        return res.json();
+      })
+      .then(function () {
+        window.location.href = '/checkout';
+      })
+      .catch(function (err) {
+        console.error(err);
+        checkoutBtn.disabled = false;
+        checkoutBtn.textContent = {{ section.settings.checkout_button_text | json }};
+        alert('{{ section.settings.checkout_error_text }}');
+      });
+  });
+
+  renderTopBar();
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Bundle Builder",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Build Your Bundle" },
+    { "type": "text", "id": "actual_price_label", "label": "Actual price label", "default": "Actual Price" },
+    { "type": "text", "id": "bundle_price_label", "label": "Bundle price label", "default": "Bundle Price" },
+    { "type": "text", "id": "add_button_text", "label": "Add to bundle button text", "default": "Add to Bundle" },
+    { "type": "text", "id": "checkout_button_text", "label": "Checkout button text", "default": "Checkout" },
+    { "type": "text", "id": "checkout_loading_text", "label": "Checkout loading text", "default": "Please wait..." },
+    { "type": "text", "id": "checkout_error_text", "label": "Checkout error text", "default": "Something went wrong. Please try again." },
+    { "type": "text", "id": "search_placeholder", "label": "Search placeholder", "default": "Search products..." },
+    { "type": "text", "id": "reviews_label", "label": "Reviews label", "default": "reviews" },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "section_bg_color", "label": "Section background", "default": "#ffffff" },
+    { "type": "color", "id": "top_bar_bg", "label": "Top bar background", "default": "#000000" },
+    { "type": "color", "id": "top_bar_text_color", "label": "Top bar text", "default": "#ffffff" },
+    { "type": "color", "id": "card_bg", "label": "Card background", "default": "#f4f4f4" },
+    { "type": "color", "id": "badge_bg", "label": "Badge background", "default": "#ffffff" },
+    { "type": "color", "id": "badge_text_color", "label": "Badge text", "default": "#111111" },
+    { "type": "color", "id": "badge_border_color", "label": "Badge border", "default": "#111111" },
+    { "type": "color", "id": "fragrance_badge_bg", "label": "Fragrance badge background", "default": "#f0f0f0" },
+    { "type": "color", "id": "fragrance_badge_text_color", "label": "Fragrance badge text", "default": "#333333" },
+    { "type": "color", "id": "star_color", "label": "Star rating color", "default": "#f5a623" },
+    { "type": "color", "id": "price_color", "label": "Price color", "default": "#111111" },
+    { "type": "color", "id": "compare_price_color", "label": "Compare price color", "default": "#767676" },
+    { "type": "color", "id": "button_bg", "label": "Add button background", "default": "#767676" },
+    { "type": "color", "id": "button_text_color", "label": "Add button text", "default": "#ffffff" },
+    { "type": "color", "id": "button_added_bg", "label": "Added / selected accent color", "default": "#1a7f37" },
+    { "type": "color", "id": "checkout_button_bg", "label": "Checkout button background", "default": "#ffffff" },
+    { "type": "color", "id": "checkout_button_text_color", "label": "Checkout button text", "default": "#111111" },
+
+    { "type": "header", "content": "Typography" },
+    { "type": "range", "id": "heading_font_size", "label": "Heading font size (desktop)", "min": 16, "max": 60, "step": 1, "unit": "px", "default": 32 },
+    { "type": "range", "id": "heading_font_size_mobile", "label": "Heading font size (mobile)", "min": 14, "max": 40, "step": 1, "unit": "px", "default": 22 },
+    { "type": "range", "id": "product_title_font_size", "label": "Product title font size", "min": 10, "max": 30, "step": 1, "unit": "px", "default": 16 },
+    { "type": "range", "id": "price_font_size", "label": "Price font size", "min": 10, "max": 30, "step": 1, "unit": "px", "default": 14 },
+
+    { "type": "header", "content": "Layout & Spacing" },
+    { "type": "range", "id": "columns_desktop", "label": "Columns (desktop)", "min": 1, "max": 4, "step": 1, "default": 2 },
+    { "type": "range", "id": "columns_mobile", "label": "Columns (mobile)", "min": 1, "max": 3, "step": 1, "default": 1 },
+    { "type": "range", "id": "grid_gap", "label": "Grid gap", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "card_padding", "label": "Card inner padding", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "card_content_gap", "label": "Gap between image and text", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 12 },
+    { "type": "range", "id": "border_radius", "label": "Border radius", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 8 },
+    { "type": "range", "id": "section_padding_top", "label": "Section padding top (desktop)", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 40 },
+    { "type": "range", "id": "section_padding_bottom", "label": "Section padding bottom (desktop)", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 40 },
+    { "type": "range", "id": "section_padding_left", "label": "Section padding left (desktop)", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 24 },
+    { "type": "range", "id": "section_padding_right", "label": "Section padding right (desktop)", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 24 },
+    { "type": "range", "id": "section_padding_top_mobile", "label": "Section padding top (mobile)", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "section_padding_bottom_mobile", "label": "Section padding bottom (mobile)", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "section_padding_left_mobile", "label": "Section padding left (mobile)", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "section_padding_right_mobile", "label": "Section padding right (mobile)", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 16 },
+
+    { "type": "header", "content": "Add to Bundle Button" },
+    { "type": "range", "id": "button_padding_v", "label": "Button vertical padding", "min": 4, "max": 30, "step": 1, "unit": "px", "default": 12 },
+    { "type": "range", "id": "button_padding_h", "label": "Button horizontal padding", "min": 4, "max": 50, "step": 1, "unit": "px", "default": 12 },
+    { "type": "range", "id": "button_margin_top", "label": "Button margin top", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 10 },
+{
+  "type": "range",
+  "id": "button_border_radius",
+  "label": "Button border radius",
+  "min": 0,
+  "max": 40,
+  "step": 1,
+  "unit": "px",
+  "default": 40
+},
+
+    { "type": "header", "content": "Product Image Size" },
+    { "type": "range", "id": "image_width_desktop", "label": "Image width (desktop, % of card)", "min": 20, "max": 100, "step": 5, "unit": "%", "default": 40 },
+    { "type": "range", "id": "image_height_desktop", "label": "Image height (desktop)", "min": 80, "max": 500, "step": 10, "unit": "px", "default": 200 },
+    { "type": "range", "id": "image_height_mobile", "label": "Image height (mobile)", "min": 80, "max": 400, "step": 10, "unit": "px", "default": 220 }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "custom_title", "label": "Custom title (optional, overrides product title)" },
+        {
+          "type": "text",
+          "id": "fragrance_override",
+          "label": "Fragrance / subtitle text",
+          "info": "e.g. Citrus | Fresh | Woody. Leave blank to auto-pull from the product's Fragrance metafield (Category metafields > Fragrance)."
+        },
+        { "type": "text", "id": "subtitle", "label": "Subtitle (fallback if fragrance is blank)", "placeholder": "e.g. Dark Berry" },
+        { "type": "text", "id": "badge_1", "label": "Badge 1", "placeholder": "e.g. Unisex" },
+        { "type": "text", "id": "badge_2", "label": "Badge 2", "placeholder": "e.g. 50ML" },
+        { "type": "text", "id": "badge_3", "label": "Badge 3", "placeholder": "e.g. Trending" },
+        { "type": "range", "id": "rating", "label": "Star rating", "min": 0, "max": 5, "step": 0.1, "default": 4.5 },
+        { "type": "number", "id": "review_count", "label": "Review count", "default": 0 },
+        { "type": "checkbox", "id": "default_selected", "label": "Pre-select this product on page load", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bundle Builder",
+      "blocks": [
+        { "type": "product" },
+        { "type": "product" },
+        { "type": "product" },
+        { "type": "product" }
+      ]
+    }
+  ]
+}
+{% endschema %}

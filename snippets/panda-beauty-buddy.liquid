@@ -1,0 +1,895 @@
+<!-- ============================================
+     🐼 PANDA BEAUTY BUDDY
+     Floating Animated Beauty Assistant
+============================================= -->
+
+<style>
+  /* ================================
+     MAIN WRAPPER
+  ================================= */
+  .panda-buddy {
+    position: fixed;
+    right: 24px;
+  bottom: 55px;
+
+    /* PANDA AREA BIGGER */
+    width: 125px;
+    height: 135px;
+
+    z-index: 99999;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+
+  /* ================================
+     PANDA IMAGE
+  ================================= */
+  .panda-buddy__character {
+    position: relative;
+
+    /* BIGGER PANDA */
+    width: 105px;
+    height: 105px;
+
+    margin-left: auto;
+    margin-right: 2px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    animation:
+      pandaFloat 3.2s ease-in-out infinite,
+      pandaBreath 4s ease-in-out infinite;
+
+    transform-origin: center bottom;
+
+    filter:
+      drop-shadow(0 8px 12px rgba(0,0,0,.16));
+  }
+
+
+  .panda-buddy__character img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    display: block;
+  }
+
+
+  /* ================================
+     FLOAT ANIMATION
+  ================================= */
+  @keyframes pandaFloat {
+
+    0%, 100% {
+      transform: translateY(0) rotate(0deg);
+    }
+
+    25% {
+      transform: translateY(-7px) rotate(-2deg);
+    }
+
+    50% {
+      transform: translateY(-11px) rotate(0deg);
+    }
+
+    75% {
+      transform: translateY(-6px) rotate(2deg);
+    }
+
+  }
+
+
+  @keyframes pandaBreath {
+
+    0%, 100% {
+      scale: 1;
+    }
+
+    50% {
+      scale: 1.025;
+    }
+
+  }
+
+
+  /* ================================
+     HOVER EFFECT
+  ================================= */
+  .panda-buddy:hover .panda-buddy__character {
+
+    animation: pandaHappy 0.7s ease-in-out;
+
+    filter:
+      drop-shadow(0 12px 18px rgba(0,0,0,.22));
+  }
+
+
+  @keyframes pandaHappy {
+
+    0% {
+      transform: rotate(0) scale(1);
+    }
+
+    25% {
+      transform: rotate(-7deg) scale(1.08);
+    }
+
+    50% {
+      transform: rotate(7deg) scale(1.1);
+    }
+
+    75% {
+      transform: rotate(-4deg) scale(1.06);
+    }
+
+    100% {
+      transform: rotate(0) scale(1);
+    }
+
+  }
+
+
+  /* ================================
+     PINK GLOW
+  ================================= */
+  .panda-buddy__glow {
+
+    position: absolute;
+
+    width: 90px;
+    height: 90px;
+
+    right: 7px;
+    bottom: 15px;
+
+    background: rgba(255,126,170,.18);
+
+    border-radius: 50%;
+
+    filter: blur(12px);
+
+    animation:
+      pandaGlow 2.5s ease-in-out infinite;
+
+    pointer-events: none;
+  }
+
+
+  @keyframes pandaGlow {
+
+    0%,100% {
+      transform: scale(.85);
+      opacity: .35;
+    }
+
+    50% {
+      transform: scale(1.15);
+      opacity: .7;
+    }
+
+  }
+
+
+  /* ================================
+     SPARKLES
+  ================================= */
+  .panda-sparkle {
+
+    position: absolute;
+
+    font-size: 15px;
+
+    pointer-events: none;
+
+    z-index: 3;
+  }
+
+
+  .panda-sparkle--1 {
+
+    top: 3px;
+    left: 4px;
+
+    animation:
+      sparkleOne 2.4s ease-in-out infinite;
+  }
+
+
+  .panda-sparkle--2 {
+
+    top: 30px;
+    right: -2px;
+
+    font-size: 11px;
+
+    animation:
+      sparkleTwo 2s ease-in-out infinite;
+  }
+
+
+  .panda-sparkle--3 {
+
+    bottom: 27px;
+    left: 0;
+
+    font-size: 10px;
+
+    animation:
+      sparkleThree 2.8s ease-in-out infinite;
+  }
+
+
+  @keyframes sparkleOne {
+
+    0%,100% {
+      opacity: 0;
+      transform: scale(.5) rotate(0);
+    }
+
+    50% {
+      opacity: 1;
+      transform: scale(1.2) rotate(25deg);
+    }
+
+  }
+
+
+  @keyframes sparkleTwo {
+
+    0%,100% {
+      opacity: .2;
+      transform:
+        translateY(3px)
+        scale(.7);
+    }
+
+    50% {
+      opacity: 1;
+      transform:
+        translateY(-5px)
+        scale(1.1);
+    }
+
+  }
+
+
+  @keyframes sparkleThree {
+
+    0%,100% {
+      opacity: 0;
+      transform: translateX(0);
+    }
+
+    50% {
+      opacity: 1;
+      transform: translateX(-5px);
+    }
+
+  }
+
+
+  /* ================================
+     SPEECH BUBBLE
+  ================================= */
+  .panda-buddy__bubble {
+
+    position: absolute;
+
+    right: 100px;
+    bottom: 105px;
+
+    width: 245px;
+
+    background: rgba(255,255,255,.98);
+
+    border: 1px solid rgba(0,0,0,.07);
+
+    border-radius: 18px;
+
+    padding: 17px;
+
+    box-shadow:
+      0 15px 45px rgba(0,0,0,.15);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform:
+      translateY(12px)
+      scale(.92);
+
+    transform-origin:
+      bottom right;
+
+    transition:
+      opacity .3s ease,
+      visibility .3s ease,
+      transform .3s cubic-bezier(.34,1.56,.64,1);
+  }
+
+
+  .panda-buddy.active
+  .panda-buddy__bubble {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+
+
+  /* ================================
+     BUBBLE ARROW
+  ================================= */
+  .panda-buddy__bubble::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: 28px;
+    bottom: -8px;
+
+    width: 16px;
+    height: 16px;
+
+    background: #fff;
+
+    transform: rotate(45deg);
+
+    border-right:
+      1px solid rgba(0,0,0,.05);
+
+    border-bottom:
+      1px solid rgba(0,0,0,.05);
+  }
+
+
+  /* ================================
+     CLOSE BUTTON
+  ================================= */
+  .panda-buddy__close {
+
+    position: absolute;
+
+    top: 8px;
+    right: 8px;
+
+    width: 27px;
+    height: 27px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 0;
+
+    border-radius: 50%;
+
+    background: #f6f6f6;
+
+    color: #333;
+
+    font-size: 17px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    z-index: 10;
+
+    transition:
+      background .2s ease,
+      transform .2s ease;
+  }
+
+
+  .panda-buddy__close:hover {
+
+    background: #ffe7ee;
+
+    transform:
+      rotate(90deg)
+      scale(1.08);
+  }
+
+
+  /* ================================
+     TITLE
+  ================================= */
+  .panda-buddy__bubble-title {
+
+    padding-right: 28px;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    line-height: 1.35;
+
+    color: #222;
+
+    margin-bottom: 5px;
+  }
+
+
+  /* ================================
+     DESCRIPTION
+  ================================= */
+  .panda-buddy__bubble-text {
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+    color: #777;
+
+    margin-bottom: 12px;
+
+    padding-right: 4px;
+  }
+
+
+  /* ================================
+     BUTTONS
+  ================================= */
+  .panda-buddy__buttons {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+  }
+
+
+  .panda-buddy__btn {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    width: 100%;
+
+    padding: 9px 11px;
+
+    border: 0;
+
+    border-radius: 10px;
+
+    background: #fff4f7;
+
+    color: #222;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+      transform .2s ease,
+      background .2s ease,
+      box-shadow .2s ease;
+  }
+
+
+  .panda-buddy__btn:hover {
+
+    transform:
+      translateX(-3px);
+
+    background: #ffe7ee;
+
+    box-shadow:
+      0 5px 14px rgba(0,0,0,.07);
+  }
+
+
+  .panda-buddy__btn-icon {
+
+    width: 27px;
+    height: 27px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #fff;
+
+    border-radius: 50%;
+
+    font-size: 14px;
+
+    flex-shrink: 0;
+  }
+
+
+  /* ================================
+     NOTIFICATION DOT
+  ================================= */
+  .panda-buddy__notification {
+
+    position: absolute;
+
+    right: 4px;
+    top: 8px;
+
+    width: 13px;
+    height: 13px;
+
+    background: #ff5c8a;
+
+    border:
+      3px solid #fff;
+
+    border-radius: 50%;
+
+    animation:
+      notificationPulse 1.8s infinite;
+
+    z-index: 10;
+  }
+
+
+  @keyframes notificationPulse {
+
+    0% {
+      box-shadow:
+        0 0 0 0
+        rgba(255,92,138,.55);
+    }
+
+    70% {
+      box-shadow:
+        0 0 0 9px
+        rgba(255,92,138,0);
+    }
+
+    100% {
+      box-shadow:
+        0 0 0 0
+        rgba(255,92,138,0);
+    }
+
+  }
+
+
+  /* ================================
+     MOBILE
+  ================================= */
+  @media screen and (max-width: 749px) {
+
+    .panda-buddy {
+
+      right: 10px;
+  bottom: 35px;
+
+      width: 100px;
+      height: 110px;
+    }
+
+
+    .panda-buddy__character {
+
+      width: 85px;
+      height: 85px;
+    }
+
+
+    .panda-buddy__glow {
+
+      width: 75px;
+      height: 75px;
+
+      right: 5px;
+    }
+
+
+    .panda-buddy__bubble {
+
+      right: 75px;
+      bottom: 82px;
+
+      width: 225px;
+
+      padding: 14px;
+
+      border-radius: 16px;
+    }
+
+
+    .panda-buddy__bubble-title {
+
+      font-size: 14px;
+    }
+
+
+    .panda-buddy__bubble-text {
+
+      font-size: 11px;
+    }
+
+
+    .panda-buddy__btn {
+
+      padding: 8px 9px;
+
+      font-size: 11px;
+    }
+
+  }
+
+
+  /* ================================
+     REDUCED MOTION
+  ================================= */
+  @media (prefers-reduced-motion: reduce) {
+
+    .panda-buddy__character,
+    .panda-buddy__glow,
+    .panda-sparkle,
+    .panda-buddy__notification {
+
+      animation: none !important;
+    }
+
+  }
+
+</style>
+
+
+<!-- ============================================
+     PANDA BEAUTY BUDDY
+============================================= -->
+
+<div
+  class="panda-buddy"
+  id="pandaBeautyBuddy"
+  role="button"
+  tabindex="0"
+  aria-label="Open Beauty Buddy"
+>
+
+
+  <!-- GLOW -->
+  <div class="panda-buddy__glow"></div>
+
+
+  <!-- SPARKLES -->
+  <span class="panda-sparkle panda-sparkle--1">
+    ✦
+  </span>
+
+  <span class="panda-sparkle panda-sparkle--2">
+    ✧
+  </span>
+
+  <span class="panda-sparkle panda-sparkle--3">
+    ✦
+  </span>
+
+
+  <!-- NOTIFICATION -->
+  <span class="panda-buddy__notification"></span>
+
+
+  <!-- ==========================================
+       POPUP
+  =========================================== -->
+  <div class="panda-buddy__bubble">
+
+
+    <!-- CLOSE BUTTON -->
+    <button
+      type="button"
+      class="panda-buddy__close"
+      id="pandaBuddyClose"
+      aria-label="Close"
+    >
+      ×
+    </button>
+
+
+    <!-- TITLE -->
+    <div class="panda-buddy__bubble-title">
+      🐼 Need help choosing your skincare?
+    </div>
+
+
+    <!-- TEXT -->
+    <div class="panda-buddy__bubble-text">
+      Your Beauty Buddy is here to help you find the perfect product ✨
+    </div>
+
+
+    <!-- BUTTONS -->
+    <div class="panda-buddy__buttons">
+
+
+      <!-- WHATSAPP -->
+      <a
+        href="https://wa.me/916355948358"
+        target="_blank"
+        rel="noopener"
+        class="panda-buddy__btn"
+        onclick="event.stopPropagation();"
+      >
+
+        <span class="panda-buddy__btn-icon">
+          💬
+        </span>
+
+        <span>
+          Chat With Us
+        </span>
+
+      </a>
+
+
+      <!-- PRODUCT RECOMMENDATION -->
+      <a
+        href="/collections/all"
+        class="panda-buddy__btn"
+        onclick="event.stopPropagation();"
+      >
+
+        <span class="panda-buddy__btn-icon">
+          ✨
+        </span>
+
+        <span>
+          Find My Product
+        </span>
+
+      </a>
+
+
+    </div>
+
+  </div>
+
+
+  <!-- ==========================================
+       PANDA
+  =========================================== -->
+  <div class="panda-buddy__character">
+
+    <img
+      src="https://cdn.shopify.com/s/files/1/0834/0445/6152/files/ChatGPT_Image_Aug_24_2026_02_53_52_PM.png?v=1787563446"
+      alt="Beauty Buddy Panda"
+      loading="lazy"
+    >
+
+  </div>
+
+
+</div>
+
+
+<script>
+
+(function() {
+
+  const panda =
+    document.getElementById('pandaBeautyBuddy');
+
+  const closeButton =
+    document.getElementById('pandaBuddyClose');
+
+
+  if (!panda) return;
+
+
+  /* ==========================================
+     PANDA CLICK
+  =========================================== */
+
+  panda.addEventListener('click', function(e) {
+
+    /* Ignore links */
+    if (e.target.closest('a')) return;
+
+    /* Ignore close button */
+    if (e.target.closest('.panda-buddy__close')) return;
+
+    panda.classList.toggle('active');
+
+  });
+
+
+  /* ==========================================
+     CLOSE BUTTON
+  =========================================== */
+
+  if (closeButton) {
+
+    closeButton.addEventListener(
+      'click',
+      function(e) {
+
+        e.preventDefault();
+
+        e.stopPropagation();
+
+        panda.classList.remove('active');
+
+      }
+    );
+
+  }
+
+
+  /* ==========================================
+     KEYBOARD SUPPORT
+  =========================================== */
+
+  panda.addEventListener('keydown', function(e) {
+
+    if (
+      e.key === 'Enter' ||
+      e.key === ' '
+    ) {
+
+      e.preventDefault();
+
+      panda.classList.toggle('active');
+
+    }
+
+  });
+
+
+  /* ==========================================
+     CLICK OUTSIDE
+  =========================================== */
+
+  document.addEventListener(
+    'click',
+    function(e) {
+
+      if (!panda.contains(e.target)) {
+
+        panda.classList.remove('active');
+
+      }
+
+    }
+  );
+
+
+  /* ==========================================
+     AUTO OPEN
+  =========================================== */
+
+  setTimeout(function() {
+
+    panda.classList.add('active');
+
+
+    setTimeout(function() {
+
+      panda.classList.remove('active');
+
+    }, 5000);
+
+  }, 3500);
+
+
+})();
+
+</script>

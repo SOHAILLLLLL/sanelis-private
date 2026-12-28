@@ -1,0 +1,1423 @@
+<section class="clarabright-showcase-{{ section.id }}">
+
+  {% assign combo_product = section.settings.product %}
+
+  <div class="clarabright-showcase-inner">
+
+    <!-- LEFT SIDE : PRODUCT IMAGE -->
+
+    <div class="clarabright-showcase-visual">
+
+      {% if combo_product != blank and combo_product.featured_image != blank %}
+
+        <div class="clarabright-image-card">
+
+          <div class="clarabright-soft-glow"></div>
+
+          <div class="clarabright-image-inner">
+
+            <img
+              src="{{ combo_product.featured_image | image_url: width: 1400 }}"
+              alt="{{ combo_product.title | escape }}"
+              width="{{ combo_product.featured_image.width }}"
+              height="{{ combo_product.featured_image.height }}"
+              loading="lazy"
+            >
+
+          </div>
+
+
+          {% if section.settings.badge != blank %}
+
+            <span class="clarabright-badge">
+
+              <span class="clarabright-badge-text">
+                {{ section.settings.badge }}
+              </span>
+
+            </span>
+
+          {% endif %}
+
+        </div>
+
+      {% else %}
+
+        <div class="clarabright-no-product">
+          <span>Please select a product</span>
+        </div>
+
+      {% endif %}
+
+    </div>
+
+
+    <!-- RIGHT SIDE : CONTENT -->
+
+    <div class="clarabright-showcase-content">
+
+
+      {% if section.settings.small_heading != blank %}
+
+        <div class="clarabright-small-heading">
+          {{ section.settings.small_heading }}
+        </div>
+
+      {% endif %}
+
+
+      {% if section.settings.heading != blank %}
+
+        <h2 class="clarabright-title">
+          {{ section.settings.heading }}
+        </h2>
+
+      {% endif %}
+
+
+      {% if section.settings.description != blank %}
+
+        <div class="clarabright-description">
+          {{ section.settings.description }}
+        </div>
+
+      {% endif %}
+
+
+      {% if combo_product != blank %}
+
+        <h3 class="clarabright-product-title">
+          {{ combo_product.title }}
+        </h3>
+
+      {% endif %}
+
+
+      <!-- BENEFITS -->
+
+      <div class="clarabright-benefits">
+
+        {% if section.settings.benefit_1 != blank %}
+
+          <div class="clarabright-benefit">
+
+            <span class="clarabright-benefit-dot"></span>
+
+            <span>
+              {{ section.settings.benefit_1 }}
+            </span>
+
+          </div>
+
+        {% endif %}
+
+
+        {% if section.settings.benefit_2 != blank %}
+
+          <div class="clarabright-benefit">
+
+            <span class="clarabright-benefit-dot"></span>
+
+            <span>
+              {{ section.settings.benefit_2 }}
+            </span>
+
+          </div>
+
+        {% endif %}
+
+
+        {% if section.settings.benefit_3 != blank %}
+
+          <div class="clarabright-benefit">
+
+            <span class="clarabright-benefit-dot"></span>
+
+            <span>
+              {{ section.settings.benefit_3 }}
+            </span>
+
+          </div>
+
+        {% endif %}
+
+      </div>
+
+
+      <!-- PRICE + ADD TO CART -->
+
+      {% if combo_product != blank %}
+
+        {% assign combo_variant = combo_product.selected_or_first_available_variant %}
+
+
+        <div class="clarabright-price-row">
+
+          <span class="clarabright-price">
+            {{ combo_product.price | money }}
+          </span>
+
+
+          {% if combo_product.compare_at_price > combo_product.price %}
+
+            <span class="clarabright-compare">
+              {{ combo_product.compare_at_price | money }}
+            </span>
+
+            <span class="clarabright-save">
+              SAVE
+            </span>
+
+          {% endif %}
+
+        </div>
+
+
+        <!-- SHOPIFY PRODUCT FORM -->
+
+        <product-form class="clarabright-form-wrapper">
+
+          {% form 'product', combo_product, class: 'clarabright-form' %}
+
+            <input
+              type="hidden"
+              name="id"
+              value="{{ combo_variant.id }}"
+            >
+
+            <input
+              type="hidden"
+              name="quantity"
+              value="1"
+            >
+
+
+            <button
+              type="submit"
+              class="clarabright-button"
+              {% unless combo_variant.available %}
+                disabled
+              {% endunless %}
+            >
+
+              {% if combo_variant.available %}
+
+                <span class="clarabright-button-text">
+                  {{ section.settings.button_text }}
+                </span>
+
+                <span class="clarabright-arrow">
+                  →
+                </span>
+
+              {% else %}
+
+                <span class="clarabright-button-text">
+                  Sold Out
+                </span>
+
+              {% endif %}
+
+            </button>
+
+          {% endform %}
+
+        </product-form>
+
+      {% endif %}
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<style>
+
+/* =========================================================
+   MAIN SECTION
+========================================================= */
+
+.clarabright-showcase-{{ section.id }} {
+
+  width: 100%;
+
+  padding: 75px 20px;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 8% 45%,
+      rgba(215, 195, 236, 0.48),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 92% 15%,
+      rgba(235, 222, 247, 0.70),
+      transparent 35%
+    ),
+    #faf8fd;
+
+}
+
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+.clarabright-showcase-inner {
+
+  width: 100%;
+
+  max-width: 1280px;
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.08fr)
+    minmax(0, 0.92fr);
+
+  align-items: center;
+
+  gap: 70px;
+
+}
+
+
+/* =========================================================
+   IMAGE AREA
+========================================================= */
+
+.clarabright-showcase-visual {
+
+  position: relative;
+
+  width: 100%;
+
+}
+
+
+.clarabright-image-card {
+
+  position: relative;
+
+  width: 100%;
+
+  overflow: hidden;
+
+  border-radius: 30px;
+
+  background: #eee7f7;
+
+  box-shadow: none;
+
+  transform: translateY(0);
+
+  transition: transform .4s ease;
+
+}
+
+
+.clarabright-image-card:hover {
+
+  transform: translateY(-3px);
+
+  box-shadow: none;
+
+}
+
+
+/* =========================================================
+   PRODUCT IMAGE
+========================================================= */
+
+.clarabright-image-inner {
+
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 1 / 0.88;
+
+  overflow: hidden;
+
+}
+
+
+.clarabright-image-inner img {
+
+  display: block;
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform .7s ease;
+
+}
+
+
+.clarabright-image-card:hover
+.clarabright-image-inner img {
+
+  transform: scale(1.035);
+
+}
+
+
+/* =========================================================
+   SOFT LIGHT
+========================================================= */
+
+.clarabright-soft-glow {
+
+  position: absolute;
+
+  width: 260px;
+
+  height: 260px;
+
+  top: -100px;
+
+  right: -100px;
+
+  border-radius: 50%;
+
+  background: rgba(255,255,255,.24);
+
+  filter: blur(55px);
+
+  z-index: 2;
+
+  pointer-events: none;
+
+}
+
+
+/* =========================================================
+   PREMIUM COMBO OFFER BADGE
+========================================================= */
+
+.clarabright-badge {
+
+  position: absolute;
+
+  top: 20px;
+
+  left: 20px;
+
+  z-index: 10;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 10px 19px;
+
+  min-height: 38px;
+
+  border-radius: 50px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #f7effd 100%
+    );
+
+  color: #694384;
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.1px;
+
+  line-height: 1;
+
+  text-transform: uppercase;
+
+  border: 1px solid rgba(105,67,132,.18);
+
+  box-shadow: none;
+
+  overflow: hidden;
+
+  animation:
+    comboBadgeFloat-{{ section.id }}
+    3s ease-in-out infinite;
+
+}
+
+
+/* =========================================================
+   BADGE TEXT
+========================================================= */
+
+.clarabright-badge-text {
+
+  position: relative;
+
+  z-index: 3;
+
+}
+
+
+/* =========================================================
+   BADGE DOT
+========================================================= */
+
+.clarabright-badge::before {
+
+  content: "";
+
+  width: 7px;
+
+  height: 7px;
+
+  min-width: 7px;
+
+  margin-right: 9px;
+
+  border-radius: 50%;
+
+  background: #8c5eaa;
+
+  animation:
+    comboBadgePulse-{{ section.id }}
+    1.8s ease-in-out infinite;
+
+}
+
+
+/* =========================================================
+   BADGE SHINE
+========================================================= */
+
+.clarabright-badge::after {
+
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+
+  left: -130%;
+
+  width: 65%;
+
+  height: 100%;
+
+  background:
+    linear-gradient(
+      110deg,
+      transparent,
+      rgba(255,255,255,.9),
+      transparent
+    );
+
+  transform: skewX(-20deg);
+
+  animation:
+    comboBadgeShine-{{ section.id }}
+    3.2s ease-in-out infinite;
+
+}
+
+
+/* =========================================================
+   BADGE FLOAT
+========================================================= */
+
+@keyframes comboBadgeFloat-{{ section.id }} {
+
+  0%,
+  100% {
+
+    transform: translateY(0);
+
+  }
+
+  50% {
+
+    transform: translateY(-3px);
+
+  }
+
+}
+
+
+/* =========================================================
+   BADGE PULSE
+========================================================= */
+
+@keyframes comboBadgePulse-{{ section.id }} {
+
+  0%,
+  100% {
+
+    transform: scale(1);
+
+    opacity: 1;
+
+  }
+
+  50% {
+
+    transform: scale(1.45);
+
+    opacity: .55;
+
+  }
+
+}
+
+
+/* =========================================================
+   BADGE SHINE
+========================================================= */
+
+@keyframes comboBadgeShine-{{ section.id }} {
+
+  0% {
+
+    left: -130%;
+
+  }
+
+  45%,
+  100% {
+
+    left: 150%;
+
+  }
+
+}
+
+
+/* =========================================================
+   EMPTY PRODUCT
+========================================================= */
+
+.clarabright-no-product {
+
+  width: 100%;
+
+  min-height: 500px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 30px;
+
+  background: #eee8f6;
+
+  color: #766d7d;
+
+  font-size: 14px;
+
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.clarabright-showcase-content {
+
+  width: 100%;
+
+  max-width: 540px;
+
+}
+
+
+/* =========================================================
+   SMALL HEADING
+========================================================= */
+
+.clarabright-small-heading {
+
+  margin-bottom: 14px;
+
+  color: #79569a;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  letter-spacing: 2.5px;
+
+  line-height: 1.3;
+
+  text-transform: uppercase;
+
+}
+
+
+/* =========================================================
+   MAIN TITLE
+========================================================= */
+
+.clarabright-title {
+
+  margin: 0;
+
+  color: #25202b;
+
+  font-size: clamp(38px, 4vw, 58px);
+
+  font-weight: 600;
+
+  line-height: 1.04;
+
+  letter-spacing: -2px;
+
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.clarabright-description {
+
+  margin-top: 22px;
+
+  max-width: 500px;
+
+  color: #706978;
+
+  font-size: 16px;
+
+  line-height: 1.75;
+
+}
+
+
+.clarabright-description p {
+
+  margin: 0;
+
+}
+
+
+/* =========================================================
+   PRODUCT TITLE
+========================================================= */
+
+.clarabright-product-title {
+
+  margin: 25px 0 0;
+
+  color: #302838;
+
+  font-size: 20px;
+
+  font-weight: 600;
+
+  line-height: 1.35;
+
+}
+
+
+/* =========================================================
+   BENEFITS
+========================================================= */
+
+.clarabright-benefits {
+
+  margin-top: 25px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 13px;
+
+}
+
+
+.clarabright-benefit {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  color: #443b4c;
+
+  font-size: 14px;
+
+  font-weight: 500;
+
+  line-height: 1.4;
+
+}
+
+
+.clarabright-benefit-dot {
+
+  width: 9px;
+
+  height: 9px;
+
+  min-width: 9px;
+
+  border-radius: 50%;
+
+  background: #8b62aa;
+
+  box-shadow: none;
+
+}
+
+
+/* =========================================================
+   PRICE
+========================================================= */
+
+.clarabright-price-row {
+
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-top: 30px;
+
+}
+
+
+.clarabright-price {
+
+  color: #28212f;
+
+  font-size: 28px;
+
+  font-weight: 700;
+
+  line-height: 1;
+
+}
+
+
+.clarabright-compare {
+
+  color: #aaa2af;
+
+  font-size: 16px;
+
+  text-decoration: line-through;
+
+}
+
+
+.clarabright-save {
+
+  padding: 5px 9px;
+
+  border-radius: 5px;
+
+  background: #eadff2;
+
+  color: #70468d;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 1px;
+
+}
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.clarabright-form-wrapper {
+
+  display: block;
+
+  width: 100%;
+
+  margin-top: 22px;
+
+}
+
+
+.clarabright-form {
+
+  display: block;
+
+  width: 100%;
+
+}
+
+
+/* =========================================================
+   PREMIUM ADD TO CART BUTTON
+========================================================= */
+
+.clarabright-button {
+
+  position: relative;
+
+  width: 100%;
+
+  max-width: 360px;
+
+  min-height: 58px;
+
+  padding: 7px 8px 7px 26px;
+
+  border: 1px solid #6f4a8b;
+
+  border-radius: 50px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #2d2135 0%,
+      #4b315d 100%
+    );
+
+  color: #ffffff;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  font-family: inherit;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  letter-spacing: .2px;
+
+  line-height: 1;
+
+  cursor: pointer;
+
+  overflow: hidden;
+
+  box-shadow: none;
+
+  transition:
+    background .35s ease,
+    transform .35s ease,
+    border-color .35s ease;
+
+}
+
+
+/* =========================================================
+   BUTTON SHINE
+========================================================= */
+
+.clarabright-button::before {
+
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+
+  left: -120%;
+
+  width: 60%;
+
+  height: 100%;
+
+  background:
+    linear-gradient(
+      110deg,
+      transparent,
+      rgba(255,255,255,.18),
+      transparent
+    );
+
+  transform: skewX(-20deg);
+
+  transition: left .6s ease;
+
+}
+
+
+.clarabright-button:hover::before {
+
+  left: 150%;
+
+}
+
+
+/* =========================================================
+   BUTTON HOVER
+========================================================= */
+
+.clarabright-button:hover {
+
+  background:
+    linear-gradient(
+      135deg,
+      #6d4788 0%,
+      #8a61a4 100%
+    );
+
+  border-color: #8a61a4;
+
+  transform: translateY(-2px);
+
+  box-shadow: none;
+
+}
+
+
+/* =========================================================
+   BUTTON TEXT
+========================================================= */
+
+.clarabright-button-text {
+
+  position: relative;
+
+  z-index: 2;
+
+}
+
+
+/* =========================================================
+   BUTTON ARROW
+========================================================= */
+
+.clarabright-arrow {
+
+  position: relative;
+
+  z-index: 2;
+
+  width: 42px;
+
+  height: 42px;
+
+  min-width: 42px;
+
+  border-radius: 50%;
+
+  background: rgba(255,255,255,.12);
+
+  border: 1px solid rgba(255,255,255,.18);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 18px;
+
+  line-height: 1;
+
+  transition:
+    transform .35s ease,
+    background .35s ease;
+
+}
+
+
+.clarabright-button:hover
+.clarabright-arrow {
+
+  transform: translateX(4px);
+
+  background: rgba(255,255,255,.22);
+
+}
+
+
+/* =========================================================
+   DISABLED BUTTON
+========================================================= */
+
+.clarabright-button:disabled {
+
+  opacity: .5;
+
+  cursor: not-allowed;
+
+  transform: none;
+
+  box-shadow: none;
+
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media screen and (max-width: 990px) {
+
+  .clarabright-showcase-{{ section.id }} {
+
+    padding: 55px 18px;
+
+  }
+
+
+  .clarabright-showcase-inner {
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr);
+
+    gap: 40px;
+
+  }
+
+
+  .clarabright-title {
+
+    font-size: 40px;
+
+  }
+
+
+  .clarabright-description {
+
+    font-size: 15px;
+
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media screen and (max-width: 749px) {
+
+  .clarabright-showcase-{{ section.id }} {
+
+    padding: 40px 15px;
+
+  }
+
+
+  .clarabright-showcase-inner {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 30px;
+
+  }
+
+
+  .clarabright-showcase-visual {
+
+    width: 100%;
+
+  }
+
+
+  .clarabright-showcase-content {
+
+    width: 100%;
+
+    max-width: none;
+
+  }
+
+
+  .clarabright-image-card {
+
+    border-radius: 22px;
+
+  }
+
+
+  .clarabright-image-inner {
+
+    aspect-ratio: 1 / 1;
+
+  }
+
+
+  /* MOBILE BADGE */
+
+  .clarabright-badge {
+
+    top: 14px;
+
+    left: 14px;
+
+    padding: 9px 14px;
+
+    min-height: 34px;
+
+    font-size: 9px;
+
+    letter-spacing: .8px;
+
+  }
+
+
+  .clarabright-badge::before {
+
+    width: 6px;
+
+    height: 6px;
+
+    min-width: 6px;
+
+    margin-right: 7px;
+
+  }
+
+
+  /* CONTENT */
+
+  .clarabright-small-heading {
+
+    margin-bottom: 10px;
+
+    font-size: 10px;
+
+    letter-spacing: 1.8px;
+
+  }
+
+
+  .clarabright-title {
+
+    font-size: 34px;
+
+    line-height: 1.08;
+
+    letter-spacing: -1px;
+
+  }
+
+
+  .clarabright-description {
+
+    margin-top: 15px;
+
+    font-size: 14px;
+
+    line-height: 1.65;
+
+  }
+
+
+  .clarabright-product-title {
+
+    margin-top: 18px;
+
+    font-size: 17px;
+
+  }
+
+
+  .clarabright-benefits {
+
+    margin-top: 20px;
+
+    gap: 11px;
+
+  }
+
+
+  .clarabright-benefit {
+
+    font-size: 13px;
+
+  }
+
+
+  .clarabright-price-row {
+
+    margin-top: 23px;
+
+  }
+
+
+  .clarabright-price {
+
+    font-size: 24px;
+
+  }
+
+
+  .clarabright-compare {
+
+    font-size: 14px;
+
+  }
+
+
+  /* MOBILE BUTTON */
+
+  .clarabright-button {
+
+    max-width: 100%;
+
+    min-height: 53px;
+
+    padding-left: 23px;
+
+  }
+
+
+  .clarabright-arrow {
+
+    width: 37px;
+
+    height: 37px;
+
+    min-width: 37px;
+
+  }
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .clarabright-badge {
+
+    animation: none;
+
+  }
+
+  .clarabright-badge::before {
+
+    animation: none;
+
+  }
+
+  .clarabright-badge::after {
+
+    animation: none;
+
+  }
+
+  .clarabright-image-inner img {
+
+    transition: none;
+
+  }
+
+}
+
+</style>
+
+
+{% schema %}
+
+{
+  "name": "Combo Product Showcase",
+
+  "settings": [
+
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Select Combo Product"
+    },
+
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge",
+      "default": "COMBO OFFER"
+    },
+
+    {
+      "type": "text",
+      "id": "small_heading",
+      "label": "Small Heading",
+      "default": "CLARABRIGHT SKINCARE"
+    },
+
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Main Heading",
+      "default": "Your Daily Glow Ritual"
+    },
+
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>A perfect skincare duo designed to refresh, cleanse and care for your skin every day.</p>"
+    },
+
+    {
+      "type": "text",
+      "id": "benefit_1",
+      "label": "Benefit 1",
+      "default": "Gentle daily cleansing"
+    },
+
+    {
+      "type": "text",
+      "id": "benefit_2",
+      "label": "Benefit 2",
+      "default": "Brightening skincare routine"
+    },
+
+    {
+      "type": "text",
+      "id": "benefit_3",
+      "label": "Benefit 3",
+      "default": "Suitable for all skin types"
+    },
+
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Add Combo to Cart"
+    }
+
+  ],
+
+  "presets": [
+    {
+      "name": "Combo Product Showcase"
+    }
+  ]
+
+}
+
+{% endschema %}

@@ -1,0 +1,309 @@
+{% comment %}
+  Products Grid Section - Best Sellers / New Arrivals / Shop All
+  Upload this file to: Shopify Admin > Online Store > Themes > Edit Code > Sections
+  File name: products-grid-section.liquid
+  Then add it to your page via Customize > Add section
+{% endcomment %}
+
+<section class="senses-products-section" id="senses-products-{{ section.id }}">
+  <div class="senses-products-inner">
+
+    <h2 class="senses-products-heading">{{ section.settings.heading }}</h2>
+
+    <div class="senses-products-grid">
+
+      <!-- LEFT: Big Card -->
+      <div class="senses-card senses-card--large">
+        <a href="{{ section.settings.card1_link }}">
+          <div class="senses-card__img-wrap">
+            {%- if section.settings.card1_image != blank -%}
+              <img
+                src="{{ section.settings.card1_image | image_url: width: 1200 }}"
+                alt="{{ section.settings.card1_title }}"
+                loading="lazy"
+                width="1200"
+                height="800"
+              >
+            {%- else -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
+          <div class="senses-card__label">
+            <span>{{ section.settings.card1_title }}</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- RIGHT: Two stacked cards -->
+      <div class="senses-cards-stack">
+
+        <!-- TOP RIGHT -->
+        <div class="senses-card senses-card--small">
+          <a href="{{ section.settings.card2_link }}">
+            <div class="senses-card__img-wrap">
+              {%- if section.settings.card2_image != blank -%}
+                <img
+                  src="{{ section.settings.card2_image | image_url: width: 800 }}"
+                  alt="{{ section.settings.card2_title }}"
+                  loading="lazy"
+                  width="800"
+                  height="500"
+                >
+              {%- else -%}
+                {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </div>
+            <div class="senses-card__label">
+              <span>{{ section.settings.card2_title }}</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- BOTTOM RIGHT -->
+        <div class="senses-card senses-card--small">
+          <a href="{{ section.settings.card3_link }}">
+            <div class="senses-card__img-wrap">
+              {%- if section.settings.card3_image != blank -%}
+                <img
+                  src="{{ section.settings.card3_image | image_url: width: 800 }}"
+                  alt="{{ section.settings.card3_title }}"
+                  loading="lazy"
+                  width="800"
+                  height="500"
+                >
+              {%- else -%}
+                {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </div>
+            <div class="senses-card__label">
+              <span>{{ section.settings.card3_title }}</span>
+            </div>
+          </a>
+        </div>
+
+      </div><!-- /senses-cards-stack -->
+
+    </div><!-- /senses-products-grid -->
+
+  </div>
+</section>
+
+<style>
+  .senses-products-section {
+    padding: 48px 20px;
+    background: #fff;
+    font-family: 'Gill Sans', 'Trebuchet MS', sans-serif;
+  }
+
+  .senses-products-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .senses-products-heading {
+    text-align: center;
+    font-size: clamp(18px, 2.5vw, 28px);
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #111;
+    margin: 0 0 36px;
+  }
+
+  /* ─── Grid ─── */
+  .senses-products-grid {
+    display: grid;
+    grid-template-columns: 1fr 0.54fr;
+    gap: 14px;
+    align-items: stretch;
+  }
+
+  .senses-cards-stack {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 14px;
+  }
+
+  /* ─── Card base ─── */
+  .senses-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+  }
+
+  .senses-card a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+  }
+
+  .senses-card__img-wrap {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .senses-card__img-wrap img,
+  .senses-card__img-wrap svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+
+  .senses-card:hover .senses-card__img-wrap img {
+    transform: scale(1.04);
+  }
+
+  /* ─── Large card fixed height ─── */
+  .senses-card--large {
+    min-height: 480px;
+  }
+
+  .senses-card--large .senses-card__img-wrap {
+    height: 100%;
+  }
+
+  /* ─── Small cards ─── */
+  .senses-card--small {
+    min-height: 232px;
+  }
+
+  .senses-card--small .senses-card__img-wrap {
+    height: 100%;
+  }
+
+  /* ─── Label overlay ─── */
+  .senses-card__label {
+    position: absolute;
+    bottom: 24px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .senses-card__label span {
+    display: inline-block;
+    font-size: clamp(13px, 1.5vw, 16px);
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.45);
+  }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 768px) {
+    .senses-products-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .senses-card--large {
+      min-height: 360px;
+    }
+
+    .senses-cards-stack {
+      grid-template-rows: unset;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .senses-card--small {
+      min-height: 200px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .senses-cards-stack {
+      grid-template-columns: 1fr;
+    }
+
+    .senses-card--small {
+      min-height: 220px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Products Grid",
+  "tag": "section",
+  "class": "senses-products-section-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "PRODUCTS"
+    },
+    {
+      "type": "header",
+      "content": "Left Card (Best Sellers)"
+    },
+    {
+      "type": "image_picker",
+      "id": "card1_image",
+      "label": "Left Card Image"
+    },
+    {
+      "type": "text",
+      "id": "card1_title",
+      "label": "Left Card Label",
+      "default": "BEST SELLERS"
+    },
+    {
+      "type": "url",
+      "id": "card1_link",
+      "label": "Left Card Link"
+    },
+    {
+      "type": "header",
+      "content": "Top Right Card (New Arrivals)"
+    },
+    {
+      "type": "image_picker",
+      "id": "card2_image",
+      "label": "Top Right Card Image"
+    },
+    {
+      "type": "text",
+      "id": "card2_title",
+      "label": "Top Right Card Label",
+      "default": "NEW ARRIVALS"
+    },
+    {
+      "type": "url",
+      "id": "card2_link",
+      "label": "Top Right Card Link"
+    },
+    {
+      "type": "header",
+      "content": "Bottom Right Card (Shop All)"
+    },
+    {
+      "type": "image_picker",
+      "id": "card3_image",
+      "label": "Bottom Right Card Image"
+    },
+    {
+      "type": "text",
+      "id": "card3_title",
+      "label": "Bottom Right Card Label",
+      "default": "SHOP ALL"
+    },
+    {
+      "type": "url",
+      "id": "card3_link",
+      "label": "Bottom Right Card Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Products Grid",
+      "category": "Image"
+    }
+  ]
+}
+{% endschema %}

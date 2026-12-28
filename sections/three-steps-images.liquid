@@ -1,0 +1,552 @@
+{% schema %}
+{
+  "name": "3 Steps Images",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Mobile par arrows dikhayein",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Step Image"
+        },
+        {
+          "type": "text",
+          "id": "step",
+          "label": "Step Text",
+          "default": "Step 1"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Cleanse"
+        },
+        {
+          "type": "textarea",
+          "id": "desc",
+          "label": "Description",
+          "default": "Start with a clean face."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "3 Steps Images"
+    }
+  ]
+}
+{% endschema %}
+
+
+<section class="steps-section" id="StepsSection-{{ section.id }}">
+
+  <div
+    class="steps-wrapper"
+    id="stepsWrapper-{{ section.id }}"
+  >
+
+    {% for block in section.blocks %}
+
+      <div
+        class="step-card"
+        {{ block.shopify_attributes }}
+      >
+
+        {% if block.settings.image != blank %}
+
+          <img
+            src="{{ block.settings.image | image_url: width: 2000 }}"
+            srcset="
+              {{ block.settings.image | image_url: width: 600 }} 600w,
+              {{ block.settings.image | image_url: width: 1000 }} 1000w,
+              {{ block.settings.image | image_url: width: 1500 }} 1500w,
+              {{ block.settings.image | image_url: width: 2000 }} 2000w
+            "
+            sizes="
+              (max-width: 767px) 100vw,
+              (max-width: 991px) 100vw,
+              33.333vw
+            "
+            alt="{{ block.settings.title | escape }}"
+            class="step-bg"
+            loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+            width="{{ block.settings.image.width }}"
+            height="{{ block.settings.image.height }}"
+          >
+
+        {% else %}
+
+          <div class="step-image-placeholder">
+            Add Step Image
+          </div>
+
+        {% endif %}
+
+
+        {% comment %}
+          Extra text intentionally hidden.
+          Your uploaded step images already contain
+          Step 1 / Step 2 / product information.
+        {% endcomment %}
+
+      </div>
+
+    {% endfor %}
+
+  </div>
+
+
+  {% if section.settings.show_arrows %}
+
+    <button
+      type="button"
+      class="steps-arrow steps-arrow--prev"
+      data-steps-arrow="{{ section.id }}"
+      data-direction="-1"
+      aria-label="Previous step"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M15 6L9 12L15 18"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+
+
+    <button
+      type="button"
+      class="steps-arrow steps-arrow--next"
+      data-steps-arrow="{{ section.id }}"
+      data-direction="1"
+      aria-label="Next step"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M9 6L15 12L9 18"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+
+  {% endif %}
+
+</section>
+
+
+<style>
+
+/* ================================
+   MAIN SECTION
+================================ */
+
+.steps-section {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+
+/* ================================
+   DESKTOP
+================================ */
+
+.steps-wrapper {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+}
+
+
+/* ================================
+   STEP CARD
+================================ */
+
+.step-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  background: #f4effa;
+}
+
+
+/* ================================
+   IMAGE
+================================ */
+
+.step-bg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  /* IMPORTANT:
+     Full image visible without crop
+  */
+  object-fit: contain;
+
+  object-position: center center;
+
+  margin: 0;
+  padding: 0;
+
+  background: #f4effa;
+
+  transform: none;
+
+  transition: transform 0.35s ease;
+}
+
+
+/* Optional subtle hover */
+
+@media (min-width: 992px) {
+
+  .step-card:hover .step-bg {
+    transform: scale(1.015);
+  }
+
+}
+
+
+/* ================================
+   REMOVE OLD OVERLAY
+================================ */
+
+.step-overlay {
+  display: none !important;
+}
+
+
+/* ================================
+   REMOVE TEXT OVER IMAGE
+================================ */
+
+.step-content {
+  display: none !important;
+}
+
+
+/* ================================
+   PLACEHOLDER
+================================ */
+
+.step-image-placeholder {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f4effa;
+
+  color: #777;
+
+  font-size: 16px;
+}
+
+
+/* ================================
+   ARROWS
+================================ */
+
+.steps-arrow {
+  display: none;
+
+  position: absolute;
+
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  z-index: 20;
+
+  width: 44px;
+  height: 44px;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.95);
+
+  color: #222;
+
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+
+  padding: 0;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+
+.steps-arrow:hover {
+  background: #ffffff;
+
+  transform: translateY(-50%) scale(1.05);
+}
+
+
+.steps-arrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+
+.steps-arrow--prev {
+  left: 12px;
+}
+
+
+.steps-arrow--next {
+  right: 12px;
+}
+
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 991px) {
+
+  .steps-wrapper {
+
+    display: flex;
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    overflow-y: hidden;
+
+    scroll-snap-type: x mandatory;
+
+    scroll-behavior: smooth;
+
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: none;
+  }
+
+
+  .steps-wrapper::-webkit-scrollbar {
+    display: none;
+  }
+
+
+  .step-card {
+
+    flex: 0 0 100%;
+
+    width: 100%;
+
+    aspect-ratio: 3 / 2;
+
+    scroll-snap-align: start;
+
+    scroll-snap-stop: always;
+
+    min-height: 0;
+
+    height: auto;
+  }
+
+
+  .steps-arrow {
+    display: flex;
+  }
+
+}
+
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 767px) {
+
+  .steps-section {
+    width: 100%;
+  }
+
+
+  .steps-wrapper {
+    width: 100%;
+  }
+
+
+  .step-card {
+
+    flex: 0 0 100%;
+
+    width: 100%;
+
+    aspect-ratio: 3 / 2;
+
+    min-height: 0;
+
+    height: auto;
+  }
+
+
+  .step-bg {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    object-position: center;
+
+    background: #f4effa;
+  }
+
+
+  .steps-arrow {
+
+    width: 38px;
+    height: 38px;
+  }
+
+
+  .steps-arrow svg {
+
+    width: 18px;
+    height: 18px;
+  }
+
+
+  .steps-arrow--prev {
+    left: 8px;
+  }
+
+
+  .steps-arrow--next {
+    right: 8px;
+  }
+
+}
+
+
+/* ================================
+   VERY SMALL MOBILE
+================================ */
+
+@media (max-width: 480px) {
+
+  .step-card {
+    aspect-ratio: 3 / 2;
+  }
+
+
+  .steps-arrow {
+    width: 36px;
+    height: 36px;
+  }
+
+}
+
+</style>
+
+
+<script>
+
+(function () {
+
+  var wrapper = document.getElementById(
+    'stepsWrapper-{{ section.id }}'
+  );
+
+  if (!wrapper) return;
+
+
+  var arrows = document.querySelectorAll(
+    '[data-steps-arrow="{{ section.id }}"]'
+  );
+
+
+  arrows.forEach(function (button) {
+
+    button.addEventListener('click', function () {
+
+      var direction = parseInt(
+        button.getAttribute('data-direction'),
+        10
+      );
+
+
+      var scrollAmount = wrapper.clientWidth;
+
+
+      wrapper.scrollBy({
+        left: direction * scrollAmount,
+        behavior: 'smooth'
+      });
+
+    });
+
+  });
+
+
+  /* Prevent desktop horizontal scrolling */
+
+  function checkDesktop() {
+
+    if (window.innerWidth > 991) {
+
+      wrapper.scrollLeft = 0;
+
+    }
+
+  }
+
+
+  window.addEventListener(
+    'resize',
+    checkDesktop
+  );
+
+})();
+
+</script>

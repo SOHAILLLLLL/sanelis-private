@@ -16,7 +16,8 @@
   >
     {%- if background_image != blank -%}
       <div class="overlay-bg">
-        {%- assign image_alt = background_image.alt | default: 'product' | escape -%}
+        {%- comment -%} Decorative background behind the page title: empty alt unless the merchant sets one. {%- endcomment -%}
+        {%- assign image_alt = background_image.alt | default: '' -%}
         {% render 'responsive-image',
           type: 'banner',
           container: section_width,

@@ -60,13 +60,23 @@
                 <div class="dwell-sv-video-box">
 
                   {% if custom_video != blank %}
+                    {%- comment -%}
+                      Performance: the MP4 is not downloaded on page load. The poster is shown first,
+                      and JS sets src + plays only while the card is in the viewport (paused otherwise).
+                    {%- endcomment -%}
                     <video
-                      src="{{ custom_video }}"
-                      autoplay
+                      data-src="{{ custom_video | escape }}"
+                      data-sv-card-video
+                      {% if block.settings.poster != blank %}
+                        poster="{{ block.settings.poster | image_url: width: 600 }}"
+                      {% endif %}
+                      width="600"
+                      height="1067"
                       loop
                       muted
                       playsinline
-                      preload="auto"
+                      preload="none"
+                      aria-label="{{ card_title | escape }}"
                     ></video>
                   {% elsif video_url != blank %}
                     {% assign video_id = video_url.id %}
@@ -97,12 +107,26 @@
                     >
                   {% else %}
                     <div class="dwell-sv-placeholder">
-                      Add video URL in settings
+                      {{ 'sections.shoppable_videos.add_video_url' | t }}
                     </div>
                   {% endif %}
 
                 </div>
               </button>
+
+              {% if custom_video != blank %}
+                <button
+                  type="button"
+                  class="dwell-sv-toggle"
+                  data-sv-toggle
+                  aria-label="{{ 'sections.shoppable_videos.pause' | t | escape }}"
+                  aria-pressed="false"
+                  hidden
+                >
+                  <svg class="dwell-sv-icon-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><rect x="2" y="1" width="3.5" height="12" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" fill="currentColor"/></svg>
+                  <svg class="dwell-sv-icon-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>
+                </button>
+              {% endif %}
 
               {% if card_product != blank %}
                 <div class="dwell-sv-product-card">
@@ -155,7 +179,7 @@
                     </button>
                   {% else %}
                     <a href="{{ card_product.url }}" class="dwell-sv-add-btn dwell-sv-link-btn">
-                      Choose Options
+                      {{ 'sections.shoppable_videos.choose_options' | t }}
                     </a>
                   {% endif %}
                 {% else %}
@@ -196,12 +220,15 @@
               <div class="dwell-sv-modal-video">
                 {% if modal_custom_video != blank %}
                   <video
-                    src="{{ modal_custom_video }}"
+                    data-src="{{ modal_custom_video | escape }}"
+                    {% if block.settings.poster != blank %}
+                      poster="{{ block.settings.poster | image_url: width: 900 }}"
+                    {% endif %}
                     controls
-                    autoplay
                     loop
                     muted
                     playsinline
+                    preload="none"
                   ></video>
                 {% elsif modal_video_url != blank %}
                   {% assign modal_video_id = modal_video_url.id %}
@@ -234,7 +261,7 @@
                   >
                 {% else %}
                   <div class="dwell-sv-modal-empty">
-                    Add video URL in settings
+                    {{ 'sections.shoppable_videos.add_video_url' | t }}
                   </div>
                 {% endif %}
               </div>
@@ -290,7 +317,7 @@
                       </button>
                     {% else %}
                       <a href="{{ modal_product.url }}" class="dwell-sv-add-btn dwell-sv-link-btn">
-                        Choose Options
+                        {{ 'sections.shoppable_videos.choose_options' | t }}
                       </a>
                     {% endif %}
                   {% else %}
@@ -408,6 +435,40 @@
     inset: 0;
     background: linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.20) 45%, rgba(0,0,0,0) 100%);
     pointer-events: none;
+  }
+  #{{ section_id }} .dwell-sv-video-box video {
+    background: #000000;
+  }
+  #{{ section_id }} .dwell-sv-toggle {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 6;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.55);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  #{{ section_id }} .dwell-sv-toggle[hidden] {
+    display: none;
+  }
+  #{{ section_id }} .dwell-sv-toggle:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+  }
+  #{{ section_id }} .dwell-sv-toggle .dwell-sv-icon-play,
+  #{{ section_id }} .dwell-sv-toggle[aria-pressed="true"] .dwell-sv-icon-pause {
+    display: none;
+  }
+  #{{ section_id }} .dwell-sv-toggle[aria-pressed="true"] .dwell-sv-icon-play {
+    display: block;
   }
   #{{ section_id }} .dwell-sv-placeholder {
     width: 100%;
@@ -722,10 +783,139 @@
   var closeBtn = section.querySelector('[data-sv-close]');
   var overlay = section.querySelector('[data-sv-overlay]');
 
-  function refreshCart() {
+  /* ---- Card videos: load + play only while in view, honour reduced motion, user pause toggle ---- */
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var modalOpen = false;
+  var cardVideos = Array.prototype.slice.call(section.querySelectorAll('[data-sv-card-video]'));
+
+  function ensureSrc(video) {
+    if (!video.getAttribute('src') && video.getAttribute('data-src')) {
+      video.setAttribute('src', video.getAttribute('data-src'));
+    }
+  }
+
+  function tryPlayCard(video) {
+    if (modalOpen || video._svUserPaused || !video._svInView) return;
+    ensureSrc(video);
+    var p = video.play();
+    if (p && typeof p.catch === 'function') p.catch(function () {});
+  }
+
+  function pauseCard(video) {
+    try { video.pause(); } catch (e) {}
+  }
+
+  function syncToggle(video) {
+    var t = video._svToggle;
+    if (!t) return;
+    var paused = !!video._svUserPaused;
+    t.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    t.setAttribute('aria-label', paused ? {{ 'sections.shoppable_videos.play' | t | json }} : {{ 'sections.shoppable_videos.pause' | t | json }});
+  }
+
+  cardVideos.forEach(function (video) {
+    var card = video.closest('.dwell-sv-card');
+    video._svToggle = card ? card.querySelector('[data-sv-toggle]') : null;
+    video._svUserPaused = !!reduceMotion;
+    video._svInView = false;
+    if (video._svToggle) {
+      video._svToggle.removeAttribute('hidden');
+      syncToggle(video);
+      video._svToggle.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        video._svUserPaused = !video._svUserPaused;
+        syncToggle(video);
+        if (video._svUserPaused) {
+          pauseCard(video);
+        } else {
+          video._svInView = true;
+          tryPlayCard(video);
+        }
+      });
+    }
+  });
+
+  function onVisibility(video, visible) {
+    video._svInView = visible;
+    if (visible) {
+      if (video._svUserPaused && !video.getAttribute('poster')) {
+        // Reduced motion / paused without a poster: fetch only metadata so a first frame shows.
+        video.preload = 'metadata';
+        ensureSrc(video);
+      }
+      tryPlayCard(video);
+    } else {
+      pauseCard(video);
+    }
+  }
+
+  if (cardVideos.length) {
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          onVisibility(entry.target, entry.isIntersecting);
+        });
+      }, { rootMargin: '0px 100px', threshold: 0.25 });
+      cardVideos.forEach(function (v) { io.observe(v); });
+    } else {
+      cardVideos.forEach(function (v) { onVisibility(v, true); });
+    }
+  }
+
+  function getCartEl() {
+    return document.querySelector('cart-notification') || document.querySelector('cart-drawer');
+  }
+
+  function cartAddUrl() {
+    var r = window.routes || {};
+    if (r.cart_add_url) return r.cart_add_url.replace(/\.js$/, '') + '.js';
+    var root = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
+    return root + 'cart/add.js';
+  }
+
+  function updateCartCount() {
+    var root = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
+    return fetch(root + 'cart.js', { headers: { 'Accept': 'application/json' } })
+      .then(function (res) { return res.json(); })
+      .then(function (cart) {
+        if (!cart || cart.item_count === undefined) return;
+        document.querySelectorAll('.cart-count').forEach(function (el) {
+          el.innerHTML = el.classList.contains('cart-count-drawer') ? '(' + cart.item_count + ')' : cart.item_count;
+        });
+        var totalEl = document.querySelector('header-total-price');
+        if (totalEl && typeof totalEl.updateTotal === 'function') totalEl.updateTotal(cart);
+        var freeShip = document.querySelector('free-ship-progress-bar');
+        if (freeShip && typeof freeShip.init === 'function') freeShip.init(cart.items_subtotal_price);
+      })
+      .catch(function () {});
+  }
+
+  // Re-renders and opens the theme's mini cart the same way the theme's ProductForm does.
+  function refreshCart(response, cartEl) {
+    updateCartCount();
+    if (cartEl && response && response.sections && typeof cartEl.getSectionsToRender === 'function') {
+      try {
+        cartEl.getSectionsToRender().forEach(function (section) {
+          var target = document.getElementById(section.id);
+          var markup = response.sections[section.id];
+          if (!target || !markup) return;
+          var html = new DOMParser().parseFromString(markup, 'text/html');
+          var source = html.querySelector('#minicart-form');
+          if (source) target.innerHTML = source.innerHTML;
+        });
+        if (typeof cartEl.cartAction === 'function') cartEl.cartAction();
+        cartEl.classList.remove('is-empty');
+      } catch (e) {}
+    }
+    // Kept for third-party listeners (e.g. GoKwik rescans its checkout buttons on cart:refresh).
     document.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true }));
     document.dispatchEvent(new CustomEvent('cart:updated', { bubbles: true }));
     window.dispatchEvent(new CustomEvent('cart:refresh'));
+    if (cartEl && typeof cartEl.open === 'function') {
+      if (modalOpen && typeof closeModal === 'function') closeModal();
+      try { cartEl.open(); } catch (e) {}
+    }
   }
 
   function addToCart(button) {
@@ -734,37 +924,53 @@
     if (!variantId || button.disabled) return;
 
     button.disabled = true;
-    button.textContent = 'Adding...';
+    button.textContent = {{ 'sections.shoppable_videos.adding' | t | json }};
 
-    fetch('/cart/add.js', {
+    var cartEl = getCartEl();
+    var payload = { items: [{ id: Number(variantId), quantity: 1 }] };
+    if (cartEl && typeof cartEl.getSectionsToRender === 'function') {
+      payload.sections = cartEl.getSectionsToRender().map(function (section) { return section.id; }).join(',');
+      payload.sections_url = window.location.pathname;
+    }
+
+    fetch(cartAddUrl(), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Accept': 'application/json'
+        'Accept': 'application/json',
+        'X-Requested-With': 'XMLHttpRequest'
       },
-      body: JSON.stringify({
-        id: Number(variantId),
-        quantity: 1
-      })
+      body: JSON.stringify(payload)
     })
     .then(function (response) {
-      if (!response.ok) throw new Error('Cart error');
-      return response.json();
+      return response.json().then(function (data) {
+        if (!response.ok || data.status) {
+          var err = new Error('Cart error');
+          err.description = data && (data.description || data.message);
+          throw err;
+        }
+        return data;
+      });
     })
-    .then(function () {
-      button.textContent = 'Added!';
-      refreshCart();
+    .then(function (data) {
+      button.textContent = {{ 'sections.shoppable_videos.added' | t | json }};
+      if (!cartEl) {
+        var r = window.routes || {};
+        window.location.href = r.cart_url || (((window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/') + 'cart');
+        return;
+      }
+      refreshCart(data, cartEl);
       setTimeout(function () {
         button.textContent = originalText;
         button.disabled = false;
       }, 1600);
     })
-    .catch(function () {
-      button.textContent = 'Try Again';
+    .catch(function (err) {
+      button.textContent = (err && err.description) ? err.description : {{ 'sections.shoppable_videos.try_again' | t | json }};
       setTimeout(function () {
         button.textContent = originalText;
         button.disabled = false;
-      }, 1600);
+      }, 2400);
     });
   }
 
@@ -786,6 +992,8 @@
 
   function openModal(index) {
     if (!modal) return;
+    modalOpen = true;
+    cardVideos.forEach(pauseCard);
     modal.removeAttribute('hidden');
     document.body.style.overflow = 'hidden';
 
@@ -803,6 +1011,8 @@
       var video = activePanel.querySelector('video');
       if (video) {
         try {
+          // Video is only fetched when its modal is opened.
+          ensureSrc(video);
           // Modal is opened by a user click, so enable audio here.
           video.muted = false;
           video.removeAttribute('muted');
@@ -817,10 +1027,12 @@
   }
 
   function closeModal() {
-    if (!modal) return;
+    if (!modal || modal.hasAttribute('hidden')) return;
     stopModalMedia();
     modal.setAttribute('hidden', '');
     document.body.style.overflow = '';
+    modalOpen = false;
+    cardVideos.forEach(tryPlayCard);
   }
 
   section.querySelectorAll('[data-sv-open]').forEach(function (btn) {
@@ -1141,7 +1353,8 @@
         {
           "type": "image_picker",
           "id": "poster",
-          "label": "Poster Image (Fallback)"
+          "label": "Poster Image",
+          "info": "Shown before the MP4 starts and used as the fallback when there is no video. Recommended so cards don't look blank on slow networks."
         },
         {
           "type": "text",

@@ -1606,6 +1606,7 @@
       {
         "type": "select",
         "id": "envType",
+        "label": "Environment",
         "default": "production",
         "options": [
           {
@@ -1623,13 +1624,6 @@
         ]
       },
       {
-        "type": "checkbox",
-        "id": "hideFlow",
-        "label": "Button hide without disable",
-        "info": "To hide only button without disable Gokwik flow",
-        "default": false
-      },
-      {
         "type": "header",
         "content": "Data Tracking"
       },
@@ -1637,7 +1631,7 @@
         "type": "text",
         "id": "ga4Gokwik",
         "label": "Enter Google Analytics ID (GA4)",
-        "placeholder": "Starts with GA- ...."
+        "placeholder": "G-XXXXXXXXXX"
       },
       {
         "type": "text",
@@ -1652,7 +1646,9 @@
       {
         "type": "text",
         "id": "gadsGokwik",
-        "label": "Google Ads Conversion ID (AW-…)"
+        "label": "Google Ads Conversion ID (AW-…)",
+        "placeholder": "AW-XXXXXXXXX",
+        "info": "Passed to GoKwik as window.gaTag.gads. Confirm with GoKwik support that your account reads this key."
       },
       {
         "type": "header",
@@ -1699,7 +1695,8 @@
         "type": "text",
         "id": "buyNowText",
         "label": "Buy Now Button Text",
-        "default": "Buy It Now"
+        "default": "Buy It Now",
+        "info": "Label shown on the GoKwik Buy Now button. Leave blank to keep the theme's own label."
       },
       {
         "type": "text",
@@ -1728,6 +1725,131 @@
         "type": "checkbox",
         "id": "enableIntlFlow",
         "label": "Enable International Flow"
+      }
+    ]
+  },
+  {
+    "name": "SEO & structured data",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Used for page titles and Google rich results (Product, Organization, Breadcrumb schema)."
+      },
+      {
+        "type": "text",
+        "id": "seo_brand_name",
+        "label": "Brand name for titles and schema",
+        "default": "Sanelis",
+        "info": "Shown after page titles, e.g. Clarabright Face Serum | Sanelis. Leave blank to use the store name."
+      },
+      {
+        "type": "header",
+        "content": "Merchant listing (Google Search Console)"
+      },
+      {
+        "type": "number",
+        "id": "seo_return_days",
+        "label": "Return window (days)",
+        "info": "Fill in only if your refund policy allows returns. Adds a return policy to product rich results. Leave blank to omit."
+      },
+      {
+        "type": "select",
+        "id": "seo_return_fees",
+        "label": "Return shipping fees",
+        "default": "https://schema.org/FreeReturn",
+        "options": [
+          {
+            "value": "https://schema.org/FreeReturn",
+            "label": "Free return"
+          },
+          {
+            "value": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "label": "Customer pays return shipping"
+          }
+        ]
+      },
+      {
+        "type": "number",
+        "id": "seo_shipping_rate",
+        "label": "Standard shipping rate in India (INR)",
+        "info": "Use 0 for free shipping. Leave blank to omit shipping details from product rich results."
+      },
+      {
+        "type": "number",
+        "id": "seo_handling_days",
+        "label": "Handling time, max days",
+        "default": 1
+      },
+      {
+        "type": "number",
+        "id": "seo_transit_days",
+        "label": "Delivery time, max days",
+        "default": 7
+      }
+    ]
+  },
+  {
+    "name": "Beauty Buddy widget",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Floating panda helper shown in the bottom-right corner of every page."
+      },
+      {
+        "type": "checkbox",
+        "id": "panda_buddy_enable",
+        "label": "Show Beauty Buddy",
+        "default": true
+      },
+      {
+        "type": "image_picker",
+        "id": "panda_buddy_image",
+        "label": "Buddy image",
+        "info": "Square transparent PNG/WebP, at least 220 x 220 px. Leave empty to use the current panda image."
+      },
+      {
+        "type": "text",
+        "id": "panda_buddy_whatsapp",
+        "label": "WhatsApp number",
+        "default": "916355948358",
+        "info": "Country code + number, digits only (e.g. 9198XXXXXXXX)."
+      },
+      {
+        "type": "checkbox",
+        "id": "panda_buddy_hide_product_mobile",
+        "label": "Hide on product pages on mobile",
+        "default": true,
+        "info": "Keeps the sticky add-to-cart and Buy Now buttons unobstructed."
+      },
+      {
+        "type": "text",
+        "id": "panda_buddy_title",
+        "label": "Bubble heading",
+        "default": "Need help choosing your skincare?"
+      },
+      {
+        "type": "text",
+        "id": "panda_buddy_text",
+        "label": "Bubble text",
+        "default": "Your Beauty Buddy is here to help you find the perfect product"
+      },
+      {
+        "type": "text",
+        "id": "panda_buddy_chat_label",
+        "label": "Chat button label",
+        "default": "Chat With Us"
+      },
+      {
+        "type": "text",
+        "id": "panda_buddy_link_label",
+        "label": "Second button label",
+        "default": "Find My Product"
+      },
+      {
+        "type": "url",
+        "id": "panda_buddy_link",
+        "label": "Second button link",
+        "info": "Leave empty to link to all products."
       }
     ]
   }

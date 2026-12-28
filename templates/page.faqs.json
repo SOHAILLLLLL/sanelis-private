@@ -5,20 +5,19 @@
       "blocks": {
         "breadcrumb_kg6gTP": {
           "type": "breadcrumb",
-          "settings": {
-          }
+          "settings": {}
         },
         "heading_fmyy8C": {
           "type": "heading",
           "settings": {
-            "page_title": "Help Center",
+            "page_title": "Frequently Asked Questions",
             "header_size": "default"
           }
         },
         "description_TfxHmk": {
           "type": "description",
           "settings": {
-            "description": "<p>Please use the below form. You can also call customer service on +1 (973) 435-3638.<\/p>"
+            "description": "<p>Answers to common questions about Sanelis Clarabright skincare, orders, payment, shipping and returns. Can't find what you need? Reach out through our contact page.</p>"
           }
         }
       },
@@ -40,177 +39,122 @@
     "main": {
       "type": "page-faqs",
       "blocks": {
-        "title_fipewL": {
+        "title_sanelis01": {
           "type": "title",
           "settings": {
-            "title": "Shopping Information"
+            "title": "About our products"
           }
         },
-        "faq_ThHtgk": {
+        "faq_sanelis02": {
           "type": "faq",
           "settings": {
-            "question": "Can I return clothes that don't fit?",
-            "answer": "<p><strong>Glozin stores will allow it, but they don't have to<\/strong>. Unless that is, they've got a published returns policy allowing it – then it's a contractual condition of sale, so they must obey it.<\/p>"
+            "question": "Which skin types is Clarabright suitable for?",
+            "answer": "<p>Clarabright Face Wash is formulated for oily, acne-prone and combination skin. Check the “Suitable for” details on each product page before you buy. If your skin is sensitive, do a patch test first (see below).</p>"
           }
         },
-        "faq_Gicg7X": {
+        "faq_sanelis03": {
           "type": "faq",
           "settings": {
-            "question": "How much is shipping and how long will it take?",
-            "answer": "<p>The perfect way to enjoy brewing tea on low hanging fruit to identify. Duis autem vel eum iriure dolor in hendrerit vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis. For me, the most important part of improving at photography has been sharing it. Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.<\/p>"
+            "question": "What are the key ingredients?",
+            "answer": "<p><strong>Clarabright Face Wash:</strong> Vitamin C, AHA-BHA, Witch Hazel and Tea Tree.<br><strong>Clarabright Face Serum:</strong> Niacinamide, Vitamin C, Alpha Arbutin and 2% Salicylic Acid.<br>The full ingredient list is on each product page and on the pack.</p>"
           }
         },
-        "faq_836jPJ": {
+        "faq_sanelis04": {
           "type": "faq",
           "settings": {
-            "question": "How long will it take to get my package?",
-            "answer": "<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore.<\/p>"
+            "question": "How do I use the Face Wash and Serum together?",
+            "answer": "<p>1. Wet your face, massage a small amount of Clarabright Face Wash in gentle circles for 30–60 seconds, then rinse and pat dry.<br>2. Apply 2–3 drops of Clarabright Face Serum to clean, dry skin and massage until absorbed.<br>3. Follow with a moisturiser. In the daytime, always finish with SPF 30+ sunscreen.</p>"
           }
         },
-        "faq_ia7ibM": {
+        "faq_sanelis05": {
           "type": "faq",
           "settings": {
-            "question": "Branding is simply a more efficient way to sell things?",
-            "answer": "<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore.<\/p>"
+            "question": "How often should I use them?",
+            "answer": "<p>Use both products twice a day, morning and night. Because the serum contains active ingredients such as salicylic acid and vitamin C, apply sunscreen during the day.</p>"
           }
         },
-        "title_gbHw88": {
+        "faq_sanelis06": {
+          "type": "faq",
+          "settings": {
+            "question": "Should I do a patch test?",
+            "answer": "<p>Yes. Apply a small amount to the inside of your forearm or behind your ear and wait 24 hours. If you notice redness, itching or irritation, do not use the product. Stop use and consult a dermatologist if irritation develops on your face.</p>"
+          }
+        },
+        "title_sanelis07": {
           "type": "title",
           "settings": {
-            "title": "Payment Information"
+            "title": "Orders, payment & shipping"
           }
         },
-        "faq_fFdf33": {
+        "faq_sanelis08": {
           "type": "faq",
           "settings": {
-            "question": "Can I return clothes that don't fit?",
-            "answer": "<p><strong>Glozin stores will allow it, but they don't have to<\/strong>. Unless that is, they've got a published returns policy allowing it – then it's a contractual condition of sale, so they must obey it.<\/p>"
+            "question": "How much does shipping cost and how long does delivery take?",
+            "answer": "<p>Shipping charges (if any) and the estimated delivery time for your pin code are shown at checkout before you pay. Please see our <a href=\"/policies/shipping-policy\" title=\"Shipping policy\">Shipping Policy</a> for details.</p>"
           }
         },
-        "faq_7zgeNX": {
+        "faq_sanelis09": {
           "type": "faq",
           "settings": {
-            "question": "How much is shipping and how long will it take?",
-            "answer": "<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore.<\/p>"
+            "question": "Is Cash on Delivery (COD) available?",
+            "answer": "<p>Yes, Cash on Delivery is available on eligible pin codes. You can choose COD or pay online at checkout.</p>"
           }
         },
-        "faq_9x46hk": {
+        "faq_sanelis10": {
           "type": "faq",
           "settings": {
-            "question": "How long will it take to get my package?",
-            "answer": "<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore.<\/p>"
+            "question": "How do I track my order?",
+            "answer": "<p>After your order is dispatched, you will receive updates on the mobile number and email you used at checkout. If you need help, contact us with your order number.</p>"
           }
         },
-        "faq_3CHFF7": {
-          "type": "faq",
-          "settings": {
-            "question": "Branding is simply a more efficient way to sell things?",
-            "answer": "<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore.<\/p>"
-          }
-        },
-        "title_bqPdEf": {
+        "title_sanelis11": {
           "type": "title",
           "settings": {
-            "title": "Order & Returns"
+            "title": "Returns & support"
           }
         },
-        "faq_Yk6NFT": {
+        "faq_sanelis12": {
           "type": "faq",
           "settings": {
-            "question": "Can I return clothes that don't fit?",
-            "answer": "<p><strong>Glozin stores will allow it, but they don't have to<\/strong>. Unless that is, they've got a published returns policy allowing it – then it's a contractual condition of sale, so they must obey it.<\/p>"
+            "question": "Can I return or exchange a product?",
+            "answer": "<p>Please read our <a href=\"/policies/refund-policy\" title=\"Refund policy\">Refund Policy</a> for full details. If your order arrives damaged, leaking or incorrect, contact us with your order number and photos of the product and packaging, and we will help you.</p>"
           }
         },
-        "faq_4M7pba": {
+        "faq_sanelis13": {
           "type": "faq",
           "settings": {
-            "question": "How much is shipping and how long will it take?",
-            "answer": "<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore.<\/p>"
-          }
-        },
-        "faq_kAVH4d": {
-          "type": "faq",
-          "settings": {
-            "question": "How long will it take to get my package?",
-            "answer": "<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore.<\/p>"
-          }
-        },
-        "faq_YnHLzc": {
-          "type": "faq",
-          "settings": {
-            "question": "Branding is simply a more efficient way to sell things?",
-            "answer": "<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore.<\/p>"
-          }
-        },
-        "title_WyfxtT": {
-          "type": "title",
-          "settings": {
-            "title": "Ordering from Glozin"
-          }
-        },
-        "faq_ihTetD": {
-          "type": "faq",
-          "settings": {
-            "question": "Can I return clothes that don't fit?",
-            "answer": "<p><strong>Glozin stores will allow it, but they don't have to<\/strong>. Unless that is, they've got a published returns policy allowing it – then it's a contractual condition of sale, so they must obey it.<\/p>"
-          }
-        },
-        "faq_efgqCe": {
-          "type": "faq",
-          "settings": {
-            "question": "How much is shipping and how long will it take?",
-            "answer": "<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore.<\/p>"
-          }
-        },
-        "faq_L3TytR": {
-          "type": "faq",
-          "settings": {
-            "question": "How long will it take to get my package?",
-            "answer": "<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore.<\/p>"
-          }
-        },
-        "faq_YHU93w": {
-          "type": "faq",
-          "settings": {
-            "question": "Branding is simply a more efficient way to sell things?",
-            "answer": "<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore.<\/p>"
+            "question": "How can I contact Sanelis?",
+            "answer": "<p>Use our <a href=\"/pages/contact\" title=\"Contact us\">contact page</a> and our team will get back to you as soon as possible.</p>"
           }
         }
       },
       "block_order": [
-        "title_fipewL",
-        "faq_ThHtgk",
-        "faq_Gicg7X",
-        "faq_836jPJ",
-        "faq_ia7ibM",
-        "title_gbHw88",
-        "faq_fFdf33",
-        "faq_7zgeNX",
-        "faq_9x46hk",
-        "faq_3CHFF7",
-        "title_bqPdEf",
-        "faq_Yk6NFT",
-        "faq_4M7pba",
-        "faq_kAVH4d",
-        "faq_YnHLzc",
-        "title_WyfxtT",
-        "faq_ihTetD",
-        "faq_efgqCe",
-        "faq_L3TytR",
-        "faq_YHU93w"
+        "title_sanelis01",
+        "faq_sanelis02",
+        "faq_sanelis03",
+        "faq_sanelis04",
+        "faq_sanelis05",
+        "faq_sanelis06",
+        "title_sanelis07",
+        "faq_sanelis08",
+        "faq_sanelis09",
+        "faq_sanelis10",
+        "title_sanelis11",
+        "faq_sanelis12",
+        "faq_sanelis13"
       ],
       "custom_css": [
         ".sec__content-btn {--btn-padding-x: 3rem;}"
       ],
       "settings": {
         "section_width": "container",
-        "heading": "Contact Us",
-        "description": "<p>If you have an issue or question that requires immediate assistance, you can click the button below to chat live with a Customer Service representative.<\/p><p>Please allow 3 - 5 business days from the time your package arrives back to us for a refund to be issued. <\/p>",
+        "heading": "Still have questions?",
+        "description": "<p>Our team is happy to help with product advice, orders and deliveries. Send us a message and we will get back to you as soon as possible.</p>",
         "first_button_label": "Contact Us",
-        "first_button_link": "shopify:\/\/pages\/contact",
+        "first_button_link": "shopify://pages/contact",
         "first_button_type": "outline",
         "second_button_label": "About Us",
-        "second_button_link": "shopify:\/\/pages\/about",
+        "second_button_link": "shopify://pages/about-us",
         "second_button_type": "primary",
         "padding_top": 0,
         "padding_bottom": 0

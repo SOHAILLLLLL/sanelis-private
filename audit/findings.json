@@ -1,0 +1,3052 @@
+{
+  "generated": "2026-12-28",
+  "store": "sanelis.in",
+  "validator": {
+    "baseline_total": 259,
+    "final_total": 223
+  },
+  "findings": [
+    {
+      "id": "F-001",
+      "round": 1,
+      "area": "SEO / brand",
+      "severity": "critical",
+      "status": "Not fixed – needs store admin",
+      "title": "Store name 'Sanelis Cosmet Eric' appears in every title tag, og:site_name, Product brand and legal pages",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": "Theme now uses seo_brand_name='Sanelis'; rename store in Admin"
+    },
+    {
+      "id": "F-002",
+      "round": 1,
+      "area": "SEO",
+      "severity": "high",
+      "status": "Not fixed – needs store admin",
+      "title": "Homepage has no meta description (shop.description null)",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-003",
+      "round": 1,
+      "area": "SEO",
+      "severity": "high",
+      "status": "Not fixed – needs store admin",
+      "title": "No SEO title/meta description on any product or collection",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-004",
+      "round": 1,
+      "area": "SEO / a11y",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "Product image alt fell back to literal 'product'; all 22 product images have empty alt",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/product-media-layout.liquid",
+        "sections/media-gallery-grid.liquid",
+        "snippets/breadcrumbs.liquid",
+        "sections/products-carousel.liquid",
+        "sections/main-collection-product.liquid"
+      ],
+      "note": "Theme fallback fixed; alt text in Admin still needed"
+    },
+    {
+      "id": "F-005",
+      "round": 1,
+      "area": "SEO / headings",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "Every collection H1 hard-coded as 'Shop'",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/collection.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-006",
+      "round": 1,
+      "area": "SEO / headings",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Homepage H1 was the logo (shop name)",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/logo.liquid",
+        "sections/slideshow.liquid",
+        "templates/index.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-007",
+      "round": 1,
+      "area": "SEO / code bug",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Logo alt used wrong variable logo_height.alt",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/logo.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-008",
+      "round": 1,
+      "area": "SEO / a11y",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Homepage banner alt was literal 'image_mobile'",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/image-with-text-overlay.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-009",
+      "round": 1,
+      "area": "SEO / conversion",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "Hero slides had empty alt and 2 linked to demo /collections/sweaters (404)",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/index.json",
+        "sections/slideshow.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-010",
+      "round": 1,
+      "area": "SEO / trust",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Trust-badge logos all had alt 'Brand Name'",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/index.json",
+        "sections/icons.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-011",
+      "round": 1,
+      "area": "Structured data",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Product JSON-LD printed barcodes unquoted (invalid JSON); missing merchant fields",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/sanelis-product-schema.liquid",
+        "sections/main-product.liquid",
+        "sections/main-product-layout-2.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-012",
+      "round": 1,
+      "area": "Structured data",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "No BreadcrumbList JSON-LD; breadcrumb used ul role=navigation",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/breadcrumbs.liquid"
+      ],
+      "note": "Product template has no breadcrumb section, so PDPs still lack BreadcrumbList"
+    },
+    {
+      "id": "F-013",
+      "round": 1,
+      "area": "Structured data",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "No Organization / WebSite schema",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/sanelis-site-schema.liquid",
+        "layout/theme.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-014",
+      "round": 1,
+      "area": "Structured data",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Article JSON-LD used page.url, no dateModified or publisher logo",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/main-article.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-015",
+      "round": 1,
+      "area": "Structured data / brand",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "FAQ page JSON-LD invalid; FAQ template full of Glozin demo copy",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/page-faqs.liquid",
+        "templates/page.faqs.json"
+      ],
+      "note": "FAQ page still has to be created in Admin"
+    },
+    {
+      "id": "F-016",
+      "round": 1,
+      "area": "SEO / content",
+      "severity": "medium",
+      "status": "Fixed-after-review-repair",
+      "title": "Same Clarabright Facewash FAQ on every product; size guide leftover",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/product.json",
+        "sections/faq1.liquid"
+      ],
+      "note": "Reviewer fixed metafield question escape"
+    },
+    {
+      "id": "F-017",
+      "round": 1,
+      "area": "Brand / SEO content",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Vendor demo/fashion copy on live templates; 'Suport Customer' typo",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/index.json",
+        "templates/product.json",
+        "templates/blog.json",
+        "templates/page.contact.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-018",
+      "round": 1,
+      "area": "Trust / legal",
+      "severity": "critical",
+      "status": "Not fixed – needs store admin",
+      "title": "Refund policy empty, no shipping policy, ToS has [LINK]/[INSERT ...] placeholders",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-019",
+      "round": 1,
+      "area": "SEO / trust / legal",
+      "severity": "high",
+      "status": "Not fixed – needs store admin",
+      "title": "Menu links to '/' (FAQ, Grievance Officer, Amazon, Flipkart, Affiliate, Sitemap); no refund/shipping links",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-020",
+      "round": 1,
+      "area": "SEO / GoKwik",
+      "severity": "low",
+      "status": "Needs client decision",
+      "title": "GoKwik 'kp-account' page published and indexable as thin content",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-021",
+      "round": 1,
+      "area": "SEO / store setup",
+      "severity": "medium",
+      "status": "Not fixed – needs store admin",
+      "title": "Products have no product type or GTIN data",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-022",
+      "round": 1,
+      "area": "Social / OG",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "og:image used http:, no fallback, no twitter:image",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/meta-tags.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-023",
+      "round": 1,
+      "area": "SEO",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Title tag appended misspelled shop name; hard-coded 'Page'",
+      "fix_type": "theme-code",
+      "files": [
+        "layout/theme.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-024",
+      "round": 1,
+      "area": "SEO / migration",
+      "severity": "medium",
+      "status": "Needs client decision",
+      "title": "Zero URL redirects configured",
+      "fix_type": "needs-user-decision",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-025",
+      "round": 1,
+      "area": "SEO / hygiene",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Unused demo templates (shine-pages fashion, sale, our-store, store-location) and tsapb sections",
+      "fix_type": "needs-user-decision",
+      "files": [
+        "templates/page.*.json",
+        "sections/tsapb-*.liquid"
+      ],
+      "note": "Deleted after confirming no page uses them"
+    },
+    {
+      "id": "F-026",
+      "round": 1,
+      "area": "Speed / LCP",
+      "severity": "critical",
+      "status": "Fixed",
+      "title": "PDP skeleton overlay hid image and buy buttons for at least 1.5 s",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/product.json",
+        "templates/product.layout-2.json",
+        "assets/main-product.js"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-027",
+      "round": 1,
+      "area": "Speed / LCP",
+      "severity": "critical",
+      "status": "Fixed",
+      "title": "Main product image (LCP) lazy-loaded, no fetchpriority",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/product-media-layout.liquid",
+        "snippets/responsive-image.liquid",
+        "snippets/media-gallery.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-028",
+      "round": 1,
+      "area": "Speed / LCP",
+      "severity": "high",
+      "status": "Partially fixed",
+      "title": "Hero: no fetchpriority, mobile source capped at 480w; 1.5-1.9 MB PNG originals",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/responsive-image.liquid",
+        "sections/slideshow.liquid"
+      ],
+      "note": "Code fixed; images must be re-exported in Admin"
+    },
+    {
+      "id": "F-029",
+      "round": 1,
+      "area": "Speed",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "Shoppable videos auto-downloaded up to 8 MP4s per page",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/shoppable-videos.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-030",
+      "round": 1,
+      "area": "Speed / INP",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "Panda widget loaded 1.1 MB PNG and ran endless animations",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/panda-beauty-buddy.liquid",
+        "config/settings_schema.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-031",
+      "round": 1,
+      "area": "Speed / GoKwik",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "GoKwik 44 KB inline script with 500 ms polling and body-wide observer",
+      "fix_type": "needs-user-decision",
+      "files": [
+        "snippets/gokwik.liquid"
+      ],
+      "note": "Polling, prototype patches and console logs removed; duplicate integration still needs GoKwik confirmation"
+    },
+    {
+      "id": "F-032",
+      "round": 1,
+      "area": "Speed / brand",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Header logo lazy-loaded with fetchpriority=high; WhatsApp-photo logo",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/logo.liquid"
+      ],
+      "note": "Logo artwork must be replaced in Admin"
+    },
+    {
+      "id": "F-033",
+      "round": 1,
+      "area": "Speed",
+      "severity": "medium",
+      "status": "Partially fixed",
+      "title": "Render-blocking CSS (~112 KB)",
+      "fix_type": "theme-code",
+      "files": [
+        "layout/theme.liquid"
+      ],
+      "note": "judgeme-reviews.css made async; swiper and product-card CSS left blocking on purpose"
+    },
+    {
+      "id": "F-034",
+      "round": 1,
+      "area": "Speed / DOM",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Product card repeated ~170-line style block per card; fake 5.0 rating; 'New Launch' on every product",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/product-item.liquid",
+        "assets/product-card.css"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-035",
+      "round": 1,
+      "area": "Speed / JS",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "360 viewer library (109 KB) on every PDP",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/scripts-tag.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-036",
+      "round": 1,
+      "area": "Speed / CLS",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Combo, testimonial, footer and comparison images without srcset/dimensions; missing asset",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/combo-product-section.liquid",
+        "sections/testimonial-simple.liquid",
+        "sections/custom-footer.liquid",
+        "sections/comparison.liquid",
+        "sections/sanelis-combo.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-037",
+      "round": 1,
+      "area": "Speed / tech debt",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Deprecated img_url filter (5 places)",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/sweet-traditions.liquid",
+        "snippets/shine-pages-product-card-2.liquid",
+        "snippets/shine-pages-product-card-3.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-038",
+      "round": 1,
+      "area": "Speed / CLS",
+      "severity": "medium",
+      "status": "Needs client decision",
+      "title": "Global fade_in scroll animation hides headings until JS runs",
+      "fix_type": "needs-user-decision",
+      "files": [
+        "config/settings_data.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-039",
+      "round": 1,
+      "area": "Speed / tech debt",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Stray CSS, broken --medium-font-weight, empty theme-color, duplicate font-face",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/preload-page.liquid",
+        "layout/theme.liquid",
+        "snippets/font-variables.liquid"
+      ],
+      "note": "Unused .ttf assets still present"
+    },
+    {
+      "id": "F-040",
+      "round": 1,
+      "area": "Design / JS",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Announcement bar autoplay speed ignored (attribute case bug)",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/announcement-bar.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-041",
+      "round": 1,
+      "area": "Design",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Slideshow referenced a colour scheme that does not exist",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/index.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-042",
+      "round": 1,
+      "area": "Apps / tech debt",
+      "severity": "low",
+      "status": "Needs client decision",
+      "title": "Vendor (Glozin) license nag and remote license call in theme editor",
+      "fix_type": "needs-user-decision",
+      "files": [
+        "assets/theme.js",
+        "snippets/scripts-tag.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-043",
+      "round": 1,
+      "area": "Tech debt",
+      "severity": "low",
+      "status": "Partially fixed",
+      "title": "Many unused page-builder sections and assets",
+      "fix_type": "needs-user-decision",
+      "files": [],
+      "note": "tsapb-* and one Shine Pages section deleted; other shine-pages-* remain"
+    },
+    {
+      "id": "F-044",
+      "round": 1,
+      "area": "GoKwik checkout",
+      "severity": "critical",
+      "status": "Fixed",
+      "title": "GoKwik ReferenceError: label/logo constants inside a Liquid comment broke sold-out sync",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/gokwik.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-045",
+      "round": 1,
+      "area": "GoKwik / apps",
+      "severity": "high",
+      "status": "Needs client decision",
+      "title": "GoKwik integrated twice (app embed + manual snippet)",
+      "fix_type": "needs-user-decision",
+      "files": [
+        "layout/theme.liquid",
+        "snippets/gokwik.liquid",
+        "config/settings_data.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-046",
+      "round": 1,
+      "area": "GoKwik checkout",
+      "severity": "high",
+      "status": "Fixed-after-review-repair",
+      "title": "Buy Now dead when GoKwik SDK fails (no Shopify fallback)",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/gokwik.liquid"
+      ],
+      "note": "Reviewer added the catch-path fallback"
+    },
+    {
+      "id": "F-047",
+      "round": 1,
+      "area": "Speed / GoKwik",
+      "severity": "high",
+      "status": "Fixed-after-review-repair",
+      "title": "GoKwik patched browser prototypes and polled the DOM every 500 ms",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/gokwik.liquid"
+      ],
+      "note": "Reviewer added minicart wrapper to rescan observers"
+    },
+    {
+      "id": "F-048",
+      "round": 1,
+      "area": "Conversion / legal",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "False-urgency 2-minute cart countdown on by default",
+      "fix_type": "theme-code",
+      "files": [
+        "config/settings_data.json",
+        "locales/en.default.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-049",
+      "round": 1,
+      "area": "Brand / PDP",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "Product FAQ named another brand ('ALUM-ON')",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/product.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-050",
+      "round": 1,
+      "area": "Conversion / trust",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "No COD / free-delivery messaging near Add to Cart",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/product.json"
+      ],
+      "note": "Returns line waits for a refund policy"
+    },
+    {
+      "id": "F-051",
+      "round": 1,
+      "area": "Conversion",
+      "severity": "medium",
+      "status": "Fixed-after-review-repair",
+      "title": "Cart said 'Shipping calculated at checkout' although delivery is free",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/main-cart-items.liquid",
+        "sections/minicart-form.liquid",
+        "snippets/sanelis-cart-shipping-note.liquid"
+      ],
+      "note": "Reviewer fixed margin class conflict"
+    },
+    {
+      "id": "F-052",
+      "round": 1,
+      "area": "Conversion / upsell",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Cart drawer upsell pointed at deleted demo products",
+      "fix_type": "theme-code",
+      "files": [
+        "config/settings_data.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-053",
+      "round": 1,
+      "area": "Conversion / bundles",
+      "severity": "medium",
+      "status": "Not fixed – needs store admin",
+      "title": "'Frequently bought together' enabled but no custom.bought_together metafield",
+      "fix_type": "store-admin",
+      "files": [
+        "sections/main-product.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-054",
+      "round": 1,
+      "area": "Conversion / upsell",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "'Complete the look' listed the product itself, fashion wording, no add-to-cart",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/product.json",
+        "snippets/sanelis-complete-routine.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-055",
+      "round": 1,
+      "area": "Conversion / trust",
+      "severity": "medium",
+      "status": "Partially fixed",
+      "title": "Delivery-date estimator uses hard-coded PIN ranges with contradictory claims",
+      "fix_type": "needs-user-decision",
+      "files": [
+        "templates/product.json"
+      ],
+      "note": "Zones and copy fixed; real serviceability API is a client decision"
+    },
+    {
+      "id": "F-056",
+      "round": 1,
+      "area": "Mobile conversion",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "Panda widget (z-index 99999) covered sticky Add to Cart and cart drawer",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/panda-beauty-buddy.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-057",
+      "round": 1,
+      "area": "Conversion / price",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Sale % badges switched off",
+      "fix_type": "theme-code",
+      "files": [
+        "config/settings_data.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-058",
+      "round": 1,
+      "area": "Price display",
+      "severity": "low",
+      "status": "Not fixed – needs store admin",
+      "title": "Prices show 'Rs. 679.00' instead of ₹679",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-059",
+      "round": 1,
+      "area": "Social proof",
+      "severity": "medium",
+      "status": "Partially fixed",
+      "title": "No reviews on PDP; review badge disabled; 0 Judge.me reviews",
+      "fix_type": "needs-user-decision",
+      "files": [
+        "templates/product.json"
+      ],
+      "note": "Badge block re-enabled; reviews must be collected"
+    },
+    {
+      "id": "F-060",
+      "round": 1,
+      "area": "Brand / PDP",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Apparel 'Wash Care' copy in PDP tabs",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/product.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-061",
+      "round": 1,
+      "area": "Metafields",
+      "severity": "low",
+      "status": "Not fixed – needs store admin",
+      "title": "'Product Details' only shows for the facewash (serum/combo lack metafields)",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-062",
+      "round": 1,
+      "area": "Brand / trust",
+      "severity": "high",
+      "status": "Partially fixed",
+      "title": "Theme contact settings belonged to another business (amrutamorganicfarm.com)",
+      "fix_type": "needs-user-decision",
+      "files": [
+        "config/settings_data.json"
+      ],
+      "note": "Set to policy contact details; client to confirm a brand mailbox"
+    },
+    {
+      "id": "F-063",
+      "round": 1,
+      "area": "Store setup / policies",
+      "severity": "high",
+      "status": "Not fixed – needs store admin",
+      "title": "Refund empty, no shipping policy, ToS placeholders (duplicate report)",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-064",
+      "round": 1,
+      "area": "Accessibility / ATC",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Sticky and main forms reused id='quantity'; no add-to-cart error feedback",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/buy-buttons.liquid",
+        "assets/theme.js"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-065",
+      "round": 1,
+      "area": "GoKwik / editability",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Dead GoKwik settings (hideFlow, buyNowText, gadsGokwik)",
+      "fix_type": "theme-code",
+      "files": [
+        "config/settings_schema.json",
+        "snippets/gokwik.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-066",
+      "round": 1,
+      "area": "Demo / trust",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Unused product.layout-2 template with fake counters and USD copy",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/product.layout-2.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-067",
+      "round": 1,
+      "area": "Checkout flow",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Terms checkbox condition copy-paste bug",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/buy-buttons.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-068",
+      "round": 1,
+      "area": "Products / variants",
+      "severity": "low",
+      "status": "Not fixed – needs store admin",
+      "title": "Variant option named 'ml' instead of 'Size'",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-069",
+      "round": 1,
+      "area": "Brand",
+      "severity": "critical",
+      "status": "Fixed",
+      "title": "Competitor 'ALUM-ON' FAQ copy on every PDP (duplicate report)",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/product.json",
+        "sections/faq1.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-070",
+      "round": 1,
+      "area": "Brand / SEO",
+      "severity": "critical",
+      "status": "Fixed",
+      "title": "Clothing 'Wash Care' copy in every PDP (duplicate report)",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/product.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-071",
+      "round": 1,
+      "area": "Conversion / trust",
+      "severity": "critical",
+      "status": "Fixed",
+      "title": "Exit popup promised non-existent coupon 'Topsale10STBL'",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/overlay-group.json"
+      ],
+      "note": "Popup disabled until a real code exists"
+    },
+    {
+      "id": "F-072",
+      "round": 1,
+      "area": "Trust / bug",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "Header phone/email links swapped (mailto/tel), 'arial-label' typo",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/top-bar.liquid",
+        "sections/header-layout2.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-073",
+      "round": 1,
+      "area": "Brand",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "Other brands' identity (Amrutam, Nutreko, Glozin) in footer, password page, locales",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/footer-group.json",
+        "templates/password.json",
+        "locales/en.default.json",
+        "sections/custom-footer.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-074",
+      "round": 1,
+      "area": "Bug / conversion",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "Hidden combo section with fake variant id, wrong prices, missing image, no schema",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/sanelis-combo.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-075",
+      "round": 1,
+      "area": "Speed / CWV",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "Main product image (LCP) lazy-loaded (duplicate report)",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/product-media-layout.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-076",
+      "round": 1,
+      "area": "GoKwik / speed",
+      "severity": "high",
+      "status": "Needs client decision",
+      "title": "GoKwik integrated twice with 500 ms polling (duplicate report)",
+      "fix_type": "needs-user-decision",
+      "files": [
+        "snippets/gokwik.liquid"
+      ],
+      "note": "Polling removed; duplicate integration pending"
+    },
+    {
+      "id": "F-077",
+      "round": 1,
+      "area": "GoKwik / config",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "GoKwik settings schema invalid (envType missing label) and dead settings",
+      "fix_type": "theme-code",
+      "files": [
+        "config/settings_schema.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-078",
+      "round": 1,
+      "area": "Editability",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Panda widget hard-coded, not editable, unresized image",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/panda-beauty-buddy.liquid",
+        "config/settings_schema.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-079",
+      "round": 1,
+      "area": "SEO / schema",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "Product JSON-LD brand 'Sanelis Cosmet Eric', no rating; no Breadcrumb/Organization/WebSite",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/sanelis-product-schema.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-080",
+      "round": 1,
+      "area": "Editability / SEO",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Product FAQ hard-coded in shared template; no FAQPage schema",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/faq1.liquid"
+      ],
+      "note": "Needs faq metaobject definition in Admin"
+    },
+    {
+      "id": "F-081",
+      "round": 1,
+      "area": "Editability / metafields",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Cosmetic metafields rendered through 3 developer-only custom_liquid blobs",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/sanelis-product-skincare-info.liquid",
+        "snippets/sanelis-product-details.liquid",
+        "snippets/sanelis-complete-routine.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-082",
+      "round": 1,
+      "area": "Bug / content",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Settings pointed to demo products/pages; mega-menu demo collections; nav opened new tab",
+      "fix_type": "theme-code",
+      "files": [
+        "config/settings_data.json",
+        "sections/header-group.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-083",
+      "round": 1,
+      "area": "Brand / content",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Homepage and PDP demo copy, empty image-comparison band",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/index.json",
+        "templates/product.json",
+        "sections/header-group.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-084",
+      "round": 1,
+      "area": "Content / SEO risk",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Dormant templates full of lorem ipsum and US demo data; vendor Mapbox token",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/page.faqs.json",
+        "assets/page-store-location.js"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-085",
+      "round": 1,
+      "area": "Tech debt / apps",
+      "severity": "low",
+      "status": "Partially fixed",
+      "title": "Shine Pages leftovers: orphan snippets, syntax error, undefined objects",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/shine-pages-*.liquid",
+        "snippets/shine-pages-*.liquid"
+      ],
+      "note": "Syntax/missing-template errors fixed; orphan files remain"
+    },
+    {
+      "id": "F-086",
+      "round": 1,
+      "area": "Bug / i18n",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Missing translation key onboarding.product_title; 'TODO' unit price separator",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/main-product.liquid",
+        "locales/en.default.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-087",
+      "round": 1,
+      "area": "Bug / markets",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Hard-coded /cart and /cart/add routes",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/product-bough-together.liquid",
+        "snippets/panda-beauty-buddy.liquid",
+        "snippets/shine-pages-cart-drawer.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-088",
+      "round": 1,
+      "area": "Conversion / bug",
+      "severity": "medium",
+      "status": "Fixed-after-review-repair",
+      "title": "Footer 'live chat' button did nothing; tel: link malformed",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/custom-footer.liquid"
+      ],
+      "note": "Reviewer added +91 normalisation for WhatsApp fallback"
+    },
+    {
+      "id": "F-089",
+      "round": 1,
+      "area": "Speed",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Render-blocking CSS; stray Liquid in theme.css; 360 viewer everywhere",
+      "fix_type": "theme-code",
+      "files": [
+        "layout/theme.liquid",
+        "assets/theme.css"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-090",
+      "round": 1,
+      "area": "Speed / CLS",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Images missing width/height; remote assets",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/testimonial-simple.liquid",
+        "sections/custom-footer.liquid",
+        "sections/comparison.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-091",
+      "round": 1,
+      "area": "SEO / headings",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Homepage H1 logo label 'Sanelis Cosmet Eric'; hero no alt fallback (duplicate report)",
+      "fix_type": "needs-user-decision",
+      "files": [
+        "snippets/logo.liquid",
+        "sections/slideshow.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-092",
+      "round": 1,
+      "area": "Code quality",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Duplicate render arguments and unused assigns",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/horizontal-menu.liquid",
+        "sections/main-collection-product.liquid",
+        "sections/main-search.liquid"
+      ],
+      "note": "bundle-builder default_qty left"
+    },
+    {
+      "id": "F-093",
+      "round": 1,
+      "area": "Legal / vendor",
+      "severity": "low",
+      "status": "Needs client decision",
+      "title": "Theme license / purchase code empty (Glozin)",
+      "fix_type": "needs-user-decision",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-094",
+      "round": 1,
+      "area": "Store setup / SEO",
+      "severity": "high",
+      "status": "Not fixed – needs store admin",
+      "title": "Store data hurting trust: empty refund policy, no product SEO, placeholder menus, test discount",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-095",
+      "round": 1,
+      "area": "Content",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Size guide enabled on cosmetics PDP pointing to missing page",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/product.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-096",
+      "round": 1,
+      "area": "Meta / GoKwik",
+      "severity": "critical",
+      "status": "Not fixed – needs store admin",
+      "title": "Most orders created via 'Gokwik <> Sanelis' app outside Shopify checkout: Meta Purchase signal likely lost",
+      "fix_type": "external",
+      "files": [],
+      "note": "Enable GoKwik Meta CAPI with same pixel and event_id"
+    },
+    {
+      "id": "F-097",
+      "round": 1,
+      "area": "Meta / GoKwik",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "Theme did not pass _fbp/_fbc/fbclid/UTM to GoKwik",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/gokwik.liquid"
+      ],
+      "note": "Cart-attribute sync added; GoKwik must confirm keys"
+    },
+    {
+      "id": "F-098",
+      "round": 1,
+      "area": "Tracking / GoKwik",
+      "severity": "high",
+      "status": "Partially fixed",
+      "title": "GoKwik GA4 / Google Ads IDs blank; Google Ads setting unused",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/gokwik.liquid",
+        "config/settings_schema.json"
+      ],
+      "note": "Code wired; IDs must be entered"
+    },
+    {
+      "id": "F-099",
+      "round": 1,
+      "area": "Apps / GoKwik",
+      "severity": "high",
+      "status": "Needs client decision",
+      "title": "Two GoKwik integrations active (duplicate report)",
+      "fix_type": "needs-user-decision",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-100",
+      "round": 1,
+      "area": "Speed / GoKwik",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "GoKwik prototype patches and DOM polling (duplicate report)",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/gokwik.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-101",
+      "round": 1,
+      "area": "Apps",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Dead Shiprocket/Fastrr/Cashfree neutraliser code in GoKwik snippet",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/gokwik.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-102",
+      "round": 1,
+      "area": "Brand / Meta catalog",
+      "severity": "critical",
+      "status": "Not fixed – needs store admin",
+      "title": "Store name and vendor 'Sanelis Cosmet Eric' synced to Meta catalog",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-103",
+      "round": 1,
+      "area": "Meta catalog / SEO",
+      "severity": "high",
+      "status": "Not fixed – needs store admin",
+      "title": "No product type/category and empty SEO fields weaken Meta/Google catalogs",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-104",
+      "round": 1,
+      "area": "Reviews / SEO",
+      "severity": "high",
+      "status": "Partially fixed",
+      "title": "Judge.me ratings not synced to reviews.rating metafields",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/product.json",
+        "sections/main-product.liquid"
+      ],
+      "note": "Theme ready; enable Judge.me metafield sync"
+    },
+    {
+      "id": "F-105",
+      "round": 1,
+      "area": "Speed / apps",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "judgeme-reviews.css render-blocking on every page",
+      "fix_type": "theme-code",
+      "files": [
+        "layout/theme.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-106",
+      "round": 1,
+      "area": "Meta",
+      "severity": "high",
+      "status": "Blocked",
+      "title": "F&I app installed but pixel/CAPI level/domain verification unverifiable",
+      "fix_type": "external",
+      "files": [],
+      "note": "No Meta access from sandbox"
+    },
+    {
+      "id": "F-107",
+      "round": 1,
+      "area": "Meta tracking",
+      "severity": "medium",
+      "status": "Blocked",
+      "title": "No InitiateCheckout/AddToCart from Shopify pixels on GoKwik Buy Now path",
+      "fix_type": "needs-user-decision",
+      "files": [],
+      "note": "Needs a Meta Test Events run"
+    },
+    {
+      "id": "F-108",
+      "round": 1,
+      "area": "Apps / SEO",
+      "severity": "medium",
+      "status": "Partially fixed",
+      "title": "Leftovers from uninstalled/disabled apps (KwikPass page, Square sections, Shine Pages)",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/tsapb-*.liquid",
+        "templates/page.shine-pages-fashion-1.json"
+      ],
+      "note": "Templates/sections deleted; kp-account page is store admin"
+    },
+    {
+      "id": "F-109",
+      "round": 1,
+      "area": "Apps / legal",
+      "severity": "medium",
+      "status": "Needs client decision",
+      "title": "Glozin theme has no purchase code; remote license check",
+      "fix_type": "needs-user-decision",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-110",
+      "round": 1,
+      "area": "Apps / editability",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Panda widget hard-coded WhatsApp number/image; no click tracking",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/panda-beauty-buddy.liquid",
+        "templates/index.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-111",
+      "round": 1,
+      "area": "Conversion / apps",
+      "severity": "medium",
+      "status": "Needs client decision",
+      "title": "PDP delivery checker is a guess, not Shiprocket serviceability",
+      "fix_type": "needs-user-decision",
+      "files": [
+        "templates/product.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-112",
+      "round": 1,
+      "area": "Meta sharing",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "og:image http/full size; og:price with commas",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/meta-tags.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-113",
+      "round": 1,
+      "area": "Brand / Meta",
+      "severity": "low",
+      "status": "Not fixed – needs store admin",
+      "title": "Facebook link empty; Instagram URL has share-tracking params",
+      "fix_type": "store-admin",
+      "files": [
+        "config/settings_data.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-114",
+      "round": 1,
+      "area": "Speed / GoKwik",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Inline global var cart stale after AJAX",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/gokwik.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-115",
+      "round": 1,
+      "area": "Trust / legal",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Fake-order popup with US demo names wired into layout",
+      "fix_type": "theme-code",
+      "files": [
+        "layout/theme.liquid",
+        "sections/fake-order.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-116",
+      "round": 1,
+      "area": "Conversion / retention",
+      "severity": "medium",
+      "status": "Not fixed – needs store admin",
+      "title": "Abandoned-cart recovery not handled for GoKwik checkouts",
+      "fix_type": "external",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-117",
+      "round": 1,
+      "area": "Tracking / Google",
+      "severity": "high",
+      "status": "Not fixed – needs store admin",
+      "title": "No GA4, GTM or Google & YouTube channel connected",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-118",
+      "round": 1,
+      "area": "Brand / demo",
+      "severity": "critical",
+      "status": "Fixed",
+      "title": "404 'Back to Homepage' linked to glozin-demo.myshopify.com",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/404.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-119",
+      "round": 1,
+      "area": "Brand / demo",
+      "severity": "critical",
+      "status": "Fixed",
+      "title": "Every PDP showed 'When you commit to ALUM-ON' (duplicate report)",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/product.json",
+        "sections/faq1.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-120",
+      "round": 1,
+      "area": "Conversion / trust",
+      "severity": "critical",
+      "status": "Fixed",
+      "title": "Exit popup demo code 'Topsale10STBL' (duplicate report)",
+      "fix_type": "needs-user-decision",
+      "files": [
+        "sections/overlay-group.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-121",
+      "round": 1,
+      "area": "Brand / SEO",
+      "severity": "critical",
+      "status": "Not fixed – needs store admin",
+      "title": "Store name typo in every title, og:site_name, footer (duplicate report)",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-122",
+      "round": 1,
+      "area": "A11y / design",
+      "severity": "critical",
+      "status": "Fixed",
+      "title": "Collection title white on lavender (1.21:1 contrast)",
+      "fix_type": "theme-code",
+      "files": [
+        "config/settings_data.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-123",
+      "round": 1,
+      "area": "A11y / design",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "Two more unreadable colour schemes",
+      "fix_type": "theme-code",
+      "files": [
+        "config/settings_data.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-124",
+      "round": 1,
+      "area": "Brand / trust",
+      "severity": "critical",
+      "status": "Partially fixed",
+      "title": "Store email belonged to another company; four different phone numbers",
+      "fix_type": "theme-code",
+      "files": [
+        "config/settings_data.json",
+        "sections/footer-group.json",
+        "templates/page.contact.json"
+      ],
+      "note": "Theme fixed; single number must be confirmed by client"
+    },
+    {
+      "id": "F-125",
+      "round": 1,
+      "area": "Brand / demo",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "FAQ, Our Store and Store Locator templates full of Glozin/US demo text",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/page.faqs.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-126",
+      "round": 1,
+      "area": "Brand / demo",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Unused shine-pages-fashion-1 template",
+      "fix_type": "needs-user-decision",
+      "files": [
+        "templates/page.shine-pages-fashion-1.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-127",
+      "round": 1,
+      "area": "Conversion / nav",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "'Products' mega-menu opened new tab; demo collections",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/header-group.json",
+        "snippets/horizontal-menu.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-128",
+      "round": 1,
+      "area": "Conversion / speed",
+      "severity": "high",
+      "status": "Partially fixed",
+      "title": "Hero slides: no CTA/link, demo link, 1.9 MB PNG, empty alt (duplicate report)",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/index.json"
+      ],
+      "note": "Links/alt fixed; image compression is Admin work"
+    },
+    {
+      "id": "F-129",
+      "round": 1,
+      "area": "Brand / copy",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "Ghee/fashion copy in product grid, videos, About page",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/index.json",
+        "templates/page.about.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-130",
+      "round": 1,
+      "area": "A11y / SEO",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "Trust strip read 'Brand Name' x7, autoplay without controls",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/index.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-131",
+      "round": 1,
+      "area": "Brand / logo",
+      "severity": "high",
+      "status": "Fixed-after-review-repair",
+      "title": "Header logo: portrait WhatsApp JPEG, lazy, broken alt; transparent logo is 32px favicon",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/logo.liquid",
+        "layout/theme.liquid",
+        "config/settings_data.json"
+      ],
+      "note": "Reviewer switched logo alt to seo_brand_name; artwork upload pending"
+    },
+    {
+      "id": "F-132",
+      "round": 1,
+      "area": "Brand / logo",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Favicon JPEG declared as PNG; no apple-touch-icon; empty theme-color",
+      "fix_type": "theme-code",
+      "files": [
+        "layout/theme.liquid",
+        "layout/password.liquid",
+        "templates/gift_card.liquid"
+      ],
+      "note": "Square PNG favicon still to upload"
+    },
+    {
+      "id": "F-133",
+      "round": 1,
+      "area": "Brand / footer",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "Custom footer: no logo, dead live chat, 'Nutreko Footer', dead links",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/footer-group.json",
+        "sections/custom-footer.liquid"
+      ],
+      "note": "Menu URLs are store admin"
+    },
+    {
+      "id": "F-134",
+      "round": 1,
+      "area": "A11y",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Contact form and pincode checker without labels",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/page-contact.liquid",
+        "templates/product.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-135",
+      "round": 1,
+      "area": "Speed / a11y",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "Shoppable videos preload=auto, no posters, no pause control (duplicate report)",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/shoppable-videos.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-136",
+      "round": 1,
+      "area": "A11y",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Testimonial arrows removed focus outline",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/testimonial-simple.liquid",
+        "assets/theme.css"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-137",
+      "round": 1,
+      "area": "Brand / demo",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Password page 'powered by Glozin (password: 1)'",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/password.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-138",
+      "round": 1,
+      "area": "Conversion / demo",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Settings referenced demo products (recommendations, gift wrap, fake-order)",
+      "fix_type": "theme-code",
+      "files": [
+        "config/settings_data.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-139",
+      "round": 1,
+      "area": "Conversion / trust",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "PDP trust signals off while fake-urgency blocks and size guide remained",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/product.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-140",
+      "round": 1,
+      "area": "Design",
+      "severity": "medium",
+      "status": "Partially fixed",
+      "title": "Inconsistent brand palette (3 purples, green hover, red stars, 13px body)",
+      "fix_type": "theme-code",
+      "files": [
+        "config/settings_data.json",
+        "templates/index.json"
+      ],
+      "note": "Global rate_color key has no effect; section rate colours still red"
+    },
+    {
+      "id": "F-141",
+      "round": 1,
+      "area": "Conversion / copy",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Announcement 'Welcome to our store' and unexplained asterisk",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/header-group.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-142",
+      "round": 1,
+      "area": "SEO / a11y",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Homepage H1 is logo image (duplicate report)",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/logo.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-143",
+      "round": 1,
+      "area": "GoKwik / apps",
+      "severity": "low",
+      "status": "Needs client decision",
+      "title": "KwikPass 'kp account' page published while embed disabled (duplicate report)",
+      "fix_type": "needs-user-decision",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-144",
+      "round": 1,
+      "area": "Discounts / revenue",
+      "severity": "critical",
+      "status": "Not fixed – needs store admin",
+      "title": "Active ₹1,009-off code 'Gokwik-sanidhya': unlimited uses, no end date",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": "Deactivate now"
+    },
+    {
+      "id": "F-145",
+      "round": 1,
+      "area": "Order ops / trust",
+      "severity": "critical",
+      "status": "Needs client decision",
+      "title": "Paid order #1011 and 4 pending orders unfulfilled for 7-10 weeks",
+      "fix_type": "needs-user-decision",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-146",
+      "round": 1,
+      "area": "Policies",
+      "severity": "critical",
+      "status": "Not fixed – needs store admin",
+      "title": "Refund policy EMPTY and no Shipping policy (duplicate report)",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-147",
+      "round": 1,
+      "area": "Policies / brand",
+      "severity": "high",
+      "status": "Not fixed – needs store admin",
+      "title": "ToS contains template placeholders and US-law wording",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-148",
+      "round": 1,
+      "area": "Brand / SEO",
+      "severity": "high",
+      "status": "Needs client decision",
+      "title": "Store name 'Sanelis Cosmet Eric' on policies, vendor and SEO (duplicate report)",
+      "fix_type": "needs-user-decision",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-149",
+      "round": 1,
+      "area": "Trust / email",
+      "severity": "medium",
+      "status": "Not fixed – needs store admin",
+      "title": "Store contact and policy email is a personal Gmail",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-150",
+      "round": 1,
+      "area": "Product data / compliance",
+      "severity": "critical",
+      "status": "Not fixed – needs store admin",
+      "title": "Facewash metafields list wrong ingredients and skin type",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-151",
+      "round": 1,
+      "area": "SEO / a11y",
+      "severity": "high",
+      "status": "Not fixed – needs store admin",
+      "title": "All 23 product images empty alt, AI/WhatsApp filenames",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-152",
+      "round": 1,
+      "area": "SEO",
+      "severity": "high",
+      "status": "Not fixed – needs store admin",
+      "title": "No SEO title/description on products, collections, homepage (duplicate report)",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-153",
+      "round": 1,
+      "area": "SEO / merchandising",
+      "severity": "medium",
+      "status": "Not fixed – needs store admin",
+      "title": "Collections have no description, image or SEO; 'frontpage' indexable",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-154",
+      "round": 1,
+      "area": "Navigation / compliance",
+      "severity": "high",
+      "status": "Not fixed – needs store admin",
+      "title": "Menus contain placeholder links (duplicate report)",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-155",
+      "round": 1,
+      "area": "Navigation / trust",
+      "severity": "medium",
+      "status": "Not fixed – needs store admin",
+      "title": "Footer lacks Refund/Shipping/Contact links",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-156",
+      "round": 1,
+      "area": "GoKwik / SEO",
+      "severity": "low",
+      "status": "Needs client decision",
+      "title": "'kp account' page published with empty body (duplicate report)",
+      "fix_type": "needs-user-decision",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-157",
+      "round": 1,
+      "area": "Conversion / reviews",
+      "severity": "high",
+      "status": "Not fixed – needs store admin",
+      "title": "No customer reviews on any product; serum has no Judge.me data",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-158",
+      "round": 1,
+      "area": "Bundles / inventory",
+      "severity": "medium",
+      "status": "Not fixed – needs store admin",
+      "title": "Combo has its own stock, not linked to components",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-159",
+      "round": 1,
+      "area": "Shipping",
+      "severity": "medium",
+      "status": "Not fixed – needs store admin",
+      "title": "Shipping weights wrong (serum 0 kg; combo 300 g)",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-160",
+      "round": 1,
+      "area": "Shipping / GST",
+      "severity": "medium",
+      "status": "Not fixed – needs store admin",
+      "title": "Shop location has no address",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-161",
+      "round": 1,
+      "area": "Shipping / markets",
+      "severity": "low",
+      "status": "Needs client decision",
+      "title": "International zone (₹1,800) exists but only India market active",
+      "fix_type": "needs-user-decision",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-162",
+      "round": 1,
+      "area": "Product data / feeds",
+      "severity": "medium",
+      "status": "Not fixed – needs store admin",
+      "title": "No product type, tags, barcode, HSN or cost",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-163",
+      "round": 1,
+      "area": "Upsell",
+      "severity": "low",
+      "status": "Not fixed – needs store admin",
+      "title": "complete_the_look metafield includes the product itself",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": "Theme now skips self-reference"
+    },
+    {
+      "id": "F-164",
+      "round": 1,
+      "area": "Content / SEO",
+      "severity": "medium",
+      "status": "Not fixed – needs store admin",
+      "title": "Descriptions use fake '*' bullets; blog title truncated",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-165",
+      "round": 1,
+      "area": "Metafields / metaobjects",
+      "severity": "medium",
+      "status": "Needs client decision",
+      "title": "No FAQ/ingredient/how-to metaobjects",
+      "fix_type": "needs-user-decision",
+      "files": [],
+      "note": "Theme reads custom.faqs once created"
+    },
+    {
+      "id": "F-166",
+      "round": 1,
+      "area": "Theme workflow",
+      "severity": "low",
+      "status": "Not fixed – needs store admin",
+      "title": "Live theme is the 'GoKwik Preview' copy; no named staging theme",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-167",
+      "round": 1,
+      "area": "Conversion / retention",
+      "severity": "medium",
+      "status": "Needs client decision",
+      "title": "9 abandoned checkouts vs 13 orders; recovery not confirmed",
+      "fix_type": "needs-user-decision",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-168",
+      "round": 1,
+      "area": "Meta",
+      "severity": "medium",
+      "status": "Needs client decision",
+      "title": "F&I channel catalog synced; pixel/CAPI status unverified",
+      "fix_type": "needs-user-decision",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-169",
+      "round": 1,
+      "area": "Brand / demo",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "Password page demo text, expired countdown, swimsuit link (duplicate report)",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/password.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-170",
+      "round": 1,
+      "area": "Brand / demo",
+      "severity": "critical",
+      "status": "Fixed",
+      "title": "404 button to glozin-demo store (duplicate report)",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/404.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-171",
+      "round": 1,
+      "area": "Brand",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "FAQ names 'ALUM-ON'; 'Have questions?' link empty (duplicate report)",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/product.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-172",
+      "round": 1,
+      "area": "Brand",
+      "severity": "high",
+      "status": "Fixed-after-review-repair",
+      "title": "Wash Care copy and duplicated description in tabs (duplicate report)",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/product.json"
+      ],
+      "note": "Reviewer removed duplicate How-to-use/Ingredients tabs"
+    },
+    {
+      "id": "F-173",
+      "round": 1,
+      "area": "Conversion / trust",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Delivery checker Delhi-centred; Gujarat got 4 days",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/product.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-174",
+      "round": 1,
+      "area": "SEO",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "Collection H1 'Shop' (duplicate report)",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/collection.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-175",
+      "round": 1,
+      "area": "Conversion",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "Promotion link and 2 hero links to non-existent collections",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/index.json",
+        "templates/collection.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-176",
+      "round": 1,
+      "area": "Legal / trust",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "FAQ template entirely vendor demo copy (duplicate report)",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/page.faqs.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-177",
+      "round": 1,
+      "area": "Legal / trust",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Unused demo page templates with fake coupons and US stores",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/page.sale.json",
+        "templates/page.our-store.json",
+        "templates/page.store-location.json"
+      ],
+      "note": "Deleted"
+    },
+    {
+      "id": "F-178",
+      "round": 1,
+      "area": "Legal / trust",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "product.layout-2 fake urgency and USD copy (duplicate report)",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/product.layout-2.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-179",
+      "round": 1,
+      "area": "Conversion",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "PDP 'Compare' button led to /pages/compare (404)",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/product.json",
+        "templates/product.layout-2.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-180",
+      "round": 1,
+      "area": "Content",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Size-guide setting points to missing page; option named 'ml'",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/product.json"
+      ],
+      "note": "Option rename is store admin"
+    },
+    {
+      "id": "F-181",
+      "round": 1,
+      "area": "Trust / contact",
+      "severity": "medium",
+      "status": "Partially fixed",
+      "title": "Contact page typo; phone/email differ from legal contact",
+      "fix_type": "needs-user-decision",
+      "files": [
+        "templates/page.contact.json"
+      ],
+      "note": "Typo fixed; one official number needed"
+    },
+    {
+      "id": "F-182",
+      "round": 1,
+      "area": "Brand / copy",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Fashion-store copy across templates (duplicate report)",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/*.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-183",
+      "round": 1,
+      "area": "A11y / trust",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Trust-badge strip 'Brand Name' alt, empty heading, greyscale",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/index.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-184",
+      "round": 1,
+      "area": "Design",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Enabled-but-empty sections on homepage and PDP",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/index.json",
+        "templates/product.json"
+      ],
+      "note": "product.layout-2 still has an empty apps section"
+    },
+    {
+      "id": "F-185",
+      "round": 1,
+      "area": "Brand",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Disabled sections with another client's ghee/sweets content",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/index.json",
+        "templates/page.about.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-186",
+      "round": 1,
+      "area": "Conversion / trust",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Cart trust copy 'Call us free', no shipping/COD info",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/cart.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-187",
+      "round": 1,
+      "area": "i18n",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Locale leftovers: 'TODO' label, vendor strings, typos",
+      "fix_type": "theme-code",
+      "files": [
+        "locales/en.default.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-188",
+      "round": 1,
+      "area": "Trust",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Fake-order section configured with demo apparel and US names",
+      "fix_type": "theme-code",
+      "files": [
+        "config/settings_data.json",
+        "layout/theme.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-189",
+      "round": 1,
+      "area": "Copy",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Collections list heading 'Collections List'; description omits Combo",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/list-collections.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-190",
+      "round": 1,
+      "area": "Conversion",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "'Complete the look' fashion heading, unlabeled arrows (duplicate report)",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/product.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-191",
+      "round": 1,
+      "area": "Metafields",
+      "severity": "medium",
+      "status": "Not fixed – needs store admin",
+      "title": "Face Serum lacks helps_with/ingredients/skin type metafields",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-192",
+      "round": 1,
+      "area": "SEO",
+      "severity": "high",
+      "status": "Not fixed – needs store admin",
+      "title": "No product SEO title/description or image alt (duplicate report)",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-193",
+      "round": 1,
+      "area": "Store setup",
+      "severity": "critical",
+      "status": "Not fixed – needs store admin",
+      "title": "Refund/shipping policy and ToS placeholders (duplicate report)",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-194",
+      "round": 1,
+      "area": "Navigation",
+      "severity": "high",
+      "status": "Not fixed – needs store admin",
+      "title": "Placeholder menu items (duplicate report)",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-195",
+      "round": 1,
+      "area": "SEO / redirects",
+      "severity": "medium",
+      "status": "Needs client decision",
+      "title": "No URL redirects; legacy URLs fall to 404",
+      "fix_type": "needs-user-decision",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-196",
+      "round": 1,
+      "area": "Accounts",
+      "severity": "low",
+      "status": "Needs client decision",
+      "title": "Classic customer templates probably unused; 'kp account' published",
+      "fix_type": "needs-user-decision",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-197",
+      "round": 2,
+      "area": "Conversion / accounts",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "Desktop account icon opened classic password login incompatible with new customer accounts",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/header-group.json",
+        "snippets/my-account.liquid",
+        "sections/login-popup.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-198",
+      "round": 2,
+      "area": "Conversion / mobile PDP",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "Mobile PDP: Add to Cart below full description, pincode checker and details",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/product.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-199",
+      "round": 2,
+      "area": "Trust / legal",
+      "severity": "high",
+      "status": "Needs client decision",
+      "title": "Testimonials and before/after make medical-style claims with 0 real reviews",
+      "fix_type": "needs-user-decision",
+      "files": [
+        "templates/index.json",
+        "templates/product.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-200",
+      "round": 2,
+      "area": "Compliance",
+      "severity": "medium",
+      "status": "Needs client decision",
+      "title": "PDP missing Legal Metrology declarations (MRP, net qty, manufacturer, origin)",
+      "fix_type": "needs-user-decision",
+      "files": [
+        "snippets/price.liquid",
+        "sections/main-product.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-201",
+      "round": 2,
+      "area": "Conversion / design",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Mid-page banner dead image (no CTA, no link)",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/index.json"
+      ],
+      "note": "Image still a heavy PNG"
+    },
+    {
+      "id": "F-202",
+      "round": 2,
+      "area": "Privacy / Meta",
+      "severity": "low",
+      "status": "Not fixed – needs store admin",
+      "title": "No cookie/consent banner while Meta pixel and GoKwik tracking run",
+      "fix_type": "store-admin",
+      "files": [
+        "config/settings_data.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-203",
+      "round": 2,
+      "area": "Conversion / JS",
+      "severity": "high",
+      "status": "Fixed",
+      "title": "Shoppable-video Add to Cart never updated cart count or drawer",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/shoppable-videos.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-204",
+      "round": 2,
+      "area": "Conversion",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "'Complete your routine' did full-page POST to /cart",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/sanelis-complete-routine.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-205",
+      "round": 2,
+      "area": "Legal / content",
+      "severity": "medium",
+      "status": "Needs client decision",
+      "title": "Fixer-written trust alts claim 'FDCA approved' and 'ISO certified' without evidence",
+      "fix_type": "needs-user-decision",
+      "files": [
+        "templates/index.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-206",
+      "round": 2,
+      "area": "SEO / brand",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Article publisher, password and gift card pages still printed shop name",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/main-article.liquid",
+        "layout/password.liquid",
+        "sections/main-password-content.liquid",
+        "templates/gift_card.liquid",
+        "sections/image-with-text-overlay.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-207",
+      "round": 2,
+      "area": "GoKwik",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "GoKwik Buy Now fallback checked out the whole cart",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/gokwik.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-208",
+      "round": 2,
+      "area": "Validation",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Validator rose to 327 from un-masked orphan Shine Pages section",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/shine-pages-featured-collection-1-variant-1.liquid"
+      ],
+      "note": "Section deleted; total now 223"
+    },
+    {
+      "id": "F-209",
+      "round": 2,
+      "area": "Repo hygiene",
+      "severity": "low",
+      "status": "Partially fixed",
+      "title": "CRLF to LF conversion inflated diffs",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/testimonial-simple.liquid",
+        "snippets/panda-beauty-buddy.liquid",
+        "sections/custom-footer.liquid",
+        "sections/faq1.liquid"
+      ],
+      "note": "CRLF restored; .gitattributes not added; some files (shoppable-videos, custom-footer) changed again later"
+    },
+    {
+      "id": "F-210",
+      "round": 2,
+      "area": "Trust",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Unused sanelis-combo printed five hard-coded stars",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/sanelis-combo.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-211",
+      "round": 2,
+      "area": "Incomplete fix",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Store-location map had no token setting; top-bar autoplay attribute bug",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/pages-store-location.liquid",
+        "sections/top-bar.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-212",
+      "round": 2,
+      "area": "Structured data",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Articles had BlogPosting microdata plus JSON-LD Article",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/main-article.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-213",
+      "round": 2,
+      "area": "SEO / a11y",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Article image alt fell back to 'aritcle'",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/main-article.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-214",
+      "round": 2,
+      "area": "SEO / a11y",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "Before/After carousel images rendered with empty alt",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/before-after.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-215",
+      "round": 2,
+      "area": "Metafields",
+      "severity": "medium",
+      "status": "Not fixed – needs store admin",
+      "title": "Theme reads custom.faqs but no FAQ metaobject/metafield definitions exist",
+      "fix_type": "store-admin",
+      "files": [],
+      "note": ""
+    },
+    {
+      "id": "F-216",
+      "round": 2,
+      "area": "SEO / indexation",
+      "severity": "low",
+      "status": "Partially fixed",
+      "title": "Wishlist utility page indexable; no robots noindex; About/Contact without meta description",
+      "fix_type": "theme-code",
+      "files": [
+        "layout/theme.liquid",
+        "snippets/meta-tags.liquid"
+      ],
+      "note": "noindex and fallback added; real descriptions in Admin"
+    },
+    {
+      "id": "F-217",
+      "round": 2,
+      "area": "SEO / headings",
+      "severity": "low",
+      "status": "Needs client decision",
+      "title": "Homepage H1 is visually hidden text; no visible hero heading",
+      "fix_type": "needs-user-decision",
+      "files": [
+        "sections/slideshow.liquid",
+        "templates/index.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-218",
+      "round": 2,
+      "area": "SEO / headings",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Blog listing skipped H2 (H1 then H3)",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/article-card.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-219",
+      "round": 3,
+      "area": "Trust / compliance",
+      "severity": "medium",
+      "status": "Partially fixed",
+      "title": "PDP before/after shows same Day 1/Day 7 photos on every product, alt 'banner_image'",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/product.json",
+        "sections/image-comparison.liquid"
+      ],
+      "note": "Heading, disclaimer and metafield support added; definitions needed in Admin"
+    },
+    {
+      "id": "F-220",
+      "round": 3,
+      "area": "Conversion / design",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Collection sidebar showed empty 'Products Category' heading",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/collection.json",
+        "snippets/collection-sidebar.liquid"
+      ],
+      "note": "Menu must be created in Admin"
+    },
+    {
+      "id": "F-221",
+      "round": 3,
+      "area": "GoKwik",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Product-card Buy Now fallback sent whole cart to native checkout and used alert()",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/product-item.liquid",
+        "snippets/gokwik.liquid",
+        "assets/sanelis-card-buy-now.js"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-222",
+      "round": 3,
+      "area": "Conversion / retention",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Footer newsletter rendered empty h3, no incentive",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/custom-footer.liquid",
+        "sections/footer-group.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-223",
+      "round": 3,
+      "area": "SEO / a11y",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Image alt text escaped twice after alt fix",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/product-media-layout.liquid",
+        "sections/media-gallery-grid.liquid",
+        "snippets/breadcrumbs.liquid",
+        "sections/main-collection-product.liquid",
+        "sections/products-carousel.liquid"
+      ],
+      "note": "Reviewer also escaped data-alt"
+    },
+    {
+      "id": "F-224",
+      "round": 3,
+      "area": "Editability",
+      "severity": "low",
+      "status": "Partially fixed",
+      "title": "Cart-drawer shipping note not editable in theme editor",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/minicart-form.liquid"
+      ],
+      "note": "Needs two settings added to config/settings_schema.json"
+    },
+    {
+      "id": "F-225",
+      "round": 3,
+      "area": "Trust",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Delivery checker accepted impossible PIN codes with green tick",
+      "fix_type": "theme-code",
+      "files": [
+        "templates/product.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-226",
+      "round": 3,
+      "area": "Validation",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Checkpoint: validator 223 (baseline 259); dead render references in comments",
+      "fix_type": "theme-code",
+      "files": [
+        "snippets/placeholder-render.liquid",
+        "snippets/collection-item.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-227",
+      "round": 3,
+      "area": "SEO / a11y",
+      "severity": "medium",
+      "status": "Fixed",
+      "title": "PDP before/after alt literal 'banner_image' (duplicate report)",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/image-comparison.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-228",
+      "round": 3,
+      "area": "SEO / a11y",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "Literal alt fallbacks on cart, 404, trust badge, page heading, blog, popups",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/main-cart-items.liquid",
+        "sections/page-404.liquid",
+        "sections/main-product.liquid",
+        "sections/page-heading.liquid",
+        "sections/main-blog.liquid",
+        "sections/newsletter-popup.liquid",
+        "sections/main-password-content.liquid"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-229",
+      "round": 3,
+      "area": "SEO / headings",
+      "severity": "low",
+      "status": "Fixed",
+      "title": "404 page had no H1; Contact page jumped H1 to H3",
+      "fix_type": "theme-code",
+      "files": [
+        "sections/page-404.liquid",
+        "sections/page-contact.liquid"
+      ],
+      "note": ""
+    }
+  ],
+  "blocked": [
+    {
+      "what": "Live-site checks: rendered head, robots.txt, sitemap.xml, Rich Results Test, real og:image output, uptime and response time",
+      "why": "sanelis.in cannot be reached from the sandbox (network blocked by policy)",
+      "next_step": "From a normal browser run Rich Results Test and PageSpeed Insights on /, a product and a collection; open /robots.txt and /sitemap.xml; add an uptime monitor (e.g. UptimeRobot) for https://sanelis.in"
+    },
+    {
+      "what": "Real Core Web Vitals (LCP/INP/CLS) before/after the fixes",
+      "why": "No network access to sanelis.in or the PageSpeed/CrUX APIs",
+      "next_step": "Push to an unpublished duplicate theme, run PageSpeed Insights mobile on home, PDP and /collections/all, compare with the live theme"
+    },
+    {
+      "what": "Google Search Console status, sitemap submission, 404 export for 301s",
+      "why": "No Google account access in this session",
+      "next_step": "Verify sanelis.in (DNS TXT), submit /sitemap.xml, export 'Not found (404)' and create redirects"
+    },
+    {
+      "what": "Meta Pixel / CAPI data-sharing level, Event Match Quality, dedup, domain verification",
+      "why": "No Meta connector; Admin API lacks read_pixels and does not expose F&I app settings",
+      "next_step": "Owner checks Facebook & Instagram > Settings > Data sharing (Maximum), confirms pixel 1566044341682658, checks Events Manager diagnostics and Business Manager > Domains"
+    },
+    {
+      "what": "Whether GoKwik fires Purchase/InitiateCheckout to Meta with event_id, and whether the app embed and snippet double-load merchant.integration.js",
+      "why": "GoKwik checkout is hosted; no GoKwik dashboard access; live network inspection blocked",
+      "next_step": "Meta Test Events run: PDP > Buy Now > GoKwik COD test order; DevTools Network filter 'gokwik'; ask GoKwik support (MID 1969e6l55ad3) which integration is canonical"
+    },
+    {
+      "what": "ScriptTags and full installed-app inventory",
+      "why": "scriptTags query returned access denied; app-embed JS only visible on rendered page",
+      "next_step": "Review Admin > Apps and Theme editor > App embeds; uninstall unused apps"
+    },
+    {
+      "what": "Payment providers, COD rules, GST/tax registration, order notification templates, abandoned-cart automations",
+      "why": "Not exposed through read-only Admin GraphQL",
+      "next_step": "Owner checks Settings > Payments, Taxes, Notifications and Marketing > Automations; GoKwik dashboard for COD/RTO and abandoned-cart WhatsApp"
+    },
+    {
+      "what": "Product barcodes/GTIN and Files alt text (hero, before/after images)",
+      "why": "Deprecated barcode field; Files alt not sampled in full",
+      "next_step": "Check variant barcodes and Content > Files in Admin, add alt text"
+    },
+    {
+      "what": "Authenticity of testimonials, before/after photos and certification claims (FDCA, ISO, COD, dispatch SLA)",
+      "why": "Only the client can confirm consent, certificates and operations",
+      "next_step": "Client supplies proof or the copy is softened/removed"
+    },
+    {
+      "what": "Brand logo artwork (SVG/transparent PNG, square favicon)",
+      "why": "No official brand assets in repo or Files; only WhatsApp JPEGs",
+      "next_step": "Client supplies master logo files; upload in Theme settings > Logo"
+    },
+    {
+      "what": "Runtime/visual verification of new JS and layout (shoppable add to cart, Complete-your-routine AJAX, GoKwik fallback, panda z-index, hidden H1)",
+      "why": "Pushing a preview theme is a store write, not allowed in this read-only role; storefront unreachable",
+      "next_step": "shopify theme push --unpublished, test on a 360-400 px phone and desktop, then publish"
+    },
+    {
+      "what": "Judge.me duplicate Product/AggregateRating JSON-LD",
+      "why": "App output only visible on the live page and there are 0 reviews",
+      "next_step": "After the first review, run Rich Results Test; if two Product entities appear, disable Judge.me rich snippets"
+    }
+  ]
+}

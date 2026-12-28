@@ -1,14 +1,32 @@
 var map;
 
+function escapeHtml(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
 var BlsCreateMapStoreLocation = (function () {
     return {
         init: function () {
-            mapboxgl.accessToken = 'pk.eyJ1Ijoia2hpZW1waGFtIiwiYSI6ImNsam01eHhnaTAyNmczZmxzcnQ1MTVqN3gifQ.WVqIQlSk52FSN8W7G5gsnw';
+            // Never ship a hardcoded (vendor) Mapbox token. Provide the store's own
+            // public token via data-mapbox-token on #map or window.sanelisMapboxToken.
+            const mapEl = document.getElementById('map');
+            if (!mapEl || typeof mapboxgl === 'undefined') return;
+            const token = (mapEl.dataset && mapEl.dataset.mapboxToken) || window.sanelisMapboxToken || '';
+            if (!token) {
+                const mapWrap = mapEl.closest('.store-map');
+                if (mapWrap) mapWrap.style.display = 'none';
+                return;
+            }
+            mapboxgl.accessToken = token;
+            const firstStore = document.querySelector('.store-infor__items[data-lng][data-lat]');
+            const center = firstStore && firstStore.dataset.lng && firstStore.dataset.lat
+                ? [Number(firstStore.dataset.lng), Number(firstStore.dataset.lat)]
+                : [78.9629, 20.5937];
             map = new mapboxgl.Map({
                 container: 'map',
                 style: 'mapbox://styles/mapbox/streets-v12',
-                center: [-77.04, 38.907],
-                zoom: 12,
+                center: center,
+                zoom: firstStore ? 12 : 4,
                 pitch: 60,
                 bearing: 0
             });
@@ -71,7 +89,7 @@ var BlsCreateMapStoreLocation = (function () {
             const { address, phone, name } = listStore.properties;
             const popup = new mapboxgl.Popup({ closeOnClick: false })
                 .setLngLat(listStore.geometry.coordinates)
-                .setHTML(`<h3>${name}</h3><div>${address}<br>${phone}</div>`)
+                .setHTML(`<h3>${escapeHtml(name)}</h3><div>${escapeHtml(address)}<br>${escapeHtml(phone)}</div>`)
                 .addTo(map)
             let closeButton = document.querySelector(".bls__location-page .mapboxgl-popup-close-button")
             if(closeButton)
@@ -108,4 +126,8 @@ var BlsCreateMapStoreLocation = (function () {
         }
     }
 })();
-BlsCreateMapStoreLocation.init();
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => BlsCreateMapStoreLocation.init());
+} else {
+    BlsCreateMapStoreLocation.init();
+}

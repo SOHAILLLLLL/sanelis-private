@@ -12,7 +12,11 @@
     <script src="{{ 'collection.js' | asset_url }}" defer="defer"></script>
   {%- when 'product' -%}
     <script src="{{ 'main-product.js' | asset_url }}" defer="defer"></script>
-    <script src="{{ 'js-cloudimage-360-view.min.js' | asset_url }}" defer="defer"></script>
+    {%- comment -%} 360 viewer (109 KB) only when the product has media tagged with alt "image-360". {%- endcomment -%}
+    {%- assign media_360 = product.media | where: 'alt', 'image-360' | first -%}
+    {%- if media_360 != blank -%}
+      <script src="{{ 'js-cloudimage-360-view.min.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
   {%- when 'search' -%}
     <script src="{{ 'collection.js' | asset_url }}" defer="defer"></script>
 {%- endcase -%}

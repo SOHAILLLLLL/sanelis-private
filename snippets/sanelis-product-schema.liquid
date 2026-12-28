@@ -1,0 +1,127 @@
+{%- comment -%}
+  Product JSON-LD for Google rich results (Product snippet + Merchant listing).
+  Accepts:
+  - product: {Object} product
+  - seo_media: {Object} main media (optional)
+  Optional theme settings (Theme settings > SEO & structured data):
+  seo_return_days, seo_return_fees, seo_shipping_rate, seo_handling_days, seo_transit_days.
+  Rating comes from the standard product.metafields.reviews.rating / rating_count
+  (filled by Judge.me and other review apps) and is only printed when there is at least one review.
+{%- endcomment -%}
+{%- liquid
+  assign seo_media = seo_media | default: product.featured_media
+  assign schema_description = product.description | strip_html | strip_newlines | strip
+  if schema_description == blank
+    assign schema_description = product.title
+  endif
+  # Prefer the brand set in Theme settings > SEO: the Shopify vendor field holds the legal
+  # company name ("Sanelis Cosmet Eric"), which is not the consumer brand Google should show.
+  assign brand_name = settings.seo_brand_name | default: product.vendor | default: shop.name
+  assign price_valid_until = 'now' | date: '%s' | plus: 31536000 | date: '%Y-%m-%d'
+  assign rating_count = product.metafields.reviews.rating_count.value | default: 0
+  assign rating = product.metafields.reviews.rating.value
+-%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": {{ product.title | json }},
+    "url": {{ request.origin | append: product.url | json }},
+    {%- if seo_media %}
+    "image": [
+      {{ seo_media | image_url: width: 1920 | prepend: "https:" | json }}
+      {%- for media in product.media limit: 6 -%}
+        {%- if media.media_type == 'image' and media.id != seo_media.id -%}
+          ,{{ media | image_url: width: 1920 | prepend: "https:" | json }}
+        {%- endif -%}
+      {%- endfor %}
+    ],
+    {%- endif %}
+    "description": {{ schema_description | json }},
+    {%- if product.selected_or_first_available_variant.sku != blank %}
+    "sku": {{ product.selected_or_first_available_variant.sku | json }},
+    {%- endif %}
+    {%- if rating != blank and rating_count > 0 %}
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": {{ rating.rating | json }},
+      "bestRating": {{ rating.scale_max | json }},
+      "worstRating": {{ rating.scale_min | json }},
+      "ratingCount": {{ rating_count | json }}
+    },
+    {%- endif %}
+    "brand": {
+      "@type": "Brand",
+      "name": {{ brand_name | json }}
+    },
+    "offers": [
+      {%- for variant in product.variants -%}
+        {
+          "@type": "Offer",
+          {%- if variant.sku != blank %}
+          "sku": {{ variant.sku | json }},
+          {%- endif %}
+          {%- assign barcode = variant.barcode | strip -%}
+          {%- if barcode.size == 8 %}
+          "gtin8": {{ barcode | json }},
+          {%- elsif barcode.size == 12 %}
+          "gtin12": {{ barcode | json }},
+          {%- elsif barcode.size == 13 %}
+          "gtin13": {{ barcode | json }},
+          {%- elsif barcode.size == 14 %}
+          "gtin14": {{ barcode | json }},
+          {%- endif %}
+          "availability": "https://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
+          "itemCondition": "https://schema.org/NewCondition",
+          "price": {{ variant.price | divided_by: 100.00 | json }},
+          "priceCurrency": {{ cart.currency.iso_code | json }},
+          "priceValidUntil": {{ price_valid_until | json }},
+          "seller": {
+            "@type": "Organization",
+            "name": {{ settings.seo_brand_name | default: shop.name | json }}
+          },
+          {%- if settings.seo_shipping_rate != blank %}
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": {{ settings.seo_shipping_rate | json }},
+              "currency": {{ cart.currency.iso_code | json }}
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "IN"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": {{ settings.seo_handling_days | default: 1 | json }},
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": {{ settings.seo_transit_days | default: 7 | json }},
+                "unitCode": "DAY"
+              }
+            }
+          },
+          {%- endif %}
+          {%- if settings.seo_return_days != blank and settings.seo_return_days > 0 %}
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "IN",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": {{ settings.seo_return_days | json }},
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": {{ settings.seo_return_fees | default: 'https://schema.org/FreeReturn' | json }}
+          },
+          {%- endif %}
+          "url": {{ request.origin | append: variant.url | json }}
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  }
+</script>

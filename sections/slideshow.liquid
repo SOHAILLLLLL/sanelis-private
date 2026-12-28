@@ -25,6 +25,19 @@
   style="{{ style | strip | strip_newlines }}"
   data-id="{{ section.id }}"
 >
+  {%- liquid
+    assign first_slide_heading = section.blocks.first.settings.heading
+    assign render_hidden_h1 = false
+    if section_st.seo_heading != blank
+      assign render_hidden_h1 = true
+      if section_st.first_heading_as_h1 and first_slide_heading != blank
+        assign render_hidden_h1 = false
+      endif
+    endif
+  -%}
+  {%- if render_hidden_h1 -%}
+    <h1 class="visually-hidden">{{ section_st.seo_heading | escape }}</h1>
+  {%- endif -%}
   <div class="{{ section_width }}">
     {% if section.blocks.size > 0 %}
       <slide-section
@@ -69,8 +82,20 @@
                 assign ratio_dk = '3/2'
                 assign ratio_mb = '2/3'
               endif
+              assign fetch_priority = 'auto'
               if forloop.first
                 assign lazy_load = true
+                if section.index == 1
+                  assign fetch_priority = 'high'
+                endif
+              endif
+              assign heading_tag = 'h2'
+              if forloop.first and section_st.first_heading_as_h1
+                assign heading_tag = 'h1'
+              endif
+              assign has_buttons = false
+              if block_st.first_button_label != blank or block_st.second_button_label != blank
+                assign has_buttons = true
               endif
             %}
             <div {{ block.shopify_attributes }} class="swiper-slide">
@@ -84,11 +109,7 @@
                 >
                   {%- if image != blank or image_mobile != blank -%}
                     {%- liquid
-                      if block.settings.image.alt == blank
-                        assign image_alt = block.settings.heading
-                      else
-                        assign image_alt = block.settings.image.alt
-                      endif
+                      assign image_alt = image.alt | default: image_mobile.alt | default: block_st.image_alt | default: block_st.heading | strip_html | default: section_st.seo_heading | default: shop.name
                     -%}
                     {% render 'responsive-image',
                       type: 'banner',
@@ -96,12 +117,21 @@
                       image: image,
                       image_mobile: image_mobile,
                       image_alt: image_alt,
-                      lazy_load: lazy_load
+                      lazy_load: lazy_load,
+                      fetch_priority: fetch_priority
                     %}
                   {%- else -%}
                     {%- render 'placeholder-render', class: 'absolute inset-0 w-full h-full object-fit-cover' -%}
                   {% endif %}
                 </div>
+                {%- if block_st.slide_link != blank and has_buttons == false -%}
+                  <a
+                    href="{{ block_st.slide_link }}"
+                    class="sanelis-slide-link absolute inset-0"
+                    style="z-index: 1;"
+                    aria-label="{{ block_st.heading | strip_html | default: image_alt | escape }}"
+                  ></a>
+                {%- endif -%}
                 {% if block_st.heading != blank
                   or block_st.subheading != blank
                   or block_st.description != blank
@@ -125,13 +155,13 @@
                         </div>
                       {% endif %}
                       {% if block_st.heading != blank %}
-                        <h2
+                        <{{ heading_tag }}
                           class="sec__content-heading heading-letter-spacing mt-0{% if section_st.heading_spacing_bottom > 41 %} mb-big{% elsif section_st.heading_spacing_bottom > 30 %} mb-medium {% else %} mb-custom{% endif %}{% if section_st.heading_uppercase %} uppercase{% endif %}{% if section_st.heading_font_size > 41 %} fs-big{% elsif section_st.heading_font_size > 24 %} fs-medium{% else %} fs-custom{% endif %} {{ section_st.heading_font_weight }}"
                           style="--font-size: {{ section_st.heading_font_size }};--space-bottom: {{ section_st.heading_spacing_bottom }}"
                           {{ block.shopify_attributes }}
                         >
                           {{ block_st.heading }}
-                        </h2>
+                        </{{ heading_tag }}>
                       {% endif %}
                       {% if block_st.description != blank %}
                         <div
@@ -486,6 +516,23 @@
     },
     {
       "type": "header",
+      "content": "SEO"
+    },
+    {
+      "type": "checkbox",
+      "id": "first_heading_as_h1",
+      "label": "Use the first slide heading as the page H1",
+      "info": "Turn on only when this slideshow is the first section of the homepage. The header logo is not an H1.",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "seo_heading",
+      "label": "Hidden SEO heading (H1)",
+      "info": "Shown to search engines and screen readers only, when the first slide has no visible heading. Example: Vitamin C skincare for glowing skin"
+    },
+    {
+      "type": "header",
       "content": "t:sections.all.mobile_options.label"
     },
     {
@@ -555,6 +602,18 @@
           "unit": "%",
           "label": "t:sections.all.image.image_overlay_opacity.label",
           "default": 0
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Image alt text",
+          "info": "Used when the image has no alt text in Files. Describe the image for Google and screen readers."
+        },
+        {
+          "type": "url",
+          "id": "slide_link",
+          "label": "Slide link",
+          "info": "Makes the whole slide clickable when no buttons are shown."
         },
         {
           "type": "header",

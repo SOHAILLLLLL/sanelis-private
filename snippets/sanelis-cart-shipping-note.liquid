@@ -1,0 +1,17 @@
+{%- comment -%}
+  Sanelis: shows the shipping/tax reassurance line in the cart page and cart drawer.
+  Accepts:
+  - note: {String} Merchant-editable text (optional). Falls back to the default below.
+  - class: {String} Extra CSS classes (optional).
+  Usage:
+  {% render 'sanelis-cart-shipping-note', note: section.settings.shipping_note %}
+{%- endcomment -%}
+{%- liquid
+  assign sanelis_note = note
+  if sanelis_note == blank
+    assign sanelis_note = 'general.cart.sanelis_shipping_note' | t
+  endif
+-%}
+<p class="sanelis-cart-shipping-note caption-large rte mb-0{% if class != blank %} {{ class }}{% else %} mt-8{% endif %}">
+  {{- sanelis_note | escape -}}
+</p>

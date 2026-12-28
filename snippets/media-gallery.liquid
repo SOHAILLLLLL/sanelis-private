@@ -101,6 +101,7 @@
               {% endif %}
               {% render 'product-media-layout',
                 images: images,
+                product: product,
                 section_st: section_st,
                 theme_st: theme_st,
                 section: section,
@@ -125,6 +126,7 @@
               <div class="swiper-wrapper">
                 {% render 'product-media-layout',
                   images: images,
+                  product: product,
                   section_st: section_st,
                   theme_st: theme_st,
                   section: section,
@@ -158,6 +160,7 @@
       >
         {% render 'product-media-layout',
           images: images,
+          product: product,
           section_st: section_st,
           theme_st: theme_st,
           section: section,
@@ -175,6 +178,7 @@
       >
         {% render 'product-media-layout',
           images: images,
+          product: product,
           section_st: section_st,
           theme_st: theme_st,
           section: section,
@@ -189,6 +193,7 @@
     {%- if images.size == 1 -%}
       {% render 'product-media-layout',
         images: images,
+        product: product,
         section_st: section_st,
         section: section,
         theme_st: theme_st,

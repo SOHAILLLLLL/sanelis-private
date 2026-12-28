@@ -7,7 +7,7 @@
         "content": "[Where is my purchase code?](https:\/\/help.market.envato.com\/hc\/en-us\/articles\/202822600-Where-Is-My-Purchase-Code-)"
       },
       "buy_now": {
-        "content": "[Buy Glozin license!](xx)"
+        "content": "Theme license is managed by the theme vendor."
       },
       "purchase_code_action": {
         "label": "Purchase action",
@@ -2368,6 +2368,11 @@
     "main-cart-items": {
       "name": "Main cart",
       "settings": {
+        "shipping_note": {
+          "show": "Show shipping note instead of \"Shipping calculated at checkout\"",
+          "label": "Shipping note",
+          "info": "Shown under the cart subtotal. Keep it in line with your real shipping rates."
+        },
         "eb_cart_note": "Enable cart notes",
         "show_estimate_shipping": "Show estimate shipping",
         "delivery": {

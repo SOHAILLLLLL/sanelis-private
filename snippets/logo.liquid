@@ -1,5 +1,5 @@
 {%- liquid
-  assign shop_name = shop.name
+  assign shop_name = settings.seo_brand_name | default: shop.name
   assign theme_st = settings
   assign logo_image = theme_st.logo
   assign transparent = theme_st.logo_on_transparent
@@ -11,17 +11,27 @@
   endif
 -%}
 
-{% if request.page_type == 'index' %}
-  <h1 class="my-0 inline-flex align-center">
-{%- endif -%}
+{%- comment -%}
+  The logo is intentionally NOT wrapped in an <h1>. The homepage H1 is provided by the first
+  content section (slideshow heading tag setting) so that it can carry a descriptive keyword.
+{%- endcomment -%}
 <a
-  class="logo-img no-underline inline-flex align-center{% if request.page_type != 'index' %} h1 my-0{% endif %}"
+  class="logo-img no-underline inline-flex align-center h1 my-0"
   href="{{ routes.root_url }}"
-  aria-label="{{ shop_name }}"
+  aria-label="{{ shop_name | escape }}"
   {{ block.shopify_attributes }}
 >
   {%- if logo_image != blank or logo_transparent != blank -%}
-    {%- assign logo_height = logo_width | divided_by: logo_image.aspect_ratio | round -%}
+    {%- liquid
+      assign logo_height = logo_width
+      if logo_image != blank and logo_image.aspect_ratio
+        assign logo_height = logo_width | divided_by: logo_image.aspect_ratio | round
+      endif
+      assign logo_transparent_height = logo_height
+      if logo_transparent != blank and logo_transparent.aspect_ratio
+        assign logo_transparent_height = logo_width | divided_by: logo_transparent.aspect_ratio | round
+      endif
+    -%}
     <span
       class="header__normal-logo inline-flex align-center"
       style="--header-logo-width: {{ logo_width }}px; --header-logo-width-mobile: {{ mobile_logo_width }}px;"
@@ -41,15 +51,15 @@
           "
           src="{{ logo_image | image_url: width: 330 }}"
           sizes="{{ logo_width }}px"
-          loading="lazy"
+          loading="eager"
           fetchpriority="high"
           class="header__normal-logo{% if isTransparent and request.page_type == 'index' and transparent != blank %} hidden{% endif %}"
           width="{{ logo_width }}"
           height="{{ logo_height }}"
-          alt="{{ logo_height.alt | default: shop.name | escape }}"
+          alt="{{ logo_image.alt | default: shop_name | escape }}"
         >
       {%- else -%}
-        <span class="text-logo">{{- shop.name -}}</span>
+        <span class="text-logo">{{- shop_name | escape -}}</span>
       {%- endif -%}
       {%- if isTransparent and request.page_type == 'index' and logo_transparent != blank -%}
         <img
@@ -66,18 +76,15 @@
           "
           src="{{ logo_transparent | image_url: width: 330 }}"
           sizes="{{ logo_width }}px"
-          loading="lazy"
+          loading="eager"
           class="header__transparent-logo"
           width="{{ logo_width }}"
-          height="{{ logo_height }}"
-          alt="{{ logo_height.alt | default: shop.name | escape }}"
+          height="{{ logo_transparent_height }}"
+          alt="{{ logo_transparent.alt | default: shop_name | escape }}"
         >
       {%- endif -%}
     </span>
   {%- else -%}
-    <span class="text-logo">{{- shop.name -}}</span>
+    <span class="text-logo">{{- shop_name | escape -}}</span>
   {%- endif -%}
 </a>
-{% if request.page_type == 'index' %}
-  </h1>
-{%- endif -%}

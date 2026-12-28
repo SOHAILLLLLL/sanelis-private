@@ -1,4 +1,8 @@
-{% comment %} This snippet is not done {% endcomment %}
+{% comment %}
+  Renders the add-to-cart form (quantity, ATC, wishlist/compare, terms checkbox, dynamic checkout).
+  Used by main-product (type: 'main_product' and 'sticky'), main-product-layout-2 and shopable-video.
+  Accepts: product, product_form_id, block, section_id, show_wishlist, show_compare, show_quantity, formClass, type
+{% endcomment %}
 
 {%- if product != blank -%}
   {%- liquid
@@ -16,6 +20,17 @@
     assign wishlist = pages.wishlist
     assign compare = pages.compare
     assign action_when_click_added_wishlist = theme_st.action_when_click_added_wishlist
+    assign quantity_input_id = 'Quantity-' | append: product_form_id
+
+    assign show_terms_checkbox = false
+    if settings.show_checkbox_in_product_page
+      if type == 'single' or type == 'main_product'
+        assign show_terms_checkbox = true
+      endif
+    endif
+    if settings.show_check_box_in_quick_view and type == 'quickview'
+      assign show_terms_checkbox = true
+    endif
   -%}
   {% if settings.enable_catalog_mode == false %}
     <div class="product__submit-form buy-btn-js d-flex flex-wrap btn-large">
@@ -51,9 +66,6 @@
           {%- endif -%}
           <div class="product-form__buttons btn-large flex flex-wrap gap-10">
             <div class="product__submit-form-cart flex flex-wrap gap-10 gap-lg-20 align-center grow-1">
-              <label class="btn-text-transform heading-color mb-0 visually-hidden" for="Quantity-{{ section.id }}">
-                {{- 'products.product.quantity.label' | t -}}
-              </label>
               {% if show_quantity == true or show_quantity == null %}
                 <div class="product-form__input product-form__quantity skeleton-loading">
                   <quantity-input class="quantity btn-rounded overflow-hidden border inline-flex text-center grey-bg">
@@ -68,8 +80,8 @@
                       </span>
                       {% render 'icon-minus' %}
                     </button>
-                    <label class="visually-hidden" for="quantity">
-                      {{ 'general.cart.headings.quantity' | t }}
+                    <label class="visually-hidden" for="{{ quantity_input_id }}">
+                      {{- 'products.product.quantity.label' | t -}}
                     </label>
                     <input
                       class="quantity-input bg-unset text-center appearance-none p-0-important w-custom"
@@ -83,7 +95,7 @@
                       step="{{ product.selected_or_first_available_variant.quantity_rule.increment | default: '1' }}"
                       value="{{ product.selected_or_first_available_variant.quantity_rule.min | default: '1' }}"
                       form="{{ product_form_id }}"
-                      id="quantity"
+                      id="{{ quantity_input_id }}"
                     >
                     <button
                       class="quantity__button inline-flex content-center pointer border-0 no-js-hidden w-custom grey-bg"
@@ -175,7 +187,7 @@
               </button-compare>
             {% endif %}
             {%- if show_dynamic_checkout -%}
-              {%- if settings.show_checkbox_in_product_page and type == 'single' or type == 'main_product' -%}
+              {%- if show_terms_checkbox and type != 'quickview' -%}
                 <terms-conditions
                   class="w-full terms-conditions flex mt-12 mb-10 skeleton-loading"
                   data-custom-class="term-and-condition"
@@ -198,7 +210,7 @@
                   </label>
                 </terms-conditions>
               {%- endif -%}
-              {%- if settings.show_check_box_in_quick_view and type == 'quickview' -%}
+              {%- if show_terms_checkbox and type == 'quickview' -%}
                 <terms-conditions
                   class="w-full terms-conditions flex mt-12 mb-10"
                   data-custom-class="term-and-condition"
@@ -221,7 +233,7 @@
                   </label>
                 </terms-conditions>
               {%- endif -%}
-              <div class="btn-checkout-dynamic w-full {% if settings.show_check_box_in_quick_view or settings.show_check_box_in_quick_view %}disabled{% endif %}">
+              <div class="btn-checkout-dynamic w-full {% if show_terms_checkbox %}disabled{% endif %}">
                 {{ form | payment_button }}
               </div>
             {%- endif -%}

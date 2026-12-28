@@ -1,3 +1,25 @@
+{%- comment -%}
+  Stores on new customer accounts (passwordless, hosted by Shopify) cannot use the classic
+  customer_login / create_customer / recover_customer_password forms. In that case only a
+  "Sign in" link to Shopify's hosted login (which also creates new accounts) is shown.
+{%- endcomment -%}
+{%- if routes.account_login_url contains 'customer_authentication' -%}
+  <div id="login-popup" class="pt-6 px-10 pb-10">
+    <div class="login__header text-center">
+      <h4 class="login-heading my-0 fs-22">
+        {{ 'customer.login_page.sign_in' | t }}
+      </h4>
+    </div>
+    <p class="mt-8 mb-22 mx-0 text-center">
+      {{ 'customer.login_page.passwordless_info' | t }}
+    </p>
+    <div class="form-actions auth-actions mt-20 text-center">
+      <a href="{{ routes.account_login_url }}" class="button button-login btn btn-primary w-full block text-center">
+        {{- 'customer.login_page.sign_in' | t -}}
+      </a>
+    </div>
+  </div>
+{%- else -%}
 <div id="login-popup" class="pt-6 px-10 pb-10">
   <div class="login__header text-center">
     <h4 class="login-heading my-0 fs-22">
@@ -217,3 +239,4 @@
     </div>
   </div>
 </div>
+{%- endif -%}

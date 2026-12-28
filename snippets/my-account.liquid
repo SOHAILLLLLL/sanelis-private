@@ -1,6 +1,11 @@
 {%- liquid
   assign section_st = section.settings
   assign enable_login_popup = section_st.enable_login_popup
+  # New customer accounts (passwordless, hosted by Shopify) cannot use the classic
+  # email/password popup, so always link straight to Shopify's login page.
+  if routes.account_login_url contains 'customer_authentication'
+    assign enable_login_popup = false
+  endif
 -%}
 {% # theme-check-disable UnclosedHTMLElement %}
 <div class="header_account hidden block-1025">

@@ -73,7 +73,12 @@
         {% endfor %}
       </div>
       <div class="store-map">
-        <div id="map"></div>
+        <div
+          id="map"
+          {% if section.settings.mapbox_token != blank %}
+            data-mapbox-token="{{ section.settings.mapbox_token | escape }}"
+          {% endif %}
+        ></div>
       </div>
     </div>
   </div>
@@ -109,6 +114,12 @@
           "label": "t:sections.all.section_width.full_width.label"
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "mapbox_token",
+      "label": "Mapbox public access token",
+      "info": "Paste a public (pk.) Mapbox token restricted to your store domain. The map stays hidden until a token is added."
     },
     {
       "type": "header",

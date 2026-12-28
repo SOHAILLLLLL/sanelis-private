@@ -39,6 +39,13 @@
         -%}
         {%- case block.type -%}
           {%- when 'categories' -%}
+            {%- comment -%}
+              Sanelis: only render when a menu with at least one link is assigned, so an
+              empty "Products Category" heading never shows on desktop or in the mobile filter drawer.
+            {%- endcomment -%}
+            {%- if block_st.menu == blank or block_st.menu.links.size == 0 -%}
+              {%- continue -%}
+            {%- endif -%}
             <div
               {{ block.shopify_attributes }}
               class="filter-item{% if enable_filtering and filter_layout == 'drawer' %} px-30{% else %} px-30 px-1025-0{% endif %}"

@@ -44,18 +44,18 @@
               class="mb-40 max-w-100"
               style="{%- if image != blank -%}--aspect-ratio: {{ image.aspect_ratio }};{% endif %}; width: 440px"
             >
-              {%- assign image_alt = image.alt | escape | default: 'image' -%}
+              {%- assign image_alt = image.alt | default: settings.seo_brand_name | default: shop.name -%}
               {% render 'responsive-image', image: image, image_alt: image_alt %}
             </div>
           {% endif %}
         {%- when 'heading' -%}
-          <h2
+          <h1
             class="sec__content-heading heading-letter-spacing mt-0 {{ mb_custom }} {{ uppercase }} {{ fs_custom }} {{ font_weight }}"
             style="--font-size: {{ block_st.font_size }};--space-bottom: {{ block_st.spacing_bottom }}"
             {{ block.shopify_attributes }}
           >
             {{ block_st.heading }}
-          </h2>
+          </h1>
         {%- when 'subheading' -%}
           <div
             class="sec__content-subheading heading  {{ mb_custom }} {{ uppercase }} {{ fs_custom }} {{ font_weight }}"

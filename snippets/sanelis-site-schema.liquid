@@ -1,0 +1,60 @@
+{%- comment -%}
+  Organization + WebSite (sitelinks search box) JSON-LD. Rendered on the homepage from layout/theme.liquid.
+  Values come from Theme settings: SEO & structured data (brand name), Logo, Store information (phone, email)
+  and Social media (sameAs links). Empty settings are skipped.
+{%- endcomment -%}
+{%- liquid
+  assign org_name = settings.seo_brand_name | default: shop.name
+  assign same_as = ''
+  assign social_keys = 'facebook,instagram,twitter,youtube,tiktok,pinterest,linkedin' | split: ','
+  for key in social_keys
+    assign social_url = settings[key] | strip
+    if social_url != blank and social_url contains 'http'
+      assign same_as = same_as | append: social_url | append: '|||'
+    endif
+  endfor
+  assign same_as = same_as | split: '|||'
+-%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": {{ request.origin | append: '/#organization' | json }},
+        "name": {{ org_name | json }},
+        "url": {{ request.origin | append: routes.root_url | json }}
+        {%- if settings.logo != blank -%}
+          ,"logo": {{ settings.logo | image_url: width: 600 | prepend: 'https:' | json }}
+        {%- endif -%}
+        {%- if settings.store_phone != blank or settings.store_email != blank -%}
+          ,"contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer service",
+            "areaServed": "IN"
+            {%- if settings.store_phone != blank -%},"telephone": {{ settings.store_phone | json }}{%- endif -%}
+            {%- if settings.store_email != blank -%},"email": {{ settings.store_email | json }}{%- endif -%}
+          }
+        {%- endif -%}
+        {%- if same_as.size > 0 -%}
+          ,"sameAs": {{ same_as | json }}
+        {%- endif %}
+      },
+      {
+        "@type": "WebSite",
+        "@id": {{ request.origin | append: '/#website' | json }},
+        "name": {{ org_name | json }},
+        "url": {{ request.origin | append: routes.root_url | json }},
+        "publisher": { "@id": {{ request.origin | append: '/#organization' | json }} },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": {{ request.origin | append: routes.search_url | append: '?q={search_term_string}' | json }}
+          },
+          "query-input": "required name=search_term_string"
+        }
+      }
+    ]
+  }
+</script>

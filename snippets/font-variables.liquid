@@ -57,7 +57,9 @@
   {%- endstyle -%}
 {% endif %}
 
-{% if font_type_heading == 'default_font' %}
+{% if font_type_heading == 'default_font' and font_type_body == 'default_font' %}
+  {% comment %} Instrument Sans is already declared and preloaded above for the body font. {% endcomment %}
+{% elsif font_type_heading == 'default_font' %}
   {{
     'InstrumentSans-Regular.woff2'
     | asset_url

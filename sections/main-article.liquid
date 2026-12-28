@@ -13,7 +13,7 @@
   style="{{ style | strip | strip_newlines }}"
 >
   <div class="{{ section_width }}">
-    <article class="article-template single__post-content" itemscope itemtype="http://schema.org/BlogPosting">
+    <article class="article-template single__post-content">
       <div class="single-post-breadcrumbs py-30">
         {%- render 'breadcrumbs' -%}
       </div>
@@ -22,7 +22,7 @@
         {%- case block.type -%}
           {%- when 'title' -%}
             <div {{ block.shopify_attributes }} class="single__post-header text-center page-title container-min">
-              <h1 class="heading-letter-spacing article-template__title mb-15 h0 mt-15" itemprop="headline">
+              <h1 class="heading-letter-spacing article-template__title mb-15 h0 mt-15">
                 {{ article.title | escape }}
               </h1>
             </div>
@@ -45,12 +45,12 @@
                 {{- 'blog_post.post_by' | t }}
                 <span class="primary-color heading_weight ms-5">{{ article.author }}</span>
               </div>
-              <div
+              <time
                 class="article-card-date dot-between inline-flex align-center"
-                itemprop="dateCreated pubdate datePublished"
+                datetime="{{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%:z' }}"
               >
                 {{ article.published_at | date: '%b %d %Y' }}
-              </div>
+              </time>
               {%- if blog.comments_enabled? -%}
                 <div class="article-card-comments dot-between inline-flex align-center">
                   {%- if blog.comments_enabled? -%}
@@ -76,7 +76,6 @@
             {%- if article.image -%}
               <div
                 class="rounded-corner-item text-center mb-40"
-                itemprop="image"
               >
                 <div
                   class="rounded-corner-item relative article-template__hero-{{ block_st.image_height }} relative overflow-hidden media"
@@ -84,7 +83,7 @@
                     style="--aspect-ratio:{{ aspect_ratio }}"
                   {% endif %}
                 >
-                  {%- assign image_alt = article.image.alt | default: 'aritcle' -%}
+                  {%- assign image_alt = article.image.alt | default: article.title -%}
                   {% render 'responsive-image',
                     type: 'banner',
                     class: 'rounded absolute h-full inset-0 object-fit-cover',
@@ -98,7 +97,6 @@
           {%- when 'content_article' -%}
             <div
               class="container-min article-template__content mt-40 rte"
-              itemprop="articleBody"
               {{ block.shopify_attributes }}
             >
               {{ article.content }}
@@ -521,31 +519,41 @@
 
 <script type="application/ld+json">
   {
-    "@context": "http://schema.org",
+    "@context": "https://schema.org",
     "@type": "Article",
     "articleBody": {{ article.content | strip_html | json }},
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": {{ request.origin | append: page.url | json }}
+      "@id": {{ request.origin | append: article.url | json }}
     },
+    "url": {{ request.origin | append: article.url | json }},
     "headline": {{ article.title | json }},
     {% if article.excerpt != blank %}
       "description": {{ article.excerpt | strip_html | json }},
     {% endif %}
     {% if article.image %}
       "image": [
-        {{ article | image_url: width: 1920 | prepend: "https:" | json }}
+        {{ article.image | image_url: width: 1920 | prepend: "https:" | json }}
       ],
     {% endif %}
-    "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
-    "dateCreated": {{ article.created_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
+    "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%:z' | json }},
+    "dateCreated": {{ article.created_at | date: '%Y-%m-%dT%H:%M:%S%:z' | json }},
+    "dateModified": {{ article.updated_at | default: article.published_at | date: '%Y-%m-%dT%H:%M:%S%:z' | json }},
     "author": {
       "@type": "Person",
       "name": {{ article.author | json }}
     },
     "publisher": {
       "@type": "Organization",
-      "name": {{ shop.name | json }}
+      "@id": {{ request.origin | append: '/#organization' | json }},
+      "name": {{ settings.seo_brand_name | default: shop.name | json }},
+      "url": {{ request.origin | append: routes.root_url | json }}
+      {%- if settings.logo != blank -%},
+        "logo": {
+          "@type": "ImageObject",
+          "url": {{ settings.logo | image_url: width: 600 | prepend: "https:" | json }}
+        }
+      {%- endif %}
     }
   }
 </script>

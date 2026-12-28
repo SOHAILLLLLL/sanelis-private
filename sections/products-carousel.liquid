@@ -232,7 +232,7 @@
         {% else %}
           {% if banner_type == 'image' %}
             {% if banner_image != blank %}
-              {%- assign image_alt = banner_image.alt | default: 'product' | escape -%}
+              {%- assign image_alt = banner_image.alt | default: heading | default: shop.name -%}
               {% render 'responsive-image',
                 type: 'other',
                 class: 'rounded',

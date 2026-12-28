@@ -69,10 +69,16 @@
                 >
                   <div class="ba-image-box">
                     {% if block.settings.before_image != blank %}
+                      {%- liquid
+                        assign ba_alt = block.settings.before_image.alt
+                        if ba_alt == blank
+                          assign ba_alt = block.settings.title | append: ' - ' | append: block.settings.before_text | strip_html | strip
+                        endif
+                      -%}
                       {{
                         block.settings.before_image
                         | image_url: width: 1000
-                        | image_tag: loading: 'lazy', class: 'ba-image'
+                        | image_tag: loading: 'lazy', class: 'ba-image', alt: ba_alt
                       }}
                     {% else %}
                       <div class="ba-placeholder">Before Image</div>
@@ -93,10 +99,16 @@
 
                   <div class="ba-image-box">
                     {% if block.settings.after_image != blank %}
+                      {%- liquid
+                        assign ba_alt = block.settings.after_image.alt
+                        if ba_alt == blank
+                          assign ba_alt = block.settings.title | append: ' - ' | append: block.settings.after_text | strip_html | strip
+                        endif
+                      -%}
                       {{
                         block.settings.after_image
                         | image_url: width: 1000
-                        | image_tag: loading: 'lazy', class: 'ba-image'
+                        | image_tag: loading: 'lazy', class: 'ba-image', alt: ba_alt
                       }}
                     {% else %}
                       <div class="ba-placeholder">After Image</div>
@@ -172,10 +184,16 @@
                 >
                   <div class="ba-image-box">
                     {% if block.settings.before_image != blank %}
+                      {%- liquid
+                        assign ba_alt = block.settings.before_image.alt
+                        if ba_alt == blank
+                          assign ba_alt = block.settings.title | append: ' - ' | append: block.settings.before_text | strip_html | strip
+                        endif
+                      -%}
                       {{
                         block.settings.before_image
                         | image_url: width: 1000
-                        | image_tag: loading: 'lazy', class: 'ba-image'
+                        | image_tag: loading: 'lazy', class: 'ba-image', alt: ba_alt
                       }}
                     {% else %}
                       <div class="ba-placeholder">Before Image</div>
@@ -196,10 +214,16 @@
 
                   <div class="ba-image-box">
                     {% if block.settings.after_image != blank %}
+                      {%- liquid
+                        assign ba_alt = block.settings.after_image.alt
+                        if ba_alt == blank
+                          assign ba_alt = block.settings.title | append: ' - ' | append: block.settings.after_text | strip_html | strip
+                        endif
+                      -%}
                       {{
                         block.settings.after_image
                         | image_url: width: 1000
-                        | image_tag: loading: 'lazy', class: 'ba-image'
+                        | image_tag: loading: 'lazy', class: 'ba-image', alt: ba_alt
                       }}
                     {% else %}
                       <div class="ba-placeholder">After Image</div>

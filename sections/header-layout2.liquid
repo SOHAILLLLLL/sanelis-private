@@ -98,8 +98,8 @@
               {%- if section_st.show_phone and theme_st.store_phone != blank -%}
                 <a
                   class="no-underline heading-color"
-                  href="mailto:{{ theme_st.store_phone }}"
-                  arial-label="{{ theme_st.store_phone }}"
+                  href="tel:{{ theme_st.store_phone | remove: ' ' | remove: '-' | remove: '(' | remove: ')' }}"
+                  aria-label="Call {{ theme_st.store_phone | escape }}"
                 >
                   <span>{{ theme_st.store_phone }}</span>
                 </a>
@@ -107,8 +107,8 @@
               {%- if section_st.show_email and theme_st.store_email != blank -%}
                 <a
                   class="no-underline heading-color"
-                  href="tel:{{ theme_st.store_email }}"
-                  arial-label="{{ theme_st.store_email }}"
+                  href="mailto:{{ theme_st.store_email }}"
+                  aria-label="Email {{ theme_st.store_email | escape }}"
                 >
                   <span>{{ theme_st.store_email }}</span>
                 </a>

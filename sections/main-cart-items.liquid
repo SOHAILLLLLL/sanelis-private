@@ -147,7 +147,7 @@
                             tabindex="-1"
                           >
                             {% if item.image != blank %}
-                              {%- assign image_alt = item.image.alt | default: 'product' -%}
+                              {%- assign image_alt = item.image.alt | default: item.product.title -%}
                               {% render 'responsive-image',
                                 type: 'other',
                                 container: section_width,
@@ -687,6 +687,9 @@
                     {%- endfor -%}
                   </ul>
                 {% endif %}
+                {%- if section.settings.show_shipping_note -%}
+                  {%- render 'sanelis-cart-shipping-note', note: section.settings.shipping_note -%}
+                {%- else -%}
                 <p class="caption-large rte mt-8">
                   {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
                     {{ 'general.cart.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url }}
@@ -698,6 +701,7 @@
                     {{ 'general.cart.taxes_and_shipping_at_checkout' | t }}
                   {% endif %}
                 </p>
+                {%- endif -%}
               </div>
               {%- if show_add_cart == true -%}
                 <div class="cart__ctas mt-25 pt-25 border-top">
@@ -846,6 +850,19 @@
       "id": "enable_cart_note",
       "label": "t:sections.main-cart-items.settings.eb_cart_note",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shipping_note",
+      "label": "t:sections.main-cart-items.settings.shipping_note.show",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "shipping_note",
+      "label": "t:sections.main-cart-items.settings.shipping_note.label",
+      "default": "Inclusive of all taxes. Free delivery across India • COD available.",
+      "info": "t:sections.main-cart-items.settings.shipping_note.info"
     },
     {
       "type": "checkbox",

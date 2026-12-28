@@ -1,0 +1,108 @@
+{%- comment -%}
+  Sanelis - "Complete your routine" upsell, rendered by the "Complete your routine" block of
+  sections/main-product.liquid. Products come from the block's product list setting, which by
+  default is connected to the product metafield custom.complete_the_look. The product being
+  viewed and sold-out products are skipped. Each card has a one-tap Add to cart.
+  Accepts: product, block
+{%- endcomment -%}
+{%- assign look_products = block.settings.products | default: product.metafields.custom.complete_the_look.value -%}
+{%- assign look_count = 0 -%}
+{%- for look_product in look_products -%}
+  {%- if look_product.id != product.id and look_product.available -%}
+    {%- assign look_count = look_count | plus: 1 -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- if look_count > 0 -%}
+<div class="complete-look-section" id="complete-look-{{ block.id }}" {{ block.shopify_attributes }}>
+  <div class="complete-look-header">
+    <h2 class="complete-look-heading">{{ block.settings.heading | default: 'Complete your routine' | escape }}</h2>
+    {%- if look_count > 2 -%}
+    <div class="complete-look-arrows">
+      <button type="button" class="look-prev" aria-label="Previous products">‹</button>
+      <button type="button" class="look-next" aria-label="Next products">›</button>
+    </div>
+    {%- endif -%}
+  </div>
+
+  <div class="complete-look-slider">
+    {%- for look_product in look_products -%}
+      {%- if look_product.id == product.id or look_product.available == false -%}{%- continue -%}{%- endif -%}
+      <div class="complete-look-card">
+        <a href="{{ look_product.url }}" class="complete-look-link">
+          {%- if look_product.featured_image -%}
+            {%- assign look_alt = look_product.featured_image.alt | default: look_product.title -%}
+            {{ look_product.featured_image | image_url: width: 320 | image_tag:
+              widths: '160, 320',
+              sizes: '155px',
+              loading: 'lazy',
+              alt: look_alt
+            }}
+          {%- endif -%}
+          <span class="complete-look-title">{{ look_product.title | truncate: 45 }}</span>
+          <span class="complete-look-price">
+            {{ look_product.price | money }}
+            {%- if look_product.compare_at_price > look_product.price -%}
+              <s>{{ look_product.compare_at_price | money }}</s>
+            {%- endif -%}
+          </span>
+        </a>
+        {%- comment -%}
+          Wrapped in <product-form> so theme.js ProductForm adds via AJAX and opens the cart drawer
+          instead of navigating away from the product page. The plain form still works without JS.
+        {%- endcomment -%}
+        {%- assign look_form_id = 'complete-look-form-' | append: block.id | append: '-' | append: look_product.id -%}
+        <product-form class="complete-look-product-form">
+          {%- form 'product',
+            look_product,
+            id: look_form_id,
+            class: 'complete-look-form',
+            novalidate: 'novalidate',
+            data-type: 'add-to-cart-form'
+          -%}
+            <input type="hidden" name="id" value="{{ look_product.selected_or_first_available_variant.id }}">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" name="add" class="complete-look-add" aria-label="Add {{ look_product.title | escape }} to cart">{{ block.settings.button_label | default: 'Add to cart' | escape }}</button>
+          {%- endform -%}
+          <div class="product-form__error-message-wrapper complete-look-error" role="alert" hidden>
+            <span class="product-form__error-message"></span>
+          </div>
+        </product-form>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+<style>
+#complete-look-{{ block.id }}{margin:25px 0;padding:14px 16px;background:#fff;border-radius:10px}
+#complete-look-{{ block.id }} .complete-look-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+#complete-look-{{ block.id }} .complete-look-heading{font-size:16px;font-weight:700;margin:0;letter-spacing:.5px;text-transform:uppercase}
+#complete-look-{{ block.id }} .complete-look-arrows{display:flex;gap:8px}
+#complete-look-{{ block.id }} .complete-look-arrows button{width:32px;height:32px;border:1px solid #e5e5e5;border-radius:50%;background:#fff;font-size:22px;line-height:22px;cursor:pointer;color:#111}
+#complete-look-{{ block.id }} .complete-look-slider{display:flex;gap:14px;overflow-x:auto;scroll-behavior:smooth;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}
+#complete-look-{{ block.id }} .complete-look-slider::-webkit-scrollbar{display:none}
+#complete-look-{{ block.id }} .complete-look-card{flex:0 0 155px;display:flex;flex-direction:column;border:1px solid #e5e5e5;border-radius:9px;padding:7px;background:#fff;scroll-snap-align:start}
+#complete-look-{{ block.id }} .complete-look-link{display:block;text-decoration:none;color:#111;flex:1}
+#complete-look-{{ block.id }} .complete-look-link img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:8px;display:block}
+#complete-look-{{ block.id }} .complete-look-title{display:block;font-size:14px;line-height:1.25;margin-top:10px;color:#222}
+#complete-look-{{ block.id }} .complete-look-price{display:block;font-size:14px;margin-top:8px;color:#111;font-weight:500}
+#complete-look-{{ block.id }} .complete-look-price s{color:#888;font-weight:400;margin-left:4px;font-size:12px}
+#complete-look-{{ block.id }} .complete-look-add{width:100%;margin-top:8px;min-height:36px;border:1px solid #111;border-radius:6px;background:#111;color:#fff;font-size:13px;cursor:pointer}
+#complete-look-{{ block.id }} .complete-look-product-form{display:block}
+#complete-look-{{ block.id }} .complete-look-add.loading{opacity:.6;pointer-events:none}
+#complete-look-{{ block.id }} .complete-look-error{margin-top:6px;font-size:12px;line-height:1.3;color:#d62828}
+@media(max-width:768px){#complete-look-{{ block.id }} .complete-look-card{flex:0 0 145px}}
+</style>
+
+<script>
+(function(){
+  var root = document.getElementById('complete-look-{{ block.id }}');
+  if (!root) return;
+  var slider = root.querySelector('.complete-look-slider');
+  var prev = root.querySelector('.look-prev');
+  var next = root.querySelector('.look-next');
+  if (next) next.addEventListener('click', function(){ slider.scrollBy({ left: 170, behavior: 'smooth' }); });
+  if (prev) prev.addEventListener('click', function(){ slider.scrollBy({ left: -170, behavior: 'smooth' }); });
+})();
+</script>
+{%- endif -%}

@@ -146,7 +146,7 @@
               class="newsletter-popup__banner relative hidden block-md col-w-custom"
               style="--col-width: {{ banner_width }}%;--aspect-ratio: {{ newsletter_banner.aspect_ratio }}"
             >
-              {%- assign image_alt = newsletter_banner.alt | default: 'banner_image' | escape -%}
+              {%- assign image_alt = newsletter_banner.alt | default: settings.seo_brand_name | default: shop.name -%}
               {% render 'responsive-image',
                 type: 'other',
                 image: newsletter_banner,

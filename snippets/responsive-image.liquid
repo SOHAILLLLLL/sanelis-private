@@ -67,6 +67,10 @@
   if lazy_load == true
     assign loading = 'eager'
   endif
+  assign fetch_priority = fetch_priority | default: 'auto'
+  if fetch_priority != 'high' and fetch_priority != 'low'
+    assign fetch_priority = 'auto'
+  endif
 -%}
 {% if sizes == blank %}
   {%- capture sizes -%}
@@ -96,9 +100,13 @@
 {% if image_mobile != blank %}
   <picture class="image-picture {{ class }}">
     {%- liquid
-      assign srcset_mobile = image_mobile | image_url: width: image_mobile.width | image_tag: widths: '480, 360', alt: image_alt | split: 'srcset="' | last
+      # Mobile widths cover 2-3x DPR phones (390 css px ~ 1170 device px); Shopify skips
+      # widths larger than the original upload.
+      assign widths_mobile = custom_widths_mobile | default: '1170, 1080, 828, 750, 640, 480, 360'
+      assign srcset_mobile = image_mobile | image_url: width: image_mobile.width | image_tag: widths: widths_mobile, alt: image_alt | split: 'srcset="' | last
       unless srcset_mobile contains 'src='
-        echo '<source media="(max-width: 767px)" srcset="' | append: srcset_mobile
+        assign sizes_mobile = sizes | strip_newlines | strip
+        echo '<source media="(max-width: 767px)" sizes="' | append: sizes_mobile | append: '" srcset="' | append: srcset_mobile
       endunless
       if image == blank
         assign image = image_mobile
@@ -109,6 +117,7 @@
       | image_url: width: image.width
       | image_tag:
         loading: loading,
+        fetchpriority: fetch_priority,
         width: image.width,
         height: image.height,
         sizes: sizes,
@@ -123,6 +132,7 @@
     | image_url: width: image.width
     | image_tag:
       loading: loading,
+      fetchpriority: fetch_priority,
       width: width,
       height: image.height,
       sizes: sizes,

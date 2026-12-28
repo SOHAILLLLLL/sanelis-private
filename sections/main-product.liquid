@@ -181,7 +181,7 @@
               {%- if product.title != blank -%}
                 {{ product.title | escape }}
               {%- else -%}
-                {{ 'onboarding.product_title' | t }}
+                {{ 'onboarding.product_title_example' | t }}
               {% endif %}
             </h1>
           {%- when 'badges' -%}
@@ -199,7 +199,19 @@
             </div>
           {%- when 'review_and_sold' -%}
             {% comment %} Rate {% endcomment %}
-            {% if block_st.show_review != false or block_st.show_sold_products != false %}
+            {%- liquid
+              # Only output the row when there is something to show (no empty gap under the title
+              # for products without Judge.me data yet); always output it in the theme editor.
+              assign show_review_row = false
+              if block_st.show_review and product.metafields.judgeme.badge != blank
+                assign show_review_row = true
+              elsif block_st.show_review and product.metafields.spr.reviews != blank
+                assign show_review_row = true
+              elsif block_st.show_sold_products or request.design_mode
+                assign show_review_row = true
+              endif
+            -%}
+            {% if show_review_row %}
               <div
                 class="review_sold flex flex-wrap gap-20 align-center mb-custom lh-normal mt-custom row-gap-5{% if enable_skeleton_loading %} skeleton-loading{% endif %}"
                 style="--space-top: 2px;--space-bottom: 13"
@@ -340,7 +352,7 @@
                     class="trust-badge__image mx-auto w-custom max-w-100"
                     style="--custom-width: {{ block_st.image_width }}px"
                   >
-                    {%- assign image_alt = block_st.trust_badge_image.alt | default: 'trusted_page' | escape -%}
+                    {%- assign image_alt = block_st.trust_badge_image.alt | default: block_st.message | strip_html | strip -%}
                     {% render 'responsive-image',
                       type: 'banner',
                       image: block_st.trust_badge_image,
@@ -784,6 +796,10 @@
                 {{ 'onboarding.default_description' | t }}
               </div>
             {% endif %}
+          {%- when 'sanelis_product_details' -%}
+            {% render 'sanelis-product-details', product: product, block: block %}
+          {%- when 'sanelis_complete_routine' -%}
+            {% render 'sanelis-complete-routine', product: product, block: block %}
           {%- when 'custom_liquid' -%}
             {% comment %} Custom liquid {% endcomment %}
             <div
@@ -1060,50 +1076,7 @@
     endif
   -%}
 
-  <script type="application/ld+json">
-    {
-      "@context": "http://schema.org/",
-      "@type": "Product",
-      "name": {{ product.title | json }},
-      "url": {{ request.origin | append: product.url | json }},
-      {% if seo_media -%}
-        "image": [
-          {{ seo_media | image_url: width: 1920 | prepend: "https:" | json }}
-        ],
-      {%- endif %}
-      "description": {{ product.description | strip_html | json }},
-      {% if product.selected_or_first_available_variant.sku != blank -%}
-        "sku": {{ product.selected_or_first_available_variant.sku | json }},
-      {%- endif %}
-      "brand": {
-        "@type": "Brand",
-        "name": {{ product.vendor | json }}
-      },
-      "offers": [
-        {%- for variant in product.variants -%}
-          {
-            "@type" : "Offer",
-            {%- if variant.sku != blank -%}
-              "sku": {{ variant.sku | json }},
-            {% endif %}
-            {%- if variant.barcode.size == 12 -%}
-              "gtin12": {{ variant.barcode }},
-            {% endif %}
-            {%- if variant.barcode.size == 13 -%}
-              "gtin13": {{ variant.barcode }},
-            {% endif %}
-            {%- if variant.barcode.size == 14 -%}
-              "gtin14": {{ variant.barcode }},
-            {% endif %}
-            "availability" : "http://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
-            "price" : {{ variant.price | divided_by: 100.00 | json }},
-            "priceCurrency" : {{ cart.currency.iso_code | json }},
-            "url" : {{ request.origin | append: variant.url | json }}
-          }{% unless forloop.last %},{% endunless %}
-        {%- endfor -%}
-      ]
-    }
-  </script>
+  {%- render 'sanelis-product-schema', product: product, seo_media: seo_media -%}
   {% if enable_skeleton_loading == true %}
     </skeleton-page>
   {% else %}
@@ -1871,6 +1844,38 @@
           "id": "image_width",
           "label": "t:sections.main-product.blocks.more_colors.settings.image_width"
         }
+      ]
+    },
+    {
+      "type": "sanelis_product_details",
+      "limit": 1,
+      "name": "Product details (skincare)",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Shows chips from the product metafields Helps with, Ingredients, Skin Type For and Routine. Rows with no data are hidden."
+        },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Product Details" },
+        { "type": "text", "id": "label_helps", "label": "Helps with label", "default": "Helps with" },
+        { "type": "text", "id": "label_ingredients", "label": "Ingredients label", "default": "Ingredients" },
+        { "type": "text", "id": "label_skin", "label": "Skin type label", "default": "Skin Type For" },
+        { "type": "text", "id": "label_routine", "label": "Routine label", "default": "Routine" }
+      ]
+    },
+    {
+      "type": "sanelis_complete_routine",
+      "limit": 1,
+      "name": "Complete your routine",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Complete your routine" },
+        {
+          "type": "product_list",
+          "id": "products",
+          "label": "Products",
+          "limit": 8,
+          "info": "Leave empty to use the product metafield custom.complete_the_look. The current product and sold-out products are skipped."
+        },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Add to cart" }
       ]
     },
     {

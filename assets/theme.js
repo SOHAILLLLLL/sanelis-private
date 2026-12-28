@@ -5863,7 +5863,7 @@ class CountdownTimer extends HTMLElement {
 }
 customElements.define("countdown-timer", CountdownTimer);
 
-// js for product form - not done yet
+// js for product form (PDP main form, sticky ATC, quick view, shoppable video)
 if (!customElements.get("product-form")) {
   customElements.define(
     "product-form",
@@ -5916,9 +5916,13 @@ if (!customElements.get("product-form")) {
         }
         config.body = formData;
 
+        // Tracks whether /cart/add answered; errors after that are UI-update
+        // errors (item already added) and must not show "could not add".
+        let addResponseReceived = false;
         fetch(`${routes.cart_add_url}`, config)
           .then((response) => response.json())
           .then((response) => {
+            addResponseReceived = true;
             if (response.status) {
               publish(PUB_SUB_EVENTS.cartError, {
                 source: "product-form",
@@ -6046,6 +6050,14 @@ if (!customElements.get("product-form")) {
           })
           .catch((e) => {
             console.error(e);
+            if (addResponseReceived) return;
+            const fallbackError =
+              (window.cartStrings && window.cartStrings.error) ||
+              "There was an error while updating your cart. Please try again.";
+            this.handleErrorMessage(fallbackError);
+            if (this.productItem) {
+              this.handleErrorMessagePopup(fallbackError);
+            }
           })
           .finally(() => {
             this.submitButton.classList.remove("loading");

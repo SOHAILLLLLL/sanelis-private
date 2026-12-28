@@ -39,10 +39,10 @@
       data-pswp-height="{{ image.preview_image.height }}"
       data-cropped="true"
       style="--aspect-ratio: {{ ratio }}"
-      data-alt="{{ image.alt }}"
+      data-alt="{{ image.alt | escape }}"
       data-media="{{ image.id }}"
     >
-      {%- assign image_alt = image.alt | default: 'product' | escape -%}
+      {%- assign image_alt = image.alt | default: product.title -%}
       {% render 'responsive-image', type: 'product', image: image.preview_image, image_alt: image_alt %}
     </a>
     <div
@@ -50,10 +50,10 @@
       data-position="{{ image.position }}"
       style="--aspect-ratio: {{ ratio }}"
       data-pane-container
-      data-alt="{{ image.alt }}"
+      data-alt="{{ image.alt | escape }}"
       data-media="{{ image.id }}"
     >
-      {%- assign image_alt = image.alt | default: 'product' | escape -%}
+      {%- assign image_alt = image.alt | default: product.title -%}
       {% render 'responsive-image',
         type: 'product',
         image: image.preview_image,
@@ -65,10 +65,10 @@
       class="media-gallery__image rounded-5"
       data-position="{{ image.position }}"
       data-media="{{ image.id }}"
-      data-alt="{{ image.alt }}"
+      data-alt="{{ image.alt | escape }}"
       style="--aspect-ratio: {{ ratio }}"
     >
-      {%- assign image_alt = image.alt | default: 'product' | escape -%}
+      {%- assign image_alt = image.alt | default: product.title -%}
       {% render 'responsive-image', type: 'product', image: image.preview_image, image_alt: image_alt %}
     </div>
   {% endfor %}

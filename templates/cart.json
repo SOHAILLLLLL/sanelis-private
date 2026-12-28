@@ -1,1 +1,69 @@
-{"sections":{"heading":{"type":"page-heading","blocks":{"breadcrumb_fkLpBa":{"type":"breadcrumb","settings":{}},"heading_f6yAbL":{"type":"heading","settings":{"page_title":"","header_size":"default"}},"description_Uyfq9Y":{"type":"description","settings":{"description":"<p>Review your selected items before purchase. Enjoy a seamless shopping experience!<\/p>"}}},"block_order":["breadcrumb_fkLpBa","heading_f6yAbL","description_Uyfq9Y"],"settings":{"section_width":"stretch_width","color_scheme":"","alignment":"center","overlay_opacity":0,"height":"adapt","padding_top":16,"padding_bottom":0}},"cart-items":{"type":"main-cart-items","settings":{"section_width":"fluid_container","enable_cart_note":false,"show_estimate_shipping":false,"icon_svg_1":"question","heading_1":"Have Questions?","description_1":"<p>Our experts are here to help! Call us free.<\/p>","icon_svg_2":"secure","heading_2":"Secure Shopping","description_2":"<p>All transactions are protected by SSL technology.<\/p>","icon_svg_3":"protection","heading_3":"Privacy Protection","description_3":"<p>Your privacy is always our top priority.<\/p>","heading_delivery":"","description_delivery":"","heading_guarantee":"","description_guarantee":"","heading_payment":"","payment_width":340,"padding_top":0,"padding_bottom":0}}},"order":["heading","cart-items"]}
+{
+  "sections": {
+    "heading": {
+      "type": "page-heading",
+      "blocks": {
+        "breadcrumb_fkLpBa": {
+          "type": "breadcrumb",
+          "settings": {}
+        },
+        "heading_f6yAbL": {
+          "type": "heading",
+          "settings": {
+            "page_title": "",
+            "header_size": "default"
+          }
+        },
+        "description_Uyfq9Y": {
+          "type": "description",
+          "settings": {
+            "description": "<p>Review your items before checkout.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "breadcrumb_fkLpBa",
+        "heading_f6yAbL",
+        "description_Uyfq9Y"
+      ],
+      "settings": {
+        "section_width": "stretch_width",
+        "color_scheme": "",
+        "alignment": "center",
+        "overlay_opacity": 0,
+        "height": "adapt",
+        "padding_top": 16,
+        "padding_bottom": 0
+      }
+    },
+    "cart-items": {
+      "type": "main-cart-items",
+      "settings": {
+        "section_width": "fluid_container",
+        "enable_cart_note": false,
+        "show_estimate_shipping": false,
+        "icon_svg_1": "question",
+        "heading_1": "Have Questions?",
+        "description_1": "<p>WhatsApp or call us at <a href=\"tel:+919978135561\">+91 99781 35561</a>.</p>",
+        "icon_svg_2": "secure",
+        "heading_2": "Secure Shopping",
+        "description_2": "<p>Payments are processed securely through our checkout. Pay online or choose Cash on Delivery.</p>",
+        "icon_svg_3": "protection",
+        "heading_3": "Privacy Protection",
+        "description_3": "<p>Your privacy is always our top priority.</p>",
+        "heading_delivery": "Free shipping across India",
+        "description_delivery": "<p>Free standard shipping on every order in India. Cash on Delivery available at checkout.</p>",
+        "heading_guarantee": "",
+        "description_guarantee": "",
+        "heading_payment": "",
+        "payment_width": 340,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "heading",
+    "cart-items"
+  ]
+}

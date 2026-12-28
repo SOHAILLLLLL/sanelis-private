@@ -1,5 +1,4 @@
 /* Some css class in defined in critical css */
-{{ 'featured-products-grid.css' | asset_url | stylesheet_tag }}
 
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
@@ -20,6 +19,20 @@ input:-webkit-autofill:active {
   ):focus {
   outline: 0;
   border-color: var(--color-heading);
+}
+:is(
+    input[type="search"],
+    input[type="tel"],
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    input[type="password"],
+    select,
+    textarea,
+    .input-style
+  ):focus-visible {
+  outline: 2px solid var(--color-primary, #5b4977);
+  outline-offset: 2px;
 }
 input[type="checkbox"] {
   display: inline-block;

@@ -41,7 +41,16 @@
         style="{{ style_ratio | strip | strip_newlines }}--point:{{ image.presentation.focal_point }};"
       >
         {%- if image != blank or image_mobile != blank -%}
-          {%- assign image_alt = image.alt | default: 'image_mobile' -%}
+          {%- liquid
+            assign image_alt = image.alt | default: image_mobile.alt
+            if image_alt == blank
+              assign heading_block = section.blocks | where: 'type', 'heading' | first
+              assign image_alt = heading_block.settings.heading | strip_html | strip
+            endif
+            if image_alt == blank
+              assign image_alt = settings.seo_brand_name | default: shop.name
+            endif
+          -%}
           {% render 'responsive-image',
             type: 'banner',
             container: section_width,

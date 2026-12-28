@@ -4,21 +4,52 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="">
+    {%- capture theme_color -%}{%- for scheme in settings.color_schemes limit: 1 -%}{{ scheme.settings.primary_color }}{%- endfor -%}{%- endcapture -%}
+    <meta name="theme-color" content="{{ theme_color | strip | default: '#5b4977' }}">
     <link rel="canonical" href="{{ canonical_url }}">
+    {%- comment -%}
+      Utility pages (client-side wishlist / compare / recently viewed lists) and
+      internal search results are thin content: keep them out of Google's index
+      but let crawlers follow their links.
+    {%- endcomment -%}
+    {%- liquid
+      assign sanelis_noindex = false
+      if request.page_type == 'search'
+        assign sanelis_noindex = true
+      elsif request.page_type == 'page'
+        if template.suffix == 'wishlist' or template.suffix == 'compare' or template.suffix == 'recently-viewed-products'
+          assign sanelis_noindex = true
+        endif
+      endif
+    -%}
+    {%- if sanelis_noindex -%}
+      <meta name="robots" content="noindex, follow">
+    {%- endif %}
     {%- if settings.favicon != blank -%}
-      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+      <link rel="icon" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+      <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180, height: 180 }}">
     {%- endif -%}
+    {%- assign seo_brand = settings.seo_brand_name | default: shop.name -%}
     <title>
       {{ page_title }}
-      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
-      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
-      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' | escape }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; {{ 'general.pagination.page' | t: number: current_page }}{% endif -%}
+      {%- unless page_title contains seo_brand or page_title contains shop.name %} | {{ seo_brand }}{% endunless -%}
     </title>
-    {% if page_description %}
+    {%- comment -%}
+      Fallback so pages with no SEO description (e.g. About / Contact with an empty body)
+      still get a unique meta description: "<page title> – <store description>".
+      Best fix: fill Admin > Online Store > Pages > Search engine listing.
+    {%- endcomment -%}
+    {%- if page_description != blank -%}
       <meta name="description" content="{{ page_description | escape }}">
-    {% endif %}
+    {%- elsif shop.description != blank -%}
+      <meta name="description" content="{{ page_title | append: ' – ' | append: shop.description | strip_html | truncate: 160 | escape }}">
+    {%- endif -%}
     {% render 'meta-tags' %}
+    {%- if request.page_type == 'index' -%}
+      {%- render 'sanelis-site-schema' -%}
+    {%- endif -%}
     {{ content_for_header }}
     {{ 'critical.css' | asset_url | stylesheet_tag }}
     {% if settings.scroll_animation != 'none' %}
@@ -27,7 +58,9 @@
     {% if settings.rtl %}{{ 'rtl.css' | asset_url | stylesheet_tag: preload: true }}{% endif %}
     {{ 'product-card.css' | asset_url | stylesheet_tag }}
     {{ 'swiper-bundle.min.css' | asset_url | stylesheet_tag }}
-    {{ 'judgeme-reviews.css' | asset_url | stylesheet_tag }}
+    {%- comment -%} Judge.me widgets are injected by the app's JS after load, so their skin CSS can load async. {%- endcomment -%}
+    <link rel="stylesheet" href="{{ 'judgeme-reviews.css' | asset_url }}" media="print" onload="this.media='all'">
+    <noscript>{{ 'judgeme-reviews.css' | asset_url | stylesheet_tag }}</noscript>
     {% render 'font-variables' %}
     {% if request.design_mode %}
       {{ 'design-mode.css' | asset_url | stylesheet_tag: preload: true }}
@@ -89,7 +122,6 @@
         --heading-letter-spacing: {% if settings.heading_letter_spacing == 'negative' %}-0.034em{% else %}{{ settings.heading_letter_spacing }}{% endif %};
         --heading-weight: {{ settings.heading_font_weight }};
         --subheading-weight: {{ settings.subheading_font_weight }};
-        --medium-font-weight: {% if settings.menu_font == 'body_font' %}{{ settings.body_font.family }}{% else %}{{ settings.heading_font.family }}{% endif %}, {{ settings.body_font.fallback_families }};
         --btn-text-transform: {{ settings.btn_text_transform }};
         --btn-radius: {{ settings.button_radius }}px;
         --btn-font-size: var(--body-font-size, 1.4rem);
@@ -146,19 +178,23 @@
       @media (min-width: 768px) {
         :root{
           --section-spacing: {{ settings.spacing_desktop }}px;
-          --logo-width: {{ settings.logo_width }}px;
+          --logo-width: {{ settings.desktop_logo_width }}px;
           --btn-padding-y: 1.5rem;
            --btn-padding-x: 5.5rem;
            --input-font-size: calc(var(--body-font-size) - 1px);
         }
       }
     {% endstyle %}
-    <link rel="stylesheet" href="{{ 'theme.css' | asset_url }}" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="{{ 'theme.css' | asset_url }}"></noscript>
+    {%- comment -%}
+      theme.css (about 21 KB) styles above-the-fold UI (inputs, header, buttons). Loading it async
+      with media="print" caused a flash of unstyled content and layout shift (CLS), so it is render-blocking.
+    {%- endcomment -%}
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
     <link rel="stylesheet" href="{{ 'popup.css' | asset_url }}" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="{{ 'popup.css' | asset_url }}"></noscript>
     <script src="{{ 'swiper-bundle.min.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'sanelis-card-buy-now.js' | asset_url }}" defer="defer"></script>
     <script>
       document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
       if (Shopify.designMode) {
@@ -187,7 +223,6 @@
       section 'mobile-navigation-bar'
       section 'product-quickview'
       section 'custom-colors'
-      section 'fake-order'
     -%}
     {%- render 'scripts-tag' -%}
     {%- render 'sprite-svg' -%}

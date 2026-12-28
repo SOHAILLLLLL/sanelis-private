@@ -264,6 +264,15 @@
             {% endif %}
           </span>
         </div>
+        {%- comment -%}
+          Drawer shipping/COD note. Reads the theme settings cart_shipping_note (text) and
+          show_cart_shipping_note (checkbox) once they are added under Theme settings > Cart;
+          until then it falls back to the locale text general.cart.sanelis_shipping_note
+          (Edit default theme content). Keep it in line with the cart page note.
+        {%- endcomment -%}
+        {%- unless theme_st.show_cart_shipping_note == false -%}
+          {%- render 'sanelis-cart-shipping-note', note: theme_st.cart_shipping_note, class: 'fs-small mt-5' -%}
+        {%- endunless -%}
         {%- if theme_st.show_check_box_in_cart -%}
           <terms-conditions class="terms-conditions flex mt-17 mb-25" data-custom-class="term-and-condition">
             <div class="checkbox-group relative">

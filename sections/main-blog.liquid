@@ -65,15 +65,15 @@
                     {%- if section_st.promotion_postion == index -%}
                       <div class="promotion">
                         <div class="blog__promotion-banner">
+                          {%- assign image_alt = section_st.promotion_image.alt | default: blog.title -%}
                           <a
                             {% if section_st.promotion_link == blank %}
                               role="link" aria-disabled="true"
                             {% else %}
                               href="{{ section_st.promotion_link }}"
                             {% endif %}
-                            aria-label="{{ section_st.promotion_image.alt }}"
+                            aria-label="{{ image_alt | escape }}"
                           >
-                            {%- assign image_alt = section_st.promotion_image.alt | default: 'blog' -%}
                             {% render 'responsive-image',
                               type: 'other',
                               image: section_st.promotion_image,

@@ -9,6 +9,13 @@
     assign enable_video_looping = section_st.enable_video_looping
     assign enable_video_autoplay = section_st.enable_video_autoplay
   endif
+  # The first main (non-thumbnail) gallery image on a product page is the LCP element:
+  # render it eagerly with fetchpriority=high. Thumbnails, other slides, quickview and
+  # the below-the-fold featured-product ("single") layout stay lazy.
+  assign lcp_pending = false
+  if is_thumbnail != true and type != 'quickview' and type != 'single'
+    assign lcp_pending = true
+  endif
 %}
 {% for image in images %}
   {% if image.alt == 'image-360' and image.media_type == 'image' %}
@@ -45,7 +52,7 @@
     %}
     {% if image.alt == 'image-360' and image.media_type == 'image' %}
       <div class="{{ custom_class }}" style="--aspect-ratio: {{ ratio }}">
-        {%- assign image_alt = image.alt | default: 'product' | escape -%}
+        {%- assign image_alt = image.alt | default: product.title -%}
         {% render 'responsive-image', type: 'product', image: image.preview_image, image_alt: image_alt %}
       </div>
       {% break %}
@@ -78,6 +85,12 @@
 {% if product.selected_or_first_available_variant.featured_media != null %}
   {%- assign featured_media = product.selected_or_first_available_variant.featured_media -%}
   {%- assign media_position = 1 -%}
+  {%- liquid
+    assign lcp_fetch_priority = 'auto'
+    if lcp_pending
+      assign lcp_fetch_priority = 'high'
+    endif
+  -%}
   {% liquid
     assign ratio = ''
     if product_image_ratio != 'adapt'
@@ -119,7 +132,7 @@
         style="--aspect-ratio: {{ ratio }}"
       >
         {% if is_thumbnail == true %}
-          {%- assign image_alt = featured_media.alt | default: 'product' | escape -%}
+          {%- assign image_alt = featured_media.alt | default: product.title -%}
           {% render 'responsive-image', type: 'product', image: featured_media.preview_image, image_alt: image_alt %}
         {% else %}
           {%- if featured_media.host == 'youtube' -%}
@@ -162,7 +175,7 @@
           endfor
         -%}
         {% if is_thumbnail == true %}
-          {%- assign image_alt = featured_media.alt | default: 'product' | escape -%}
+          {%- assign image_alt = featured_media.alt | default: product.title -%}
           {% render 'responsive-image',
             type: 'product',
             image: featured_media.preview_image,
@@ -204,7 +217,7 @@
         {% endif %}
       >
         {% if is_thumbnail == true %}
-          {%- assign image_alt = featured_media.alt | default: 'product' | escape -%}
+          {%- assign image_alt = featured_media.alt | default: product.title -%}
           {% render 'responsive-image',
             type: 'product',
             image: featured_media.preview_image,
@@ -225,7 +238,7 @@
                 <span class="deferred-media__poster-button motion-reduce">
                   {%- render 'icon-3d-model' -%}
                 </span>
-                {%- assign image_alt = featured_media.alt | default: 'product' | escape -%}
+                {%- assign image_alt = featured_media.alt | default: product.title -%}
                 {% render 'responsive-image',
                   type: 'product',
                   image: featured_media.preview_image,
@@ -279,12 +292,14 @@
           >
         {% endif %}
         {% if zoom_type != 'no_zoom' %}
-          {%- assign image_alt = featured_media.alt | default: 'product' | escape -%}
+          {%- assign image_alt = featured_media.alt | default: product.title -%}
           {% render 'responsive-image',
             type: 'product',
             image: featured_media.preview_image,
             image_alt: image_alt,
-            class: 'drift-trigger'
+            class: 'drift-trigger',
+            lazy_load: lcp_pending,
+            fetch_priority: lcp_fetch_priority
           %}
           {% if zoom_type == 'open_lightbox' %}
             <button class="zoom_light_box">
@@ -292,12 +307,14 @@
             </button>
           {% endif %}
         {% else %}
-          {%- assign image_alt = featured_media.alt | default: 'product' | escape -%}
+          {%- assign image_alt = featured_media.alt | default: product.title -%}
           {% render 'responsive-image',
             type: 'product',
             image: featured_media.preview_image,
             image_alt: image_alt,
-            class: 'nn'
+            class: 'nn',
+            lazy_load: lcp_pending,
+            fetch_priority: lcp_fetch_priority
           %}
         {% endif %}
         {% if zoom_type != 'no_zoom' %}
@@ -307,6 +324,7 @@
         {% endif %}
       {% endif %}
   {%- endcase -%}
+  {%- assign lcp_pending = false -%}
 {% endif %}
 {% for image in images %}
   {%- unless image.id == product.selected_or_first_available_variant.featured_media.id -%}
@@ -335,6 +353,10 @@
         endif
       endif
       assign media_position = media_position | default: 0 | plus: 1
+      assign lcp_fetch_priority = 'auto'
+      if lcp_pending
+        assign lcp_fetch_priority = 'high'
+      endif
     %}
     {%- case image.media_type -%}
       {%- when 'external_video' -%}
@@ -352,7 +374,7 @@
           style="--aspect-ratio: {{ ratio }}"
         >
           {% if is_thumbnail == true %}
-            {%- assign image_alt = image.alt | default: 'product' | escape -%}
+            {%- assign image_alt = image.alt | default: product.title -%}
             {% render 'responsive-image', type: 'product', image: image.preview_image, image_alt: image_alt %}
           {% else %}
             {%- if image.host == 'youtube' -%}
@@ -395,7 +417,7 @@
             endfor
           -%}
           {% if is_thumbnail == true %}
-            {%- assign image_alt = image.alt | default: 'product' | escape -%}
+            {%- assign image_alt = image.alt | default: product.title -%}
             {% render 'responsive-image',
               type: 'product',
               image: image.preview_image,
@@ -437,7 +459,7 @@
           {% endif %}
         >
           {% if is_thumbnail == true %}
-            {%- assign image_alt = image.alt | default: 'product' | escape -%}
+            {%- assign image_alt = image.alt | default: product.title -%}
             {% render 'responsive-image',
               type: 'product',
               image: image.preview_image,
@@ -458,7 +480,7 @@
                   <span class="deferred-media__poster-button motion-reduce">
                     {%- render 'icon-3d-model' -%}
                   </span>
-                  {%- assign image_alt = image.alt | default: 'product' | escape -%}
+                  {%- assign image_alt = image.alt | default: product.title -%}
                   {% render 'responsive-image', type: 'product', image: image.preview_image, image_alt: image_alt %}
                 </button>
                 <template>
@@ -508,12 +530,14 @@
             >
           {% endif %}
           {% if zoom_type != 'no_zoom' %}
-            {%- assign image_alt = image.alt | default: 'product' | escape -%}
+            {%- assign image_alt = image.alt | default: product.title -%}
             {% render 'responsive-image',
               type: 'product',
               image: image.preview_image,
               image_alt: image_alt,
-              class: 'drift-trigger'
+              class: 'drift-trigger',
+              lazy_load: lcp_pending,
+              fetch_priority: lcp_fetch_priority
             %}
             {% if zoom_type == 'open_lightbox' %}
               {% liquid
@@ -529,8 +553,14 @@
               {% endif %}
             {% endif %}
           {% else %}
-            {%- assign image_alt = image.alt | default: 'product' | escape -%}
-            {% render 'responsive-image', type: 'product', image: image.preview_image, image_alt: image_alt %}
+            {%- assign image_alt = image.alt | default: product.title -%}
+            {% render 'responsive-image',
+              type: 'product',
+              image: image.preview_image,
+              image_alt: image_alt,
+              lazy_load: lcp_pending,
+              fetch_priority: lcp_fetch_priority
+            %}
           {% endif %}
           {% if zoom_type != 'no_zoom' %}
             </a>
@@ -539,5 +569,6 @@
           {% endif %}
         {% endif %}
     {%- endcase -%}
+    {%- assign lcp_pending = false -%}
   {%- endunless -%}
 {% endfor %}

@@ -18,7 +18,38 @@
   assign before_image = section_st.before_image
   assign after_image = section_st.after_image
   assign position = section_st.position
+
+  # Sanelis: on product pages, per-product photos (file metafields custom.before_image /
+  # custom.after_image) replace the section images so each product shows its own result.
+  assign has_product_images = false
+  if product != blank
+    assign mf_before = product.metafields.custom.before_image.value
+    assign mf_after = product.metafields.custom.after_image.value
+    if mf_before != blank and mf_after != blank
+      assign before_image = mf_before
+      assign after_image = mf_after
+      assign has_product_images = true
+    endif
+  endif
+  assign hide_section = false
+  if section_st.product_images_only and product != blank and has_product_images == false
+    assign hide_section = true
+  endif
+
+  # Descriptive alt text when the file itself has none (never a generic 'banner_image').
+  assign alt_base = heading | strip_html | strip
+  if product != blank
+    assign alt_base = product.title
+  endif
+  if alt_base == blank
+    assign alt_base = shop.name
+  endif
+  assign before_label = 'sections.button_comparison.before' | t
+  assign after_label = 'sections.button_comparison.after' | t
+  assign before_alt_fallback = alt_base | append: ' - ' | append: before_label
+  assign after_alt_fallback = alt_base | append: ' - ' | append: after_label
 -%}
+{%- unless hide_section -%}
 {%- capture style -%}
   --section-pt: {{ section_st.padding_top }}; --section-pb: {{ section_st.padding_bottom }}; --col-width: {{ section_st.width }};
 {%- endcapture -%}
@@ -225,7 +256,7 @@
         <div class="img-comp-img">
           <div class="relative fs-0" style="{{ style_ratio | strip | strip_newlines }}">
             {%- if before_image != blank -%}
-              {%- assign image_alt = before_image.alt | default: 'banner_image' -%}
+              {%- assign image_alt = before_image.alt | default: before_alt_fallback -%}
               {% render 'responsive-image',
                 type: 'banner',
                 class: 'rounded',
@@ -246,7 +277,7 @@
         <div class="img-comp-img img-comp-overlay absolute inset-0 z-1 overflow-hidden">
           <div class="relative fs-0" style="{{ style_ratio | strip | strip_newlines }}">
             {%- if after_image != blank -%}
-              {%- assign image_alt = after_image.alt | default: 'banner_image' -%}
+              {%- assign image_alt = after_image.alt | default: after_alt_fallback -%}
               {% render 'responsive-image',
                 type: 'banner',
                 class: 'rounded',
@@ -266,6 +297,11 @@
         </div>
       </div>
     </div>
+    {%- if section_st.disclaimer != blank -%}
+      <p class="image-comparison__disclaimer fs-small mt-15 mb-0 text-{{ section_st.header_alignment }}">
+        {{ section_st.disclaimer | escape }}
+      </p>
+    {%- endif -%}
     {%- if section.blocks.size > 0 -%}
       <div class="block">
     {% endif %}
@@ -279,6 +315,7 @@
     {% endif %}
   </div>
 </div>
+{%- endunless -%}
 {% schema %}
 {
   "name": "t:sections.image-comparison-slider.name",
@@ -384,6 +421,19 @@
       "type": "image_picker",
       "id": "after_image",
       "label": "t:sections.image-comparison-slider.settings.image.after"
+    },
+    {
+      "type": "checkbox",
+      "id": "product_images_only",
+      "label": "Product pages: only show for products with their own photos",
+      "info": "Each product can have its own photos in the file metafields custom.before_image and custom.after_image (Settings > Custom data > Products). When both are set they replace the images above. Tick this to hide the section on products without them.",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "disclaimer",
+      "label": "Note under the images",
+      "info": "For example: Individual results may vary."
     },
     {
       "type": "select",

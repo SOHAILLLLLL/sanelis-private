@@ -14,14 +14,12 @@
       "blocks": {
         "image_VQTRFT": {
           "type": "image",
-          "settings": {
-            "image": "shopify:\/\/shop_images\/img_4.jpg"
-          }
+          "settings": {}
         },
         "heading_6nj4md": {
           "type": "heading",
           "settings": {
-            "heading": "Oops...That link is broken.",
+            "heading": "Sorry, this page doesn't exist.",
             "font_size": 36,
             "font_weight": "heading_weight",
             "uppercase": false,
@@ -31,7 +29,7 @@
         "subheading_yFdKEQ": {
           "type": "subheading",
           "settings": {
-            "subheading": "Sorry for the inconvenience. Go to our homepage or check out our latest collections.",
+            "subheading": "The link may be old or mistyped. Explore our Clarabright Face Wash and Face Serum instead.",
             "font_size": 15,
             "font_weight": "body_weight",
             "uppercase": false,
@@ -41,8 +39,8 @@
         "button_4yrfiE": {
           "type": "button",
           "settings": {
-            "first_button_label": "Back to Homepage",
-            "first_button_link": "https:\/\/glozin-demo.myshopify.com\/",
+            "first_button_label": "Shop Clarabright skincare",
+            "first_button_link": "shopify://collections/all",
             "open_link": false,
             "first_button_type": "primary",
             "spacing_bottom": 0

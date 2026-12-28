@@ -182,9 +182,9 @@
                             {% else %}
                               href="{{ section_st.promotion_link }}"
                             {% endif %}
-                            aria-label="{{ section_st.promotion_image.alt }}"
+                            aria-label="{{ section_st.promotion_image.alt | default: collection.title | default: shop.name | escape }}"
                           >
-                            {%- assign image_alt = section_st.promotion_image.alt | default: 'product' -%}
+                            {%- assign image_alt = section_st.promotion_image.alt | default: collection.title | default: shop.name -%}
                             {% render 'responsive-image',
                               type: 'other',
                               image: section_st.promotion_image,
@@ -253,8 +253,7 @@
                   paginate: paginate,
                   section_st: section_st,
                   pagination: pagination,
-                  number_page: number_products,
-                  paginate: paginate
+                  number_page: number_products
                 %}
               {% endif %}
             {% endif %}

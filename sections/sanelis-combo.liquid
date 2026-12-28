@@ -1,47 +1,116 @@
-<div class="sanelis-combo-section">
+{%- comment -%}
+  Sanelis combo spotlight. Previously hardcoded (fake variant id, fixed prices, missing image
+  asset, no schema). Now driven by a product picker so price, compare-at price, image, stock
+  and variant always match the store.
+{%- endcomment -%}
+{%- liquid
+  assign combo = section.settings.product
+  assign combo_variant = combo.selected_or_first_available_variant
+  assign combo_image = section.settings.image | default: combo.featured_image
+  assign combo_title = section.settings.heading | default: combo.title
+-%}
+<div class="sanelis-combo-section" id="SanelisCombo-{{ section.id }}">
   <div class="combo-container">
-    <!-- Left: Animated Image Column -->
     <div class="combo-image-col">
-      <div class="badge-new">NEW LAUNCH</div>
+      {%- if section.settings.badge != blank -%}
+        <div class="badge-new">{{ section.settings.badge | escape }}</div>
+      {%- endif -%}
       <div class="image-wrapper">
-        <img src="{{ 'image_c6a466.png' | asset_url }}" alt="Clarabright Serum + Facewash Combo" class="floating-img" loading="lazy">
+        {%- if combo_image != blank -%}
+          {%- assign combo_img_alt = combo_image.alt | default: combo_title -%}
+          {{-
+            combo_image
+            | image_url: width: 1200
+            | image_tag:
+              widths: '360, 480, 600, 800, 1000, 1200',
+              sizes: '(min-width: 769px) 50vw, 100vw',
+              class: 'floating-img',
+              loading: 'lazy',
+              alt: combo_img_alt
+          -}}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'floating-img' }}
+        {%- endif -%}
       </div>
       <div class="glow-effect"></div>
     </div>
 
-    <!-- Right: Content & Action Column -->
     <div class="combo-content-col">
-      <div class="rating-box">
-        <span class="stars">★★★★★</span>
-        <span class="rating-text">5.0 <a href="#reviews">See Reviews</a></span>
-      </div>
-      
-      <h2 class="combo-title">Clarabright Serum + Facewash</h2>
-      <p class="combo-desc">Experience a complete skincare routine with the Sanelis advanced brightening & clarifying formula enriched with Niacinamide, Vitamin C, AHA-BHA & Tea Tree.</p>
+      {%- liquid
+        assign combo_rating = combo.metafields.reviews.rating.value.rating | default: 0 | times: 1.0
+        assign combo_rating_max = combo.metafields.reviews.rating.value.scale_max | default: 5 | times: 1.0
+        assign combo_rating_count = combo.metafields.reviews.rating_count.value | default: combo.metafields.reviews.rating_count | plus: 0
+        assign combo_rating_pct = 0
+        if combo_rating_max > 0
+          assign combo_rating_pct = combo_rating | divided_by: combo_rating_max | times: 100 | round: 1
+        endif
+      -%}
+      {%- if section.settings.show_rating and combo_rating > 0 and combo_rating_count > 0 -%}
+        <div class="rating-box">
+          <span class="stars" style="--rating-pct: {{ combo_rating_pct }}%;" role="img" aria-label="{{ combo_rating | round: 1 }} out of {{ combo_rating_max | round }} stars">
+            <span class="stars__base" aria-hidden="true">★★★★★</span>
+            <span class="stars__fill" aria-hidden="true">★★★★★</span>
+          </span>
+          <span class="rating-text">
+            {{- combo_rating | round: 1 }}
+            <a href="{{ combo.url }}#judgeme_product_reviews">
+              {{- combo_rating_count }}
+              {% if combo_rating_count == 1 %}review{% else %}reviews{% endif %}</a
+            >
+          </span>
+        </div>
+      {%- endif -%}
 
-      <div class="combo-items-list">
-        <div class="item-tag">✨ Clarabright Face Serum (50ml)</div>
-        <div class="item-tag">🌿 Clarabright Facewash (100ml)</div>
-      </div>
+      <h2 class="combo-title">{{ combo_title | escape }}</h2>
+      {%- if section.settings.description != blank -%}
+        <div class="combo-desc">{{ section.settings.description }}</div>
+      {%- endif -%}
 
-      <div class="price-box">
-        <span class="current-price">₹ 1,280.00</span>
-        <span class="original-price">₹ 1,599.00</span>
-        <span class="discount-badge">Save 20%</span>
-      </div>
+      {%- if section.blocks.size > 0 -%}
+        <div class="combo-items-list">
+          {%- for block in section.blocks -%}
+            <div class="item-tag" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
 
-      <div class="action-wrapper">
-        <button type="button" class="add-to-cart-combo-btn pulse-anim" onclick="addComboToCart()">
-          <span>Add Combo to Cart</span>
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </button>
-      </div>
+      {%- if combo != blank -%}
+        <div class="price-box">
+          <span class="current-price">{{ combo_variant.price | money }}</span>
+          {%- if combo_variant.compare_at_price > combo_variant.price -%}
+            <span class="original-price"><s>{{ combo_variant.compare_at_price | money }}</s></span>
+            {%- assign combo_save = combo_variant.compare_at_price | minus: combo_variant.price | times: 100 | divided_by: combo_variant.compare_at_price -%}
+            <span class="discount-badge">Save {{ combo_save }}%</span>
+          {%- endif -%}
+        </div>
 
-      <div class="trust-badges">
-        <span>🔒 Secure Checkout</span>
-        <span>🚚 Fast Delivery</span>
-        <span>💯 100% Original</span>
-      </div>
+        <div class="action-wrapper">
+          <button
+            type="button"
+            class="add-to-cart-combo-btn pulse-anim"
+            data-variant-id="{{ combo_variant.id }}"
+            {% unless combo_variant.available %}disabled{% endunless %}
+          >
+            <span>
+              {%- if combo_variant.available -%}
+                {{ section.settings.button_label | default: 'Add combo to cart' | escape }}
+              {%- else -%}
+                {{ 'products.product.sold_out' | t }}
+              {%- endif -%}
+            </span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.trust_text != blank -%}
+        <div class="trust-badges">
+          {%- assign trust_items = section.settings.trust_text | split: '|' -%}
+          {%- for item in trust_items -%}
+            <span>{{ item | strip | escape }}</span>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
     </div>
   </div>
 </div>
@@ -90,6 +159,8 @@
     z-index: 1;
   }
 
+  .combo-desc p { margin: 0 0 10px; }
+  .add-to-cart-combo-btn[disabled] { opacity: .6; cursor: not-allowed; }
   .floating-img {
     max-width: 100%;
     height: auto;
@@ -126,8 +197,24 @@
   }
 
   .stars {
-    color: #f59e0b;
+    position: relative;
+    display: inline-block;
     font-size: 14px;
+    line-height: 1;
+    letter-spacing: 1px;
+  }
+
+  .stars__base {
+    color: #e5e7eb;
+  }
+
+  .stars__fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--rating-pct, 0%);
+    overflow: hidden;
+    white-space: nowrap;
+    color: #f59e0b;
   }
 
   .rating-text {
@@ -278,30 +365,68 @@
 </style>
 
 <script>
-  function addComboToCart() {
-    let variantId = 41234567890123; // Tamaro actual combo product variant ID ahiya muko
-    
-    let formData = {
-      items: [{
-        id: variantId,
-        quantity: 1
-      }]
-    };
-
-    fetch('/cart/add.js', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(formData)
-    })
-    .then(response => response.json())
-    .then(data => {
-      window.location.href = '/cart';
-    })
-    .catch((error) => {
-      console.error('Error:', error);
-      alert('Product add thavama error aavi che. Please try again.');
+  (function () {
+    var root = document.getElementById('SanelisCombo-{{ section.id }}');
+    if (!root) return;
+    var btn = root.querySelector('.add-to-cart-combo-btn');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var id = parseInt(btn.dataset.variantId, 10);
+      if (!id || btn.disabled) return;
+      btn.disabled = true;
+      fetch('{{ routes.cart_add_url }}.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ items: [{ id: id, quantity: 1 }] })
+      })
+        .then(function (r) {
+          if (!r.ok) throw new Error('add failed');
+          return r.json();
+        })
+        .then(function () {
+          window.location.href = '{{ routes.cart_url }}';
+        })
+        .catch(function (e) {
+          console.error('Sanelis combo:', e);
+          btn.disabled = false;
+          alert('Sorry, this combo could not be added to your cart. Please try again.');
+        });
     });
-  }
+  })();
 </script>
+
+{% schema %}
+{
+  "name": "Sanelis combo spotlight",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Combo product" },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Optional. Defaults to the product's featured image." },
+    { "type": "text", "id": "badge", "label": "Badge", "default": "NEW LAUNCH" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Optional. Defaults to the product title." },
+    { "type": "richtext", "id": "description", "label": "Description" },
+    { "type": "checkbox", "id": "show_rating", "label": "Show Judge.me rating", "default": true },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Add combo to cart" },
+    { "type": "text", "id": "trust_text", "label": "Trust badges", "default": "🔒 Secure checkout | 🚚 Fast delivery | 💯 100% original", "info": "Separate items with |" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Included item",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "✨ Clarabright Face Serum (50ml)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sanelis combo spotlight",
+      "blocks": [
+        { "type": "item", "settings": { "text": "✨ Clarabright Face Serum (50ml)" } },
+        { "type": "item", "settings": { "text": "🌿 Clarabright Facewash (100ml)" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

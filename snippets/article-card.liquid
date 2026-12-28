@@ -8,6 +8,18 @@
   assign custom_ratio = custom_ratio
   assign column_gap = column_gap
   assign readmore_type = readmore_type | default: 'primary'
+  comment
+    Card titles sit directly under the page H1 on blog listing and search pages,
+    so they are H2 there; elsewhere (homepage sliders, related posts) they sit
+    under a section H2 and stay H3. Callers may override with heading_tag.
+  endcomment
+  assign card_heading_tag = 'h3'
+  if request.page_type == 'blog' or request.page_type == 'search'
+    assign card_heading_tag = 'h2'
+  endif
+  if heading_tag == 'h2' or heading_tag == 'h3' or heading_tag == 'h4'
+    assign card_heading_tag = heading_tag
+  endif
   assign content_alignment = section_st.content_alignment | default: 'left'
 -%}
 {%- capture style_ratio -%}
@@ -85,11 +97,11 @@
       {% endif %}
     {%- endif -%}
     {%- if article.title != blank -%}
-      <h3 class="blog-posts-title fs-20 mt-0 mb-10 heading-letter-spacing">
-        <a href="{{ article.url }}" arial-label="{{ article.title }}" class="no-underline heading-color">
-          {{ article.title }}
+      <{{ card_heading_tag }} class="h3 blog-posts-title fs-20 mt-0 mb-10 heading-letter-spacing">
+        <a href="{{ article.url }}" class="no-underline heading-color">
+          {{ article.title | escape }}
         </a>
-      </h3>
+      </{{ card_heading_tag }}>
     {%- endif -%}
     {%- if show_excerpt -%}
       <div class="blog-posts-content mb-20 word-break">

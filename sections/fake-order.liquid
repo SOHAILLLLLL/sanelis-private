@@ -1,3 +1,9 @@
+{%- comment -%}
+  DEPRECATED (Sanelis): no longer rendered from layout/theme.liquid.
+  Fabricated "someone just bought" pop-ups are a dark pattern under India's CCPA
+  guidelines (2023) and erode trust. Use real Judge.me review counts for social proof.
+  The vendor demo buyer names were removed from the schema default.
+{%- endcomment -%}
 {%- liquid
   assign section_st = section.settings
   assign list_product_fake = section_st.fake_product
@@ -207,8 +213,7 @@
     {
       "type": "textarea",
       "id": "fake_user",
-      "label": "t:sections.fake-order.settings.fake_user.label",
-      "default": "Jonson (California) | Tony (Texas) | Bruno (New York) | Eren (Ohio) | Lauren (Washington) | Flortino (California) | Blue (Ohio)"
+      "label": "t:sections.fake-order.settings.fake_user.label"
     },
     {
       "type": "text",

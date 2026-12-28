@@ -16,13 +16,16 @@
 
           <div class="clarabright-image-inner">
 
-            <img
-              src="{{ combo_product.featured_image | image_url: width: 1400 }}"
-              alt="{{ combo_product.title | escape }}"
-              width="{{ combo_product.featured_image.width }}"
-              height="{{ combo_product.featured_image.height }}"
-              loading="lazy"
-            >
+            {%- assign combo_img_alt = combo_product.featured_image.alt | default: combo_product.title -%}
+            {{-
+              combo_product.featured_image
+              | image_url: width: 1400
+              | image_tag:
+                widths: '360, 480, 600, 750, 900, 1100, 1400',
+                sizes: '(min-width: 990px) 55vw, (min-width: 750px) 50vw, calc(100vw - 30px)',
+                loading: 'lazy',
+                alt: combo_img_alt
+            -}}
 
           </div>
 
@@ -1420,4 +1423,4 @@
 
 }
 
-{% endschema %}
+{% endschema %}

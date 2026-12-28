@@ -317,18 +317,42 @@
   <div class="nutreko-footer__inner page-width">
 
     {%- comment -%} TOP BAR: logo + contact info + socials {%- endcomment -%}
+    {%- assign footer_brand = section.settings.brand_name | default: shop.name -%}
     <div class="nutreko-footer__top">
       <a href="{{ routes.root_url }}" class="nutreko-footer__logo">
         {%- if section.settings.logo != blank -%}
-          <img src="{{ section.settings.logo | image_url: width: 200 }}" alt="{{ shop.name }}" loading="lazy" width="140">
+          {%- assign footer_logo_alt = section.settings.logo.alt | default: footer_brand -%}
+          {%- assign footer_logo_h = 140 | divided_by: section.settings.logo.aspect_ratio | round -%}
+          {{-
+            section.settings.logo
+            | image_url: width: 280
+            | image_tag: width: 140, height: footer_logo_h, widths: '140, 280', sizes: '140px', loading: 'lazy', alt: footer_logo_alt
+          -}}
         {%- else -%}
-          {{ shop.name }}
+          {{ footer_brand | escape }}
         {%- endif -%}
       </a>
 
       <div class="nutreko-footer__contact">
+        {%- liquid
+          # Digits only for tel:/wa.me links; 10-digit Indian numbers get the +91 country code.
+          assign footer_phone_digits = section.settings.phone | remove: ' ' | remove: '-' | remove: '(' | remove: ')' | remove: '+' | remove: '.'
+          if footer_phone_digits.size == 10
+            assign footer_phone_digits = '91' | append: footer_phone_digits
+          endif
+          assign footer_chat_url = section.settings.live_chat_url
+          if footer_chat_url == blank
+            assign footer_wa = settings.panda_buddy_whatsapp | default: footer_phone_digits | remove: ' ' | remove: '-' | remove: '+'
+            if footer_wa.size == 10
+              assign footer_wa = '91' | append: footer_wa
+            endif
+            if footer_wa != blank
+              assign footer_chat_url = 'https://wa.me/' | append: footer_wa
+            endif
+          endif
+        -%}
         {%- if section.settings.phone != blank -%}
-          <a href="tel:{{ section.settings.phone }}" class="nutreko-footer__contact-item">
+          <a href="tel:+{{ footer_phone_digits }}" class="nutreko-footer__contact-item">
             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <rect x="6" y="2" width="12" height="20" rx="2" stroke="currentColor" stroke-width="1.6"/>
               <circle cx="12" cy="18" r="0.8" fill="currentColor"/>
@@ -347,14 +371,14 @@
           </a>
         {%- endif -%}
 
-        {%- if section.settings.show_live_chat -%}
-          <button type="button" class="nutreko-footer__contact-item nutreko-footer__livechat" data-live-chat-trigger>
+        {%- if section.settings.show_live_chat and footer_chat_url != blank -%}
+          <a href="{{ footer_chat_url }}" class="nutreko-footer__contact-item nutreko-footer__livechat" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path d="M4 5.5C4 4.67 4.67 4 5.5 4H14.5C15.33 4 16 4.67 16 5.5V11.5C16 12.33 15.33 13 14.5 13H8L5 15.5V13H5.5C4.67 13 4 12.33 4 11.5V5.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
               <path d="M9 15C9 15.83 9.67 16.5 10.5 16.5H15L18 19V16.5H18.5C19.33 16.5 20 15.83 20 15V10.5C20 9.67 19.33 9 18.5 9H13" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
             </svg>
             <span>{{ section.settings.live_chat_label | default: 'live chat' }}</span>
-          </button>
+          </a>
         {%- endif -%}
       </div>
 
@@ -431,10 +455,18 @@
 
       {%- if section.settings.show_newsletter -%}
         <div class="nutreko-footer__newsletter">
-          <h3 class="nutreko-footer__newsletter-title">{{ section.settings.newsletter_heading }}</h3>
-          <p class="nutreko-footer__newsletter-subtext">{{ section.settings.newsletter_subtext }}</p>
+          {%- if section.settings.newsletter_heading != blank -%}
+            <h3 class="nutreko-footer__newsletter-title">{{ section.settings.newsletter_heading | escape }}</h3>
+          {%- endif -%}
+          {%- if section.settings.newsletter_subtext != blank -%}
+            <p class="nutreko-footer__newsletter-subtext">{{ section.settings.newsletter_subtext | escape }}</p>
+          {%- endif -%}
 
-          {%- form 'customer', class: 'nutreko-footer__form' -%}
+          {%- comment -%}
+            The form id makes Shopify append #footer-newsletter to the redirect after
+            submit, so the visitor lands back on the confirmation message.
+          {%- endcomment -%}
+          {%- form 'customer', id: 'footer-newsletter', class: 'nutreko-footer__form' -%}
             <input type="hidden" name="contact[tags]" value="newsletter">
             <label for="NutrekoFooterEmail" class="visually-hidden">Email</label>
             <input
@@ -444,17 +476,25 @@
               class="nutreko-footer__input"
               value="{% if customer %}{{ customer.email }}{% endif %}"
               placeholder="Email Address"
+              autocomplete="email"
+              autocapitalize="off"
+              spellcheck="false"
               required
+              {% if form.errors contains 'email' %}aria-invalid="true"{% endif %}
             >
             <button type="submit" class="nutreko-footer__subscribe">
               {{ section.settings.newsletter_button_label | default: 'Subscribe' }}
             </button>
 
             {%- if form.posted_successfully? -%}
-              <p class="nutreko-footer__form-success">Thanks for subscribing!</p>
+              <p class="nutreko-footer__form-success" role="status" aria-live="polite" tabindex="-1">
+                {{- section.settings.newsletter_success_message | default: 'Thanks for subscribing! Look out for skincare tips and early offers in your inbox.' | escape -}}
+              </p>
             {%- endif -%}
             {%- if form.errors -%}
-              <p class="nutreko-footer__form-error">{{ form.errors.messages['email'] }}</p>
+              <p class="nutreko-footer__form-error" role="alert">
+                {{- form.errors.translated_fields['email'] | capitalize }} {{ form.errors.messages['email'] -}}
+              </p>
             {%- endif -%}
           {%- endform -%}
         </div>
@@ -466,7 +506,7 @@
     {%- comment -%} BOTTOM BAR {%- endcomment -%}
     <div class="nutreko-footer__bottom">
       <p class="nutreko-footer__copyright">
-        Copyright &copy; {{ 'now' | date: '%Y' }} <strong>{{ shop.name }}</strong>. All rights reserved
+        Copyright &copy; {{ 'now' | date: '%Y' }} <strong>{{ footer_brand | escape }}</strong>. All rights reserved
       </p>
 
       {%- if section.settings.template_credit != blank -%}
@@ -492,7 +532,7 @@
 
 {% schema %}
 {
-  "name": "Nutreko Footer",
+  "name": "Sanelis Footer",
   "settings": [
     {
       "type": "header",
@@ -501,7 +541,14 @@
     {
       "type": "image_picker",
       "id": "logo",
-      "label": "Logo (leave blank to use shop name)"
+      "label": "Logo (leave blank to use brand name)"
+    },
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Brand name",
+      "default": "Sanelis",
+      "info": "Shown when no logo is set, and in the copyright line. Leave blank to use the store name."
     },
     {
       "type": "color",
@@ -513,7 +560,7 @@
       "type": "color",
       "id": "accent_color",
       "label": "Accent color (icons, highlights)",
-      "default": "#7ED321"
+      "default": "#5b4977"
     },
     {
       "type": "color",
@@ -529,13 +576,12 @@
       "type": "text",
       "id": "phone",
       "label": "Phone number",
-      "default": "(084) 123 - 456 88"
+      "info": "10-digit Indian numbers get +91 added automatically in the call link."
     },
     {
       "type": "text",
       "id": "email",
-      "label": "Email address",
-      "default": "contact@example.com"
+      "label": "Email address"
     },
     {
       "type": "checkbox",
@@ -548,6 +594,12 @@
       "id": "live_chat_label",
       "label": "Live chat label",
       "default": "live chat"
+    },
+    {
+      "type": "url",
+      "id": "live_chat_url",
+      "label": "Live chat link",
+      "info": "Leave empty to open WhatsApp with the Beauty Buddy WhatsApp number (Theme settings) or the phone number above."
     },
     {
       "type": "header",
@@ -587,13 +639,20 @@
       "type": "text",
       "id": "newsletter_heading",
       "label": "Newsletter heading",
-      "default": "Get 10% off your first purchase"
+      "info": "Leave empty to hide the heading. Only promise a discount if a matching discount code exists.",
+      "default": "Get skincare tips & early access to offers"
     },
     {
       "type": "text",
       "id": "newsletter_subtext",
       "label": "Newsletter subtext",
-      "default": "Sign up to receive our special offers."
+      "default": "Join the Sanelis list for routines, new launches and subscriber-only offers."
+    },
+    {
+      "type": "text",
+      "id": "newsletter_success_message",
+      "label": "Success message",
+      "default": "Thanks for subscribing! Look out for skincare tips and early offers in your inbox."
     },
     {
       "type": "text",
@@ -639,7 +698,7 @@
   "max_blocks": 4,
   "presets": [
     {
-      "name": "Nutreko Footer",
+      "name": "Sanelis Footer",
       "blocks": [
         { "type": "link_list", "settings": { "heading": "Customer Service" } },
         { "type": "link_list", "settings": { "heading": "About Us" } },

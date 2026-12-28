@@ -48,7 +48,7 @@
                                     data-active="{% if predictive_search.resources.products.size == 0 and predictive_search.resources.collections.size == 0 %}true{% endif %}">
                                     <a class="body-font"
                                        href="#sp-predictive-blog-tab"
-                                       data-tab="#sp-predictive-blog-tab">{{- 'shinepages.templates.search.blogs' | t -}}</a>
+                                       data-tab="#sp-predictive-blog-tab">{{- 'shinepages.templates.search.blog' | t -}}</a>
                                 </li>
                             {% endif %}
                         </ul>
@@ -63,9 +63,9 @@
                                                 <div class="sp-predictive-search-object-item-image">
                                                     <img
                                                             src="{{ product.featured_media | image_url: width: 150 }}"
-                                                            alt="{{ product.featured_media.alt }}"
+                                                            alt="{{ product.featured_media.alt | default: product.title | escape }}"
                                                             width="50"
-                                                            height="{{ 50 | divided_by: product.featured_media.preview_image.aspect_ratio }}"
+                                                            height="{{ 50 | divided_by: product.featured_media.preview_image.aspect_ratio | round }}"
                                                     >
                                                 </div>
                                             {%- endif -%}
@@ -73,8 +73,8 @@
                                                 <h4 class="sp-predictive-search-object-item-heading body-font">{{ product.title }}</h4>
                                                 <div class="sp-product-card-price sp-predictive-search-object-item-price body-font
                                                 {%- if product.available == false %} price-sold-out{% endif -%}
-                                                {%- if product.compare_at_price > price and product.quantity_price_breaks_configured? != true %} price-on-sale{% endif -%}
-                                                {%- if product.compare_at_price > price and product.quantity_price_breaks_configured? %} volume-pricing-sale-badge{% endif -%}
+                                                {%- if product.compare_at_price > product.price and product.quantity_price_breaks_configured? != true %} price-on-sale{% endif -%}
+                                                {%- if product.compare_at_price > product.price and product.quantity_price_breaks_configured? %} volume-pricing-sale-badge{% endif -%}
                                                 {%- if product.price_varies == false and product.compare_at_price_varies %} price-no-compare{% endif -%}
                                               ">
                                                 <span class="price-item price-item--sale price-item--last">
@@ -97,9 +97,11 @@
                                                         class="visually-hidden">{{- collection.title -}}</span></a>
                                             {%- if collection.featured_image != blank -%}
                                                 <div class="sp-predictive-search-object-item-image">
-                                                    <img src="{{ collection.featured_image | image_url: width: 1024 }}"
-                                                         alt="{{ collection.featured_image.alt }}"
-                                                         width="1024">
+                                                    <img src="{{ collection.featured_image | image_url: width: 300 }}"
+                                                         alt="{{ collection.featured_image.alt | default: collection.title | escape }}"
+                                                         width="150"
+                                                         height="{{ 150 | divided_by: collection.featured_image.aspect_ratio | round }}"
+                                                         loading="lazy">
                                                 </div>
                                             {%- endif -%}
                                             <div class="sp-predictive-search-object-item-content">

@@ -184,7 +184,7 @@
               {%- if product.title != blank -%}
                 {{ product.title | escape }}
               {%- else -%}
-                {{ 'onboarding.product_title' | t }}
+                {{ 'onboarding.product_title_example' | t }}
               {% endif %}
             </h1>
           {%- when 'badges' -%}
@@ -202,7 +202,19 @@
             </div>
           {%- when 'review_and_sold' -%}
             {% comment %} Rate {% endcomment %}
-            {% if block_st.show_review != false or block_st.show_sold_products != false %}
+            {%- liquid
+              # Only output the row when there is something to show (no empty gap under the title
+              # for products without Judge.me data yet); always output it in the theme editor.
+              assign show_review_row = false
+              if block_st.show_review and product.metafields.judgeme.badge != blank
+                assign show_review_row = true
+              elsif block_st.show_review and product.metafields.spr.reviews != blank
+                assign show_review_row = true
+              elsif block_st.show_sold_products or request.design_mode
+                assign show_review_row = true
+              endif
+            -%}
+            {% if show_review_row %}
               <div
                 class="review_sold flex flex-wrap gap-20 align-center mb-custom lh-normal mt-custom row-gap-5{% if enable_skeleton_loading %} skeleton-loading{% endif %}"
                 style="--space-top: 2px;--space-bottom: 13"
@@ -1056,50 +1068,7 @@
     endif
   -%}
 
-  <script type="application/ld+json">
-    {
-      "@context": "http://schema.org/",
-      "@type": "Product",
-      "name": {{ product.title | json }},
-      "url": {{ request.origin | append: product.url | json }},
-      {% if seo_media -%}
-        "image": [
-          {{ seo_media | image_url: width: 1920 | prepend: "https:" | json }}
-        ],
-      {%- endif %}
-      "description": {{ product.description | strip_html | json }},
-      {% if product.selected_or_first_available_variant.sku != blank -%}
-        "sku": {{ product.selected_or_first_available_variant.sku | json }},
-      {%- endif %}
-      "brand": {
-        "@type": "Brand",
-        "name": {{ product.vendor | json }}
-      },
-      "offers": [
-        {%- for variant in product.variants -%}
-          {
-            "@type" : "Offer",
-            {%- if variant.sku != blank -%}
-              "sku": {{ variant.sku | json }},
-            {% endif %}
-            {%- if variant.barcode.size == 12 -%}
-              "gtin12": {{ variant.barcode }},
-            {% endif %}
-            {%- if variant.barcode.size == 13 -%}
-              "gtin13": {{ variant.barcode }},
-            {% endif %}
-            {%- if variant.barcode.size == 14 -%}
-              "gtin14": {{ variant.barcode }},
-            {% endif %}
-            "availability" : "http://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
-            "price" : {{ variant.price | divided_by: 100.00 | json }},
-            "priceCurrency" : {{ cart.currency.iso_code | json }},
-            "url" : {{ request.origin | append: variant.url | json }}
-          }{% unless forloop.last %},{% endunless %}
-        {%- endfor -%}
-      ]
-    }
-  </script>
+  {%- render 'sanelis-product-schema', product: product, seo_media: seo_media -%}
   {% if enable_skeleton_loading == true %}
     </skeleton-page>
   {% else %}

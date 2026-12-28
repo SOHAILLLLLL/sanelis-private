@@ -275,9 +275,15 @@ class SkeletonPage extends HTMLElement {
     this.init();
   }
   init() {
-    window.setTimeout(() => {
-      this.classList.remove("skeleton");
-    }, 1500);
+    // Remove the skeleton overlay as soon as the element is upgraded (the
+    // script is deferred, so the DOM is parsed). The old fixed 1500 ms delay
+    // kept the main image and buy buttons covered and hurt LCP.
+    const reveal = () => this.classList.remove("skeleton");
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", reveal, { once: true });
+    } else {
+      window.requestAnimationFrame(reveal);
+    }
   }
 }
 customElements.define("skeleton-page", SkeletonPage);

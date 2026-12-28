@@ -1,8 +1,22 @@
-<!-- ============================================
-     🐼 PANDA BEAUTY BUDDY
-     Floating Animated Beauty Assistant
-============================================= -->
-
+{%- comment -%}
+  PANDA BEAUTY BUDDY - floating helper (Theme settings > Beauty Buddy widget).
+  Performance: image is resized via the CDN (about 15 KB instead of 1.1 MB), has explicit
+  dimensions, and the animations are transform/opacity only and stop after a few loops
+  so the page does not repaint forever (INP / battery on low-end Android).
+{%- endcomment -%}
+{%- liquid
+  assign pb_enable = settings.panda_buddy_enable
+  if pb_enable == null
+    assign pb_enable = true
+  endif
+  assign pb_whatsapp = settings.panda_buddy_whatsapp | default: '916355948358' | remove: '+' | remove: ' ' | remove: '-'
+  assign pb_hide_pdp_mobile = settings.panda_buddy_hide_product_mobile
+  if pb_hide_pdp_mobile == null
+    assign pb_hide_pdp_mobile = true
+  endif
+  assign pb_fallback = 'https://cdn.shopify.com/s/files/1/0834/0445/6152/files/ChatGPT_Image_Aug_24_2026_02_53_52_PM.png?v=1787563446'
+-%}
+{%- if pb_enable -%}
 <style>
   /* ================================
      MAIN WRAPPER
@@ -16,7 +30,9 @@
     width: 125px;
     height: 135px;
 
-    z-index: 99999;
+    /* Below the sticky add-to-cart bar (z-10), sticky header (11) and the cart
+       drawer / quick view / popups (15+), so it never covers Add to Cart or Checkout. */
+    z-index: 9;
     cursor: pointer;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
@@ -40,14 +56,10 @@
     align-items: center;
     justify-content: center;
 
-    animation:
-      pandaFloat 3.2s ease-in-out infinite,
-      pandaBreath 4s ease-in-out infinite;
+    /* transform-only float, a few loops then rest */
+    animation: pandaFloat 3.2s ease-in-out 3;
 
     transform-origin: center bottom;
-
-    filter:
-      drop-shadow(0 8px 12px rgba(0,0,0,.16));
   }
 
 
@@ -84,18 +96,6 @@
   }
 
 
-  @keyframes pandaBreath {
-
-    0%, 100% {
-      scale: 1;
-    }
-
-    50% {
-      scale: 1.025;
-    }
-
-  }
-
 
   /* ================================
      HOVER EFFECT
@@ -103,9 +103,6 @@
   .panda-buddy:hover .panda-buddy__character {
 
     animation: pandaHappy 0.7s ease-in-out;
-
-    filter:
-      drop-shadow(0 12px 18px rgba(0,0,0,.22));
   }
 
 
@@ -147,31 +144,12 @@
     right: 7px;
     bottom: 15px;
 
-    background: rgba(255,126,170,.18);
+    /* static soft glow: radial gradient instead of an animated blur() filter */
+    background: radial-gradient(circle, rgba(255,126,170,.35) 0%, rgba(255,126,170,0) 70%);
 
     border-radius: 50%;
 
-    filter: blur(12px);
-
-    animation:
-      pandaGlow 2.5s ease-in-out infinite;
-
     pointer-events: none;
-  }
-
-
-  @keyframes pandaGlow {
-
-    0%,100% {
-      transform: scale(.85);
-      opacity: .35;
-    }
-
-    50% {
-      transform: scale(1.15);
-      opacity: .7;
-    }
-
   }
 
 
@@ -196,7 +174,7 @@
     left: 4px;
 
     animation:
-      sparkleOne 2.4s ease-in-out infinite;
+      sparkleOne 2.4s ease-in-out 3 both;
   }
 
 
@@ -208,7 +186,7 @@
     font-size: 11px;
 
     animation:
-      sparkleTwo 2s ease-in-out infinite;
+      sparkleTwo 2s ease-in-out 3 both;
   }
 
 
@@ -220,7 +198,7 @@
     font-size: 10px;
 
     animation:
-      sparkleThree 2.8s ease-in-out infinite;
+      sparkleThree 2.8s ease-in-out 3 both;
   }
 
 
@@ -540,7 +518,7 @@
     border-radius: 50%;
 
     animation:
-      notificationPulse 1.8s infinite;
+      notificationPulse 1.8s 4;
 
     z-index: 10;
   }
@@ -638,6 +616,12 @@
   /* ================================
      REDUCED MOTION
   ================================= */
+  @media screen and (max-width: 749px) {
+    .panda-buddy--hide-mobile {
+      display: none;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
 
     .panda-buddy__character,
@@ -658,7 +642,7 @@
 ============================================= -->
 
 <div
-  class="panda-buddy"
+  class="panda-buddy{% if pb_hide_pdp_mobile and request.page_type == 'product' %} panda-buddy--hide-mobile{% endif %}{% if request.page_type == 'cart' %} panda-buddy--hide-mobile{% endif %}"
   id="pandaBeautyBuddy"
   role="button"
   tabindex="0"
@@ -707,13 +691,13 @@
 
     <!-- TITLE -->
     <div class="panda-buddy__bubble-title">
-      🐼 Need help choosing your skincare?
+      🐼 {{ settings.panda_buddy_title | default: 'Need help choosing your skincare?' | escape }}
     </div>
 
 
     <!-- TEXT -->
     <div class="panda-buddy__bubble-text">
-      Your Beauty Buddy is here to help you find the perfect product ✨
+      {{ settings.panda_buddy_text | default: 'Your Beauty Buddy is here to help you find the perfect product' | escape }} ✨
     </div>
 
 
@@ -723,10 +707,11 @@
 
       <!-- WHATSAPP -->
       <a
-        href="https://wa.me/916355948358"
+        href="https://wa.me/{{ pb_whatsapp | escape }}"
         target="_blank"
         rel="noopener"
         class="panda-buddy__btn"
+        data-panda-track="whatsapp_click"
         onclick="event.stopPropagation();"
       >
 
@@ -735,7 +720,7 @@
         </span>
 
         <span>
-          Chat With Us
+          {{ settings.panda_buddy_chat_label | default: 'Chat With Us' | escape }}
         </span>
 
       </a>
@@ -743,7 +728,7 @@
 
       <!-- PRODUCT RECOMMENDATION -->
       <a
-        href="/collections/all"
+        href="{{ settings.panda_buddy_link | default: routes.all_products_collection_url }}"
         class="panda-buddy__btn"
         onclick="event.stopPropagation();"
       >
@@ -753,7 +738,7 @@
         </span>
 
         <span>
-          Find My Product
+          {{ settings.panda_buddy_link_label | default: 'Find My Product' | escape }}
         </span>
 
       </a>
@@ -769,11 +754,33 @@
   =========================================== -->
   <div class="panda-buddy__character">
 
-    <img
-      src="https://cdn.shopify.com/s/files/1/0834/0445/6152/files/ChatGPT_Image_Aug_24_2026_02_53_52_PM.png?v=1787563446"
-      alt="Beauty Buddy Panda"
-      loading="lazy"
-    >
+    {%- if settings.panda_buddy_image != blank -%}
+      {{-
+        settings.panda_buddy_image
+        | image_url: width: 315
+        | image_tag:
+          widths: '105, 210, 315',
+          sizes: '(max-width: 749px) 85px, 105px',
+          width: 105,
+          height: 105,
+          loading: 'lazy',
+          fetchpriority: 'low',
+          decoding: 'async',
+          alt: 'Beauty Buddy panda'
+      -}}
+    {%- else -%}
+      <img
+        src="{{ pb_fallback }}&width=210"
+        srcset="{{ pb_fallback }}&width=105 105w, {{ pb_fallback }}&width=210 210w, {{ pb_fallback }}&width=315 315w"
+        sizes="(max-width: 749px) 85px, 105px"
+        width="105"
+        height="105"
+        alt="Beauty Buddy panda"
+        loading="lazy"
+        fetchpriority="low"
+        decoding="async"
+      >
+    {%- endif -%}
 
   </div>
 
@@ -810,6 +817,29 @@
     panda.classList.toggle('active');
 
   });
+
+
+  /* ==========================================
+     LEAD TRACKING
+     Publishes a Shopify custom event ("whatsapp_click") that a Customer
+     Events custom pixel can forward to Meta (Contact) / GA4. Also fires
+     fbq('track', 'Contact') when a Meta pixel is loaded on the page.
+  =========================================== */
+
+  var waLink = panda.querySelector('[data-panda-track="whatsapp_click"]');
+  if (waLink) {
+    waLink.addEventListener('click', function() {
+      var payload = { source: 'panda_beauty_buddy', page: window.location.pathname };
+      try {
+        if (window.Shopify && window.Shopify.analytics && typeof window.Shopify.analytics.publish === 'function') {
+          window.Shopify.analytics.publish('whatsapp_click', payload);
+        }
+      } catch (err) {}
+      try {
+        if (typeof window.fbq === 'function') window.fbq('track', 'Contact', { content_name: 'WhatsApp - Beauty Buddy' });
+      } catch (err) {}
+    });
+  }
 
 
   /* ==========================================
@@ -893,3 +923,4 @@
 })();
 
 </script>
+{%- endif -%}
